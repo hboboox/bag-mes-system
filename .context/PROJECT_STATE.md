@@ -14,7 +14,7 @@
 | 接口规范 | 排产（实验三）与业务闭环（派工/报工/薪资）：`/api/...` + `ApiResponse{code, message, data, traceId, timestamp}`（ADR-012，新增接口一律用这套）；物料/BOM/导入/监控：`/api/v1/` + `Result<T>{code, status, message, data}`（**结构冻结**） |
 | CI | GitHub Actions：后端 `mvnw verify`（H2）+ MySQL 8.4 执行 01~04 两遍并校验 22 表/数据量 + 实验三 `MySqlIntegrationTest` + 前端 `vite build` |
 
-## 2. 当前阶段
+## 2. 当前进度（Current Progress）
 
 **阶段 0：工程基建（已完成）**
 
@@ -40,10 +40,22 @@
 - [x] `POST /api/scheduling-tasks/{taskId}/publish`、`GET /api/dispatches`、`GET /api/dispatches/{id}`、`PATCH /api/dispatches/{id}/status`
 - [x] 测试：H2 `DispatchApiTest` 7 个；真实 MySQL `MySqlDispatchIntegrationTest`（执行排产 → 发布 → 流转）在 CI 执行
 
-**进行中 / 待开发**
-- 报工、薪资规则、薪资结算后端（交给 Codex 基于 `main` 开分支）：放在 `com.example.mes.closedloop`，复用 `scheduling.common.ApiResponse` 与 `scheduling.exception.BusinessException`
-- [x] 前端 5 个演示页面（成员 A）：工单与资源看板、智能排产工作台、派工与报工台、薪资规则与核算中心、接口耗时与审计日志；`request.js` 兼容两种响应。报工/薪资页按 `docs/接口约定-报工与薪资.md` 调用，后端上线前显示提示
+**阶段 2：物料齐套、车间报工与薪资核算后端（成员 B/C/D）**
+
+- [x] 工单 BOM 展开并汇总净需求和含损耗需求，按调用方库存快照更新 `material_ready`。
+- [x] 报工提交、查询和审核，按派工数量互斥校验，审核通过达标时自动完工并允许后道工序报工。
+- [x] 薪资规则版本启停、按月核算与防重、明细及按人汇总。
+- [x] JUnit 集成用例覆盖接口契约、业务约束和并发提交/核算。
+
+**前端状态（成员 A）**
+- [x] 前端 5 个演示页面（成员 A）：工单与资源看板、智能排产工作台、派工与报工台、薪资规则与核算中心、接口耗时与审计日志；`request.js` 兼容两种响应。报工/薪资页按 `docs/接口约定-报工与薪资.md` 调用
 - [ ] 前端页面只经过 CI 构建验证，尚未在浏览器里逐页点验（本机没有 Node.js）
+
+### 接口契约变更（Contract Changes）
+
+- 新增接口沿用 `/api/...` 与 `ApiResponse<T>`。审核和规则启用兼容 `POST`、`PATCH`，薪资明细查询默认返回数组。
+- 薪资查询支持 `includeTotals=true` 返回明细和按人汇总。齐套核对使用调用方的 `availableStocks`，不占用或扣减库存。
+- 请求字段与返回格式见 [接口约定-报工与薪资](../docs/接口约定-报工与薪资.md)。
 
 ## 3. 关键约束
 

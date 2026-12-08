@@ -63,35 +63,50 @@ public class BomService {
         return node;
     }
 
-    /**
-     * 物料需求：生产 quantity 个 productCode，展开到无下级 BOM 的物料，汇总投料量。
-     * 每一级都按含损耗用量相乘（半成品损耗意味着要多做半成品，从而多耗原料）。
-     */
+
+    /** 兼容旧接口，只返回含损耗的投料量。 */
     public List<MaterialRequirementVO> requirements(String productCode, int quantity) {
-        BomNodeVO root = tree(productCode);
-        Map<String, BigDecimal> acc = new LinkedHashMap<>();
-        Map<String, BomNodeVO> leafInfo = new LinkedHashMap<>();
-        explode(root, BigDecimal.valueOf(quantity), acc, leafInfo, true);
-        return acc.entrySet().stream()
-                .sorted(Map.Entry.comparingByKey())
-                .map(e -> {
-                    BomNodeVO n = leafInfo.get(e.getKey());
-                    return new MaterialRequirementVO(n.getMaterialCode(), n.getMaterialName(), n.getSpecification(),
-                            n.getBaseUom(), e.getValue().setScale(QtyCalculator.QTY_SCALE, RoundingMode.HALF_UP));
-                })
+        return leafRequirements(productCode, quantity).stream()
+                .map(row -> new MaterialRequirementVO(row.materialCode(), row.materialName(),
+                        row.specification(), row.baseUom(), row.requiredQty()))
                 .toList();
     }
 
-    private void explode(BomNodeVO node, BigDecimal multiplier, Map<String, BigDecimal> acc,
-            Map<String, BomNodeVO> leafInfo, boolean isRoot) {
-        BigDecimal qty = isRoot ? multiplier : multiplier.multiply(node.getQtyWithLoss());
+    /** 净用量与含损耗用量分别沿每条 BOM 路径相乘，汇总同一叶料后再舍入。 */
+    public List<BomLeafRequirement> leafRequirements(String productCode, int quantity) {
+        Map<String, BomLeafRequirement> leaves = new LinkedHashMap<>();
+        BigDecimal orderQty = BigDecimal.valueOf(quantity);
+        explode(tree(productCode), orderQty, orderQty, leaves);
+        return leaves.values().stream()
+                .sorted(Comparator.comparing(BomLeafRequirement::materialCode))
+                .map(row -> row.withRoundedRequirement())
+                .toList();
+    }
+
+    private void explode(BomNodeVO node, BigDecimal netQty, BigDecimal requiredQty,
+            Map<String, BomLeafRequirement> leaves) {
         if (node.getChildren().isEmpty()) {
-            acc.merge(node.getMaterialCode(), qty, BigDecimal::add);
-            leafInfo.putIfAbsent(node.getMaterialCode(), node);
+            var leaf = new BomLeafRequirement(node.getMaterialCode(), node.getMaterialName(),
+                    node.getSpecification(), node.getBaseUom(), node.getProcurementType(), netQty, requiredQty);
+            leaves.merge(node.getMaterialCode(), leaf, BomLeafRequirement::add);
             return;
         }
         for (BomNodeVO child : node.getChildren()) {
-            explode(child, qty, acc, leafInfo, false);
+            explode(child, netQty.multiply(child.getQtyPer()), requiredQty.multiply(child.getQtyWithLoss()), leaves);
+        }
+    }
+
+    public record BomLeafRequirement(String materialCode, String materialName, String specification,
+            String baseUom, String procurementType, BigDecimal netQty, BigDecimal requiredQty) {
+
+        private BomLeafRequirement add(BomLeafRequirement other) {
+            return new BomLeafRequirement(materialCode, materialName, specification, baseUom, procurementType,
+                    netQty.add(other.netQty), requiredQty.add(other.requiredQty));
+        }
+
+        private BomLeafRequirement withRoundedRequirement() {
+            return new BomLeafRequirement(materialCode, materialName, specification, baseUom, procurementType,
+                    netQty, requiredQty.setScale(QtyCalculator.QTY_SCALE, RoundingMode.HALF_UP));
         }
     }
 
