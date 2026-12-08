@@ -1,7 +1,6 @@
 package com.example.mes.closedloop;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.example.mes.scheduling.dto.OperationRequest;
 import com.example.mes.scheduling.dto.SchedulingTaskRequest;
@@ -70,8 +69,12 @@ class MySqlDispatchIntegrationTest {
     assertEquals("PUBLISHED", data.get("schedulingStatus"));
     assertEquals((int) scheduled, ((Number) data.get("dispatchCount")).intValue());
     var dispatches = (List<Map<String, Object>>) data.get("dispatches");
-    assertTrue(dispatches.stream().allMatch(d -> "DISPATCHED".equals(d.get("status"))
-        && ((Number) d.get("dispatchQty")).intValue() == 10 && tag.equals(d.get("orderNo"))));
+    for (var d : dispatches) {
+      assertEquals("DISPATCHED", d.get("status"));
+      assertEquals(10, ((Number) d.get("dispatchQty")).intValue());
+      assertEquals(tag.toUpperCase(java.util.Locale.ROOT), d.get("orderNo")); // 工单号保存时转大写
+      assertEquals("F-001", d.get("productCode"));
+    }
 
     var again = http.postForEntity("/api/scheduling-tasks/" + taskId + "/publish", null, Map.class);
     assertEquals(409, again.getStatusCode().value());
