@@ -9,16 +9,27 @@
       </el-col>
     </el-row>
     <el-card class="page-card">
-      <template #header>系统说明</template>
-      <p>箱包企业制造执行系统（MES）演示骨架。当前已接通：物料主数据、BOM 清单（多级展开 / 物料需求）、Excel 模板导入、操作日志监控。</p>
-      <p>智能排产、车间报工、薪资核算模块为占位页，按 WBS 迭代开发。</p>
+      <template #header>答辩演示主线（约 10 分钟）</template>
+      <el-steps direction="vertical" :active="5" finish-status="success">
+        <el-step v-for="s in demo" :key="s.path" :title="s.title" :description="s.desc" @click="router.push(s.path)" style="cursor: pointer" />
+      </el-steps>
     </el-card>
   </div>
 </template>
 
 <script setup>
 import { onMounted, reactive } from 'vue'
+import { useRouter } from 'vue-router'
 import { pageMaterials, listBom } from '@/api/masterData'
+
+const router = useRouter()
+const demo = [
+  { title: '① 工单与资源看板', path: '/master-data/board', desc: '工单关联产品编码 → 查看 BOM 树与按工单数量计算的物料需求；设备能力与人员技能状态' },
+  { title: '② 智能排产工作台', path: '/schedule/workbench', desc: '选择已下达且齐套的工单 → 配置策略参数 → HYBRID_EDD_SPT 与 FIFO 指标对照 → 正式排产（甘特图 + 分配理由）→ 发布派工' },
+  { title: '③ 车间派工与报工台', path: '/shopfloor/dispatch', desc: '派工单开工/完工/取消 → 操作工报工（工时、合格/次品、异常）→ 班组长审核' },
+  { title: '④ 薪资规则与核算中心', path: '/salary/center', desc: '计件/计时/混合规则版本管理 → 选择月份一键核算 → 按员工汇总与明细' },
+  { title: '⑤ 接口耗时与审计日志', path: '/monitor/operation-logs', desc: '每个请求的耗时、结果与 traceId，可按 traceId 追踪一次请求' }
+]
 
 const cards = reactive([
   { title: '物料总数', value: '-' },

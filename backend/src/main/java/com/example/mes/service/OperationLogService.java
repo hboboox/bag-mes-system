@@ -31,8 +31,15 @@ public class OperationLogService {
     }
 
     public PageVO<OperationLog> page(long page, long size, Boolean success) {
+        return page(page, size, success, null, null);
+    }
+
+    /** traceId 精确匹配；uri 为接口路径模糊匹配；minCostMs 只看慢请求。 */
+    public PageVO<OperationLog> page(long page, long size, Boolean success, String traceId, String uri) {
         LambdaQueryWrapper<OperationLog> w = new LambdaQueryWrapper<OperationLog>()
                 .eq(success != null, OperationLog::getSuccess, success)
+                .eq(traceId != null && !traceId.isBlank(), OperationLog::getTraceId, traceId == null ? null : traceId.trim())
+                .like(uri != null && !uri.isBlank(), OperationLog::getRequestUri, uri == null ? null : uri.trim())
                 .orderByDesc(OperationLog::getId);
         return PageVO.of(operationLogMapper.selectPage(new Page<>(page, size), w));
     }

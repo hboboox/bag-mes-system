@@ -12,6 +12,7 @@ import com.example.mes.vo.Result;
 
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.Size;
 import lombok.RequiredArgsConstructor;
 
 /**
@@ -28,7 +29,9 @@ public class MonitorController {
     public Result<PageVO<OperationLog>> operationLogs(
             @RequestParam(defaultValue = "1") @Min(1) long page,
             @RequestParam(defaultValue = "20") @Min(1) @Max(200) long size,
-            @RequestParam(required = false) Boolean success) {
-        return Result.success(operationLogService.page(page, size, success));
+            @RequestParam(required = false) Boolean success,
+            @RequestParam(required = false) @Size(max = 64) String traceId,
+            @RequestParam(required = false) @Size(max = 255) String uri) {
+        return Result.success(operationLogService.page(page, size, success, traceId, uri));
     }
 }
