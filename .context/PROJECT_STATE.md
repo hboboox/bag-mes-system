@@ -42,7 +42,8 @@
 
 **进行中 / 待开发**
 - 报工、薪资规则、薪资结算后端（交给 Codex 基于 `main` 开分支）：放在 `com.example.mes.closedloop`，复用 `scheduling.common.ApiResponse` 与 `scheduling.exception.BusinessException`
-- 前端 5 个演示页面（成员 A）
+- [x] 前端 5 个演示页面（成员 A）：工单与资源看板、智能排产工作台、派工与报工台、薪资规则与核算中心、接口耗时与审计日志；`request.js` 兼容两种响应。报工/薪资页按 `docs/接口约定-报工与薪资.md` 调用，后端上线前显示提示
+- [ ] 前端页面只经过 CI 构建验证，尚未在浏览器里逐页点验（本机没有 Node.js）
 
 ## 3. 关键约束
 
