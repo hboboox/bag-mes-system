@@ -49,15 +49,6 @@
 
       <!-- 报工审核 -->
       <el-tab-pane label="报工记录与审核" name="report">
-        <el-alert
-          v-if="reportApiMissing"
-          type="warning"
-          show-icon
-          :closable="false"
-          title="报工后端接口尚未上线"
-          description="页面已按 docs/接口约定-报工与薪资.md 开发，后端合并后自动可用。"
-          style="margin-bottom: 12px"
-        />
         <div class="toolbar">
           <el-radio-group v-model="reportQuery.auditStatus" size="small" @change="loadReports">
             <el-radio-button value="">全部</el-radio-button>
@@ -66,7 +57,7 @@
           <el-button icon="Refresh" size="small" @click="loadReports">刷新</el-button>
         </div>
         <el-table v-loading="loading" :data="reports" border stripe size="small">
-          <el-table-column prop="reportNo" label="报工单号" width="120" />
+          <el-table-column prop="reportNo" label="报工单号" width="120" show-overflow-tooltip />
           <el-table-column prop="dispatchNo" label="派工单" width="110" />
           <el-table-column prop="orderNo" label="工单" width="130" />
           <el-table-column prop="operationName" label="工序" width="80" />
@@ -177,7 +168,6 @@ const saving = ref(false)
 const workers = ref([])
 const dispatches = ref([])
 const reports = ref([])
-const reportApiMissing = ref(false)
 const query = reactive({ status: '', workerId: null, taskId: null })
 const reportQuery = reactive({ auditStatus: 'PENDING' })
 const reportForm = ref()
@@ -209,12 +199,7 @@ async function loadDispatches() {
 async function loadReports() {
   loading.value = true
   try {
-    reports.value = await listReports(clean({ ...reportQuery, limit: 200, offset: 0 }), { silent: true })
-    reportApiMissing.value = false
-  } catch (e) {
-    if (e.httpStatus === 404) reportApiMissing.value = true
-    else ElMessage.error(e.message)
-    reports.value = []
+    reports.value = await listReports(clean({ ...reportQuery, limit: 200, offset: 0 }))
   } finally {
     loading.value = false
   }

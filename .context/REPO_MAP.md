@@ -23,13 +23,13 @@ bag-mes-system/
 │       │   ├── service/         # MaterialService、BomService、ExcelImportService、OperationLogService
 │       │   ├── vo/              # Result<T>（冻结）、PageVO、BomNodeVO、MaterialRequirementVO、ImportResultVO
 │       │   ├── scheduling/      # 实验三排产底座：controller/service/mapper/dto/enums/exception/web（ApiResponse、AccessLogFilter）
-│       │   └── closedloop/      # 业务闭环：派工（已完成）、报工、薪资（待开发），复用 scheduling 的 ApiResponse/BusinessException
+│       │   └── closedloop/      # 业务闭环：齐套、派工、报工、薪资（均已完成），复用 scheduling 的 ApiResponse/BusinessException
 │       ├── main/resources/
 │       │   ├── application.properties
 │       │   ├── logback-spring.xml   # 实验三日志配置（traceId）
 │       │   ├── mapper/scheduling/*.xml  # 实验三 XML Mapper
 │       │   └── db/01_schema_scheduling.sql, 02_schema_material_bom.sql, 03_schema_closed_loop.sql, 04_data_seed.sql, migration/（旧库升级脚本，不自动执行）
-│       └── test/                # H2 集成测试 + 单元测试；scheduling/MySqlIntegrationTest（MES_TEST_MYSQL=true 才执行）
+│       └── test/                # H2 集成测试 + 单元测试；closedloop/FullClosedLoopE2ETest 为端到端全链路；MySql*Test 仅 MES_TEST_MYSQL=true 时执行（CI db-scripts）
 ├── frontend/                    # Vue 3 + Vite + Element Plus
 │   └── src/
 │       ├── api/                 # request.js（Result<T> 拦截器）、masterData.js、monitor.js
@@ -81,8 +81,13 @@ bag-mes-system/
 | GET | /api/dispatches/{id} | 派工单详情 |
 | PATCH | /api/dispatches/{id}/status | 派工状态流转 |
 | GET | /api/resources | 资源看板：设备+工序能力、操作工+技能、班次（只读） |
+| GET | /api/work-orders/{id}/bom-requirements | 工单物料需求（净用量、含损耗、来源） |
+| POST | /api/work-orders/{id}/kitting-check | 齐套校验，回写 material_ready |
+| POST/GET | /api/production-reports、/{id}、/{id}/audit | 报工提交、查询、班组长审核 |
+| GET/POST | /api/salary-rules、/{id}/enable、/{id}/disable | 薪资规则版本管理 |
+| POST/GET | /api/salary-settlements/calculate、/api/salary-settlements?includeTotals=true | 月度核算、明细与按人汇总 |
 
-报工与薪资接口约定见 `docs/接口约定-报工与薪资.md`（待 Codex 实现）。
+字段细节见 `docs/接口约定-报工与薪资.md`。
 
 ## 自动化资产
 

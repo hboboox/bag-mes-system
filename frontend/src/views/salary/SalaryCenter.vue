@@ -1,14 +1,5 @@
 <template>
   <el-card>
-    <el-alert
-      v-if="apiMissing"
-      type="warning"
-      show-icon
-      :closable="false"
-      title="薪资后端接口尚未上线"
-      description="页面已按 docs/接口约定-报工与薪资.md 开发，后端合并后自动可用。"
-      style="margin-bottom: 12px"
-    />
     <el-tabs v-model="tab" @tab-change="onTab">
       <!-- 规则 -->
       <el-tab-pane label="薪资规则" name="rules">
@@ -104,7 +95,7 @@
         <el-table v-loading="loading" :data="settlements" border stripe size="small" max-height="420">
           <el-table-column prop="settlePeriod" label="周期" width="80" />
           <el-table-column prop="workerName" label="员工" width="100" />
-          <el-table-column prop="reportNo" label="报工单" width="110" />
+          <el-table-column prop="reportNo" label="报工单" width="110" show-overflow-tooltip />
           <el-table-column prop="orderNo" label="工单" width="130" />
           <el-table-column prop="operationName" label="工序" width="80" />
           <el-table-column label="规则" width="140">
@@ -179,12 +170,12 @@ import { OPERATION_CODES, PAY_MODE, SETTLEMENT_STATUS, fmtMoney, fmtTime, tagOf,
 const tab = ref('rules')
 const loading = ref(false)
 const saving = ref(false)
-const apiMissing = ref(false)
 const rules = ref([])
 const settlements = ref([])
+const workerTotals = ref([])
 const workers = ref([])
 const lastRun = ref(null)
-const period = ref(new Date().toISOString().slice(0, 7))
+const period = ref(localMonth())
 const ruleQuery = reactive({ enabled: null, operationCode: '' })
 const settleQuery = reactive({ workerId: null })
 const ruleForm = ref()
@@ -202,16 +193,25 @@ const ruleRules = {
 const clean = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== '' && v !== null && v !== undefined))
 const money = (_r, _c, v) => fmtMoney(v)
 
+/** 本地时区的当前月份（toISOString 是 UTC，月初 0~8 点会得到上个月）。 */
+function localMonth() {
+  const d = new Date()
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`
+}
+
+/** 按员工汇总取后端 workerTotals（覆盖全部匹配记录，不受明细分页 limit 影响），姓名工号从资源接口补齐。 */
 const summary = computed(() => {
-  const map = new Map()
-  for (const s of settlements.value) {
-    const k = s.workerId
-    if (!map.has(k)) map.set(k, { workerId: k, workerName: s.workerName, workerCode: s.workerCode, count: 0, pieceAmount: 0, timeAmount: 0, deductAmount: 0, totalAmount: 0 })
-    const m = map.get(k)
-    m.count++
-    for (const f of ['pieceAmount', 'timeAmount', 'deductAmount', 'totalAmount']) m[f] += Number(s[f] || 0)
-  }
-  return [...map.values()]
+  const byId = new Map(workers.value.map((w) => [w.id, w]))
+  return workerTotals.value.map((t) => ({
+    workerId: t.workerId,
+    workerName: byId.get(t.workerId)?.workerName ?? `#${t.workerId}`,
+    workerCode: byId.get(t.workerId)?.workerCode ?? '',
+    count: t.reportCount,
+    pieceAmount: Number(t.pieceAmount || 0),
+    timeAmount: Number(t.timeAmount || 0),
+    deductAmount: Number(t.deductAmount || 0),
+    totalAmount: Number(t.totalAmount || 0)
+  }))
 })
 
 const total = (field) => summary.value.reduce((a, s) => a + s[field], 0)
@@ -229,10 +229,8 @@ async function guarded(fn) {
   loading.value = true
   try {
     await fn()
-    apiMissing.value = false
   } catch (e) {
-    if (e.httpStatus === 404) apiMissing.value = true
-    else ElMessage.error(e.message)
+    ElMessage.error(e.message)
   } finally {
     loading.value = false
   }
@@ -243,7 +241,9 @@ const loadRules = () => guarded(async () => {
 })
 
 const loadSettlements = () => guarded(async () => {
-  settlements.value = await listSettlements(clean({ settlePeriod: period.value, ...settleQuery, limit: 200, offset: 0 }), { silent: true })
+  const res = await listSettlements(clean({ settlePeriod: period.value, ...settleQuery, limit: 200, offset: 0 }), { silent: true })
+  settlements.value = res.details
+  workerTotals.value = res.workerTotals
 })
 
 function onTab(name) {

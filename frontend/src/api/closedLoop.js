@@ -1,9 +1,12 @@
 import { get, post, patch } from './request'
 
 /**
- * 业务闭环接口（ApiResponse）。派工已实现；报工、薪资按 docs/接口约定-报工与薪资.md 约定，
- * 后端上线前页面会显示“接口尚未上线”提示（调用方传 silent 自行处理 404）。
+ * 业务闭环接口（ApiResponse），与 docs/接口约定-报工与薪资.md 及 com.example.mes.closedloop.controller 逐项对齐。
  */
+
+// ---------- 工单物料需求与齐套 ----------
+export const workOrderRequirements = (id) => get(`/api/work-orders/${id}/bom-requirements`)
+export const kittingCheck = (id, availableStocks) => post(`/api/work-orders/${id}/kitting-check`, { availableStocks })
 
 // ---------- 派工 ----------
 export const listDispatches = (params) => get('/api/dispatches', params)
@@ -23,4 +26,6 @@ export const disableSalaryRule = (id) => post(`/api/salary-rules/${id}/disable`)
 
 // ---------- 薪资结算 ----------
 export const calculateSalary = (settlePeriod) => post('/api/salary-settlements/calculate', { settlePeriod })
-export const listSettlements = (params, config) => get('/api/salary-settlements', params, config)
+/** 明细 + 按员工汇总（includeTotals=true 时 data={details, workerTotals}，汇总覆盖全部匹配记录而非当前页）。 */
+export const listSettlements = (params, config) =>
+  get('/api/salary-settlements', { ...params, includeTotals: true }, config)

@@ -108,8 +108,42 @@
           <el-table v-loading="bom.loading" :data="bom.requirements" border stripe max-height="520">
             <el-table-column prop="materialCode" label="物料编码" width="120" />
             <el-table-column prop="materialName" label="物料名称" min-width="160" />
-            <el-table-column prop="specification" label="规格" min-width="160" show-overflow-tooltip />
-            <el-table-column prop="requiredQty" label="需求数量" width="120" align="right" />
+            <el-table-column prop="specification" label="规格" min-width="140" show-overflow-tooltip />
+            <el-table-column prop="procurementType" label="来源" width="70" />
+            <el-table-column prop="netQty" label="净用量" width="110" align="right" />
+            <el-table-column prop="requiredQty" label="含损耗需求" width="110" align="right" />
+            <el-table-column prop="baseUom" label="单位" width="70" />
+          </el-table>
+        </el-tab-pane>
+        <el-tab-pane label="齐套校验" name="kitting">
+          <div class="toolbar">
+            <span class="muted">录入外购物料可用库存快照（未填按 0），校验结果会回写工单齐套标记。</span>
+            <el-button size="small" @click="fillStock(1)">按需求量填充</el-button>
+            <el-button size="small" @click="fillStock(0)">清零</el-button>
+            <el-button size="small" type="primary" icon="Finished" :loading="bom.checking" @click="runKitting">执行齐套校验</el-button>
+          </div>
+          <el-alert
+            v-if="bom.kitting"
+            :type="bom.kitting.kittingPassed ? 'success' : 'error'"
+            :closable="false"
+            show-icon
+            :title="bom.kitting.kittingPassed ? '齐套通过，工单已标记为齐套' : `缺料 ${shortCount} 项，工单已标记为缺料`"
+            style="margin-bottom: 8px"
+          />
+          <el-table v-loading="bom.loading" :data="kittingRows" border stripe max-height="480">
+            <el-table-column prop="materialCode" label="物料编码" width="120" />
+            <el-table-column prop="materialName" label="物料名称" min-width="160" />
+            <el-table-column prop="requiredQty" label="含损耗需求" width="110" align="right" />
+            <el-table-column label="可用库存" width="170">
+              <template #default="{ row }">
+                <el-input-number v-model="bom.stock[row.materialCode]" :min="0" :precision="3" size="small" controls-position="right" />
+              </template>
+            </el-table-column>
+            <el-table-column label="缺口" width="110" align="right">
+              <template #default="{ row }">
+                <span :class="{ danger: Number(row.shortageQty) > 0 }">{{ row.shortageQty ?? '-' }}</span>
+              </template>
+            </el-table-column>
             <el-table-column prop="baseUom" label="单位" width="70" />
           </el-table>
         </el-tab-pane>
@@ -140,7 +174,9 @@
 <script setup>
 import { computed, onMounted, reactive, ref } from 'vue'
 import { listWorkOrders, getResources } from '@/api/scheduling'
-import { bomTree, bomRequirements } from '@/api/masterData'
+import { bomTree } from '@/api/masterData'
+import { kittingCheck, workOrderRequirements } from '@/api/closedLoop'
+import { ElMessage } from 'element-plus'
 import { EQUIPMENT_STATUS, WORKER_STATUS, WORK_ORDER_STATUS, fmtTime, tagOf } from '@/utils/dict'
 
 const tab = ref('orders')
@@ -148,7 +184,15 @@ const orderFilter = ref('ALL')
 const orders = ref([])
 const resources = reactive({ equipment: [], workers: [], shifts: [] })
 const loading = reactive({ orders: false })
-const bom = reactive({ visible: false, loading: false, tab: 'req', order: null, tree: [], requirements: [] })
+const bom = reactive({ visible: false, loading: false, checking: false, tab: 'req', order: null, tree: [], requirements: [], stock: {}, kitting: null })
+
+// 齐套只核对外购叶子物料（与后端 WorkOrderMaterialsService 一致）
+const purchased = computed(() => bom.requirements.filter((r) => r.procurementType === '外购'))
+const kittingRows = computed(() => {
+  const result = new Map((bom.kitting?.items || []).map((i) => [i.materialCode, i]))
+  return purchased.value.map((r) => ({ ...r, shortageQty: result.get(r.materialCode)?.shortageQty }))
+})
+const shortCount = computed(() => (bom.kitting?.items || []).filter((i) => Number(i.shortageQty) > 0).length)
 
 const filteredOrders = computed(() =>
   orderFilter.value === 'ALL' ? orders.value : orders.value.filter((o) => o.status === orderFilter.value)
@@ -181,13 +225,33 @@ function withKeys(node, parent = '') {
 }
 
 async function openBom(order) {
-  Object.assign(bom, { visible: true, loading: true, order, tree: [], requirements: [] })
+  Object.assign(bom, { visible: true, loading: true, order, tree: [], requirements: [], stock: {}, kitting: null })
   try {
-    const [tree, req] = await Promise.all([bomTree(order.productCode), bomRequirements(order.productCode, order.quantity)])
+    const [tree, req] = await Promise.all([bomTree(order.productCode), workOrderRequirements(order.id)])
     bom.tree = [withKeys(tree)]
-    bom.requirements = req
+    bom.requirements = req.requirements
   } finally {
     bom.loading = false
+  }
+}
+
+function fillStock(factor) {
+  bom.stock = Object.fromEntries(purchased.value.map((r) => [r.materialCode, Number(r.requiredQty) * factor]))
+  bom.kitting = null
+}
+
+async function runKitting() {
+  bom.checking = true
+  try {
+    const stocks = Object.entries(bom.stock)
+      .filter(([, v]) => v !== null && v !== undefined)
+      .map(([materialCode, availableQty]) => ({ materialCode, availableQty }))
+    bom.kitting = await kittingCheck(bom.order.id, stocks)
+    bom.order.materialReady = bom.kitting.kittingPassed
+    ElMessage[bom.kitting.kittingPassed ? 'success' : 'warning'](bom.kitting.kittingPassed ? '齐套通过' : '存在缺料')
+    loadOrders()
+  } finally {
+    bom.checking = false
   }
 }
 
@@ -198,6 +262,7 @@ onMounted(() => {
 </script>
 
 <style scoped>
+.danger { color: #f56c6c; font-weight: 600; }
 .stat-title { color: #909399; font-size: 14px; }
 .stat-value { margin-top: 8px; font-size: 26px; font-weight: 600; }
 .toolbar { display: flex; gap: 12px; margin-bottom: 12px; align-items: center; }

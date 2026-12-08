@@ -10,7 +10,7 @@ import { ElMessage } from 'element-plus'
  *     code === 'OK'（兼容 200）视为成功；失败时使用真实 HTTP 状态码（400/404/409/500）
  *
  * 成功时 resolve(data)，调用方直接拿业务数据；失败时统一弹窗（附 traceId 便于在监控页定位）并 reject(ApiError)。
- * 调用方传 { silent: true } 可关闭自动弹窗（例如探测“接口尚未上线”时自行提示）。
+ * 调用方传 { silent: true } 可关闭自动弹窗，自行处理错误。
  */
 const service = axios.create({
   baseURL: import.meta.env.VITE_API_BASE || '',

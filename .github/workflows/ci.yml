@@ -100,7 +100,7 @@ jobs:
           MES_DB_PASSWORD: ci_only_password
         run: |
           chmod +x mvnw
-          ./mvnw -B -ntp test -Dtest='MySql*IntegrationTest' -Dsurefire.failIfNoSpecifiedTests=false
+          ./mvnw -B -ntp test -Dtest='MySql*Test' -Dsurefire.failIfNoSpecifiedTests=false
 
       - name: Upload integration test reports
         if: always()
