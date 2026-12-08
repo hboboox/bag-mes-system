@@ -87,7 +87,7 @@
 
 ---
 
-## ADR-008 两套接口契约暂时并存
+## ADR-008 两套接口契约暂时并存（待决部分已由 ADR-012 拍板）
 
 **背景**：新模块约定 `/api/v1/` + `Result<T>{code,status,message,data}`（冻结）；实验三是 `/api/...` + `ApiResponse{code,message,data,traceId,timestamp}`，并使用真实 HTTP 状态码（201/400/404/409/500），其集成测试与截图证据都基于这套契约。
 
@@ -136,3 +136,16 @@
 **取代**：此前未提交的 v2 闭环草案（process_step / employee 等独立表）与实验三表重复，已废弃删除；原 `schema.sql`、`data.sql` 由 02、04 取代。
 
 **已知缺口**：`salary_rule.operation_code` 无外键（`operation.operation_code` 按工单重复，无工序字典表）；`work_order` 无产品编码，暂不能关联 BOM。
+
+---
+
+## ADR-012 架构拍板：业务闭环沿用 ApiResponse；工单关联产品编码；排产结果可发布（2026-12-08）
+
+**决策（架构总控拍板）**：
+1. 实验三 `/api/...` + `ApiResponse` 原样保留；**派工、报工、薪资规则、薪资结算等新业务接口统一用 `/api/...` + `ApiResponse<T>`**。物料/BOM/导入/监控继续用 `/api/v1` + `Result<T>`。删除占位类 `controller.WorkOrderController`（`/api/v1/work-orders/{workOrderNo}`）及 `WorkOrderDetailDTO`。本条取代 ADR-008 的待决部分。
+2. 新业务代码放在 `com.example.mes.closedloop.*`，复用 `scheduling.common.ApiResponse` 与 `scheduling.exception.BusinessException`；实验三的 `GlobalExceptionHandler` 作用范围扩展为 `{scheduling, closedloop}` 两个包，`@MapperScan` 增加 `closedloop.mapper`。
+3. `work_order` 增加可空列 `product_code`（关联 `mes_bom.parent_code`），演示工单 DEMO-BAG-001 填 `F-001`。`WorkOrderRequest` 增加可选末尾字段 `productCode`，并保留原 7 参数构造，实验二/三请求体与测试不受影响。
+4. `scheduling_result.ck_result_status` 增加 `PUBLISHED`。**同时修改实验三 `ExecutionMapper.booked`**：占用时段的判断从 `scheduling_status='FEASIBLE'` 改为 `IN ('FEASIBLE','PUBLISHED')`。否则发布后的方案不再占用设备和人员，后续排产会重复占用同一资源。
+5. 发布幂等：结果行 `FOR UPDATE` 加锁，再用条件更新 `FEASIBLE→PUBLISHED`，第二次发布返回 409 `ALREADY_PUBLISHED`；`work_dispatch.scheduling_result_detail_id` 由普通索引改为唯一索引 `uk_dispatch_detail`，数据库层保证一条明细最多一张派工单。代价是派工单取消后不能针对同一明细重新派工，需要重新排产。
+
+**已有数据库升级**：`db/migration/V20261208__work_order_product_code_result_published.sql`（只执行一次；新库直接跑 01~04）。

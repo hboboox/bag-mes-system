@@ -31,6 +31,7 @@ public class WorkOrderServiceImpl implements WorkOrderService {
     if (r.dueDate().getNano() % 1000000 != 0) throw BusinessException.invalid("交期最多支持毫秒精度");
     w.setOrderNo(r.orderNo().toUpperCase(Locale.ROOT));
     w.setProductName(r.productName().trim());
+    w.setProductCode(r.productCode() == null ? null : r.productCode().toUpperCase(Locale.ROOT));
     w.setQuantity(r.quantity());
     w.setPriority(r.priority());
     w.setDueDate(r.dueDate());

@@ -6,6 +6,11 @@
 --   1. 去掉首行 SET NAMES utf8mb4；用 mysql 客户端导入时请加 --default-character-set=utf8mb4
 --   2. BOOLEAN 列的 CHECK 把 0/1 写成 FALSE/TRUE（MySQL 中 FALSE=0、TRUE=1，H2 不允许 BOOLEAN 与整数比较）：
 --      ck_order_material、ck_param_priority、ck_param_flags 三处
+-- 架构评审后的扩展（2026-12-08，ADR-012）：
+--   3. work_order 增加可空列 product_code（关联 mes_bom.parent_code）及索引 idx_order_product；
+--      不加外键：mes_material 在 02 才建表，且实验二/三存量工单没有产品编码
+--   4. ck_result_status 增加 PUBLISHED（排产结果发布后生成派工单）
+--   已有库升级见 db/migration/V20261208__work_order_product_code_result_published.sql
 -- =============================================================
 -- 模拟实验专用；无DROP、TRUNCATE。首次导入前选择专用库。MySQL >= 8.0.16
 
@@ -13,6 +18,7 @@ CREATE TABLE IF NOT EXISTS `work_order` (
   id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY COMMENT '工单主键',
   order_no VARCHAR(50) NOT NULL COMMENT '工单业务编号',
   product_name VARCHAR(100) NOT NULL COMMENT '箱包产品名',
+  product_code VARCHAR(50) NULL COMMENT '产品编码（关联 mes_bom.parent_code）',
   quantity INT NOT NULL COMMENT '整批件数',
   priority TINYINT NOT NULL COMMENT '1最低5最高',
   due_date DATETIME(3) NOT NULL COMMENT '上海本地交期',
@@ -22,6 +28,7 @@ CREATE TABLE IF NOT EXISTS `work_order` (
   updated_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
   UNIQUE KEY uk_order_no (order_no),
   KEY idx_order_selection (status,material_ready,priority DESC,due_date ASC,id ASC),
+  KEY idx_order_product (product_code),
   CONSTRAINT ck_order_qty CHECK (quantity BETWEEN 1 AND 1000000),
   CONSTRAINT ck_order_priority CHECK (priority BETWEEN 1 AND 5),
   CONSTRAINT ck_order_material CHECK (material_ready IN (FALSE,TRUE)),
@@ -176,7 +183,7 @@ CREATE TABLE IF NOT EXISTS `scheduling_result` (
   UNIQUE KEY uk_result_version (task_id,version_no),
   CONSTRAINT fk_result_task FOREIGN KEY (task_id) REFERENCES scheduling_task(id) ON DELETE RESTRICT,
   CONSTRAINT ck_result_version CHECK (version_no>0),
-  CONSTRAINT ck_result_status CHECK (scheduling_status IN ('DRAFT','FEASIBLE','INFEASIBLE'))
+  CONSTRAINT ck_result_status CHECK (scheduling_status IN ('DRAFT','FEASIBLE','INFEASIBLE','PUBLISHED'))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 CREATE TABLE IF NOT EXISTS `scheduling_result_detail` (

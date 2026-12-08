@@ -6,7 +6,7 @@
 --           → worker → worker_skill → worker_shift
 --   第二段  物料主数据 67 条 + BOM 41 条（由 scripts/gen_sql_from_excel.py 在标记之间重新生成，勿手改）
 --           mes_material → mes_bom（BOM 外键引用 material_code，因此物料必须先插入）
--- 两段之间没有外键关系，自增 ID 不会互相冲突。
+-- 两段之间没有外键关系，自增 ID 不会互相冲突。第三段给演示工单补产品编码（只填空值，可重复执行）。
 -- 与原 data.sql 的差异：START TRANSACTION 改为等价的 BEGIN（H2 测试库不认 START TRANSACTION），末尾 COMMIT 移到物料段之后。
 -- =============================================================
 -- 箱包制造模拟数据；重复导入仅补不存在的业务编号，不更新、不删除已有数据。
@@ -187,4 +187,6 @@ INSERT INTO mes_bom (bom_level, parent_code, component_code, qty_per, loss_rate,
 INSERT INTO mes_bom (bom_level, parent_code, component_code, qty_per, loss_rate, qty_with_loss, operation, remark) SELECT 2, 'G-004', 'M06-008', 4.0000, 0.0200, 4.080, NULL, NULL WHERE NOT EXISTS (SELECT 1 FROM mes_bom WHERE parent_code = 'G-004' AND component_code = 'M06-008');
 INSERT INTO mes_bom (bom_level, parent_code, component_code, qty_per, loss_rate, qty_with_loss, operation, remark) SELECT 2, 'G-004', 'M08-001', 60.0000, 0.0500, 63.000, NULL, NULL WHERE NOT EXISTS (SELECT 1 FROM mes_bom WHERE parent_code = 'G-004' AND component_code = 'M08-001');
 -- <<< END GENERATED: material_bom
+-- 第三段  演示工单关联产品编码（ADR-012）：DEMO-BAG-001 关联模板中唯一的成品 F-001，用于 BOM 物料需求与齐套演示
+UPDATE work_order SET product_code='F-001' WHERE order_no='DEMO-BAG-001' AND product_code IS NULL;
 COMMIT;

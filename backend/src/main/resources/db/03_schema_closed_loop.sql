@@ -18,7 +18,7 @@
 CREATE TABLE IF NOT EXISTS `work_dispatch` (
   id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY COMMENT '派工单主键',
   dispatch_no VARCHAR(50) NOT NULL COMMENT '派工单业务编号',
-  scheduling_result_detail_id BIGINT NOT NULL COMMENT '来源排产明细 → scheduling_result_detail.id（仅 SCHEDULED 行可派工，Service 校验）',
+  scheduling_result_detail_id BIGINT NOT NULL COMMENT '来源排产明细 → scheduling_result_detail.id（仅 SCHEDULED 行可派工；唯一，一条明细只生成一张派工单）',
   work_order_id BIGINT NOT NULL COMMENT '工单 → work_order.id',
   operation_id BIGINT NOT NULL COMMENT '工序 → operation.id（须属于同一工单）',
   equipment_id BIGINT NOT NULL COMMENT '设备 → equipment.id',
@@ -32,7 +32,7 @@ CREATE TABLE IF NOT EXISTS `work_dispatch` (
   updated_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
   UNIQUE KEY uk_dispatch_no (dispatch_no),
   UNIQUE KEY uk_dispatch_owner (id, work_order_id, operation_id, worker_id),
-  KEY idx_dispatch_detail (scheduling_result_detail_id),
+  UNIQUE KEY uk_dispatch_detail (scheduling_result_detail_id),
   KEY idx_dispatch_worker_status (worker_id, status, plan_start_time),
   KEY idx_dispatch_equipment_window (equipment_id, plan_start_time, plan_end_time),
   CONSTRAINT fk_dispatch_detail FOREIGN KEY (scheduling_result_detail_id) REFERENCES scheduling_result_detail(id) ON DELETE RESTRICT,

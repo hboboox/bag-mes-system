@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.example.mes.scheduling.mapper.WorkOrderMapper">
-  <sql id="columns">`id`,`order_no`,`product_name`,`quantity`,`priority`,`due_date`,`material_ready`,`status`,`created_at`,`updated_at`</sql>
+  <sql id="columns">`id`,`order_no`,`product_name`,`product_code`,`quantity`,`priority`,`due_date`,`material_ready`,`status`,`created_at`,`updated_at`</sql>
   <select id="findById" resultType="com.example.mes.scheduling.entity.WorkOrder">SELECT <include refid="columns"/> FROM `work_order` WHERE id=#{id}</select>
   <select id="lockById" resultType="com.example.mes.scheduling.entity.WorkOrder">SELECT <include refid="columns"/> FROM `work_order` WHERE id=#{id} FOR UPDATE</select>
   <select id="findAll" resultType="com.example.mes.scheduling.entity.WorkOrder">SELECT <include refid="columns"/> FROM `work_order` ORDER BY id LIMIT #{limit} OFFSET #{offset}</select>
-  <insert id="insert" useGeneratedKeys="true" keyProperty="id">INSERT INTO `work_order` (`order_no`,`product_name`,`quantity`,`priority`,`due_date`,`material_ready`,`status`) VALUES (#{orderNo},#{productName},#{quantity},#{priority},#{dueDate},#{materialReady},#{status})</insert>
-  <update id="update">UPDATE `work_order` SET `order_no`=#{orderNo},`product_name`=#{productName},`quantity`=#{quantity},`priority`=#{priority},`due_date`=#{dueDate},`material_ready`=#{materialReady},`status`=#{status} WHERE id=#{id}</update>
+  <insert id="insert" useGeneratedKeys="true" keyProperty="id">INSERT INTO `work_order` (`order_no`,`product_name`,`product_code`,`quantity`,`priority`,`due_date`,`material_ready`,`status`) VALUES (#{orderNo},#{productName},#{productCode},#{quantity},#{priority},#{dueDate},#{materialReady},#{status})</insert>
+  <update id="update">UPDATE `work_order` SET `order_no`=#{orderNo},`product_name`=#{productName},`product_code`=#{productCode},`quantity`=#{quantity},`priority`=#{priority},`due_date`=#{dueDate},`material_ready`=#{materialReady},`status`=#{status} WHERE id=#{id}</update>
   <delete id="delete">DELETE FROM `work_order` WHERE id=#{id}</delete>
 </mapper>

@@ -47,7 +47,7 @@ public interface ExecutionMapper {
       FROM scheduling_result_detail d
       JOIN scheduling_result r ON r.id=d.result_id
       JOIN work_order w ON w.id=d.work_order_id
-      WHERE d.scheduling_status='SCHEDULED' AND r.scheduling_status='FEASIBLE'
+      WHERE d.scheduling_status='SCHEDULED' AND r.scheduling_status IN ('FEASIBLE','PUBLISHED')
         AND d.start_time < #{end} AND d.end_time > #{from}
       ORDER BY d.start_time,d.id
       """)

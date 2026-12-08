@@ -37,12 +37,13 @@ class ApiIntegrationTest {
 
     @Test
     void resultHasFourFields() throws Exception {
-        mvc.perform(get("/api/v1/work-orders/WO20260830001"))
+        // 原占位接口 /api/v1/work-orders 已按 ADR-012 删除，改用物料详情校验 Result 四字段
+        mvc.perform(get("/api/v1/materials/F-001"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.code").value(200))
                 .andExpect(jsonPath("$.status").value(true))
                 .andExpect(jsonPath("$.message").exists())
-                .andExpect(jsonPath("$.data.workOrderNo").value("WO20260830001"));
+                .andExpect(jsonPath("$.data.materialCode").value("F-001"));
     }
 
     @Test

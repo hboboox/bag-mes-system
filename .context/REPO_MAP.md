@@ -22,12 +22,13 @@ bag-mes-system/
 │       │   ├── mapper/          # MyBatis-Plus BaseMapper
 │       │   ├── service/         # MaterialService、BomService、ExcelImportService、OperationLogService
 │       │   ├── vo/              # Result<T>（冻结）、PageVO、BomNodeVO、MaterialRequirementVO、ImportResultVO
-│       │   └── scheduling/      # 实验三排产底座：controller/service/mapper/dto/enums/exception/web（ApiResponse、AccessLogFilter）
+│       │   ├── scheduling/      # 实验三排产底座：controller/service/mapper/dto/enums/exception/web（ApiResponse、AccessLogFilter）
+│       │   └── closedloop/      # 业务闭环：派工（已完成）、报工、薪资（待开发），复用 scheduling 的 ApiResponse/BusinessException
 │       ├── main/resources/
 │       │   ├── application.properties
 │       │   ├── logback-spring.xml   # 实验三日志配置（traceId）
 │       │   ├── mapper/scheduling/*.xml  # 实验三 XML Mapper
-│       │   └── db/01_schema_scheduling.sql, 02_schema_material_bom.sql, 03_schema_closed_loop.sql, 04_data_seed.sql
+│       │   └── db/01_schema_scheduling.sql, 02_schema_material_bom.sql, 03_schema_closed_loop.sql, 04_data_seed.sql, migration/（旧库升级脚本，不自动执行）
 │       └── test/                # H2 集成测试 + 单元测试；scheduling/MySqlIntegrationTest（MES_TEST_MYSQL=true 才执行）
 ├── frontend/                    # Vue 3 + Vite + Element Plus
 │   └── src/
@@ -45,7 +46,6 @@ bag-mes-system/
 
 | 方法 | 路径 | 说明 |
 |---|---|---|
-| GET | /api/v1/work-orders/{workOrderNo} | 工单详情（原工程模拟数据） |
 | GET | /api/v1/materials | 物料分页：keyword、materialGroup、procurementType、page、size |
 | GET/PUT/DELETE | /api/v1/materials/{code} | 物料详情 / 修改 / 删除（被 BOM 引用时拒绝删除） |
 | POST | /api/v1/materials | 新增物料 |
@@ -71,6 +71,15 @@ bag-mes-system/
 | POST | /api/scheduling-tasks/{id}/cancel | 取消任务 |
 | POST | /api/scheduling-tasks/{id}/execute、/compare | 执行排产 / 策略对比 |
 | GET | /api/scheduling-tasks/{id}/results | 排产结果 |
+
+业务闭环模块（`com.example.mes.closedloop`，同样使用 `/api/...` + `ApiResponse`，ADR-012）：
+
+| 方法 | 路径 | 说明 |
+|---|---|---|
+| POST | /api/scheduling-tasks/{taskId}/publish | 发布 FEASIBLE 排产结果并生成派工单 |
+| GET | /api/dispatches | 派工单列表：status、workerId、workOrderId、taskId |
+| GET | /api/dispatches/{id} | 派工单详情 |
+| PATCH | /api/dispatches/{id}/status | 派工状态流转 |
 
 ## 自动化资产
 

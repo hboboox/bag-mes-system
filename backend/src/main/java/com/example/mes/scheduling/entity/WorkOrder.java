@@ -6,6 +6,8 @@ public class WorkOrder {
   private Long id;
   private String orderNo;
   private String productName;
+  /** 产品编码，关联 mes_bom.parent_code；实验二/三存量工单为空（ADR-012）。 */
+  private String productCode;
   private Integer quantity;
   private Integer priority;
   private LocalDateTime dueDate;
@@ -36,6 +38,14 @@ public class WorkOrder {
 
   public void setProductName(String productName) {
     this.productName = productName;
+  }
+
+  public String getProductCode() {
+    return productCode;
+  }
+
+  public void setProductCode(String productCode) {
+    this.productCode = productCode;
   }
 
   public Integer getQuantity() {

@@ -11,7 +11,7 @@
 | 后端 | Java 21 · Spring Boot 4.0.0 · MyBatis-Plus 3.5.19 · MySQL 8 · Apache POI 5.5.1 |
 | 前端 | Vue 3 · Vite · Element Plus · Axios · Vue Router |
 | 包结构 | `com.example.mes`（controller / service / mapper / entity / dto / vo / common / config / aspect）；实验三排产底座在 `com.example.mes.scheduling.*` |
-| 接口规范 | 新模块：前缀 `/api/v1/` + `Result<T>{code, status, message, data}`（**结构冻结**）；实验三排产模块：`/api/...` + `ApiResponse{code, message, data, traceId, timestamp}`，原样保留（ADR-008） |
+| 接口规范 | 排产（实验三）与业务闭环（派工/报工/薪资）：`/api/...` + `ApiResponse{code, message, data, traceId, timestamp}`（ADR-012，新增接口一律用这套）；物料/BOM/导入/监控：`/api/v1/` + `Result<T>{code, status, message, data}`（**结构冻结**） |
 | CI | GitHub Actions：后端 `mvnw verify`（H2）+ MySQL 8.4 执行 01~04 两遍并校验 22 表/数据量 + 实验三 `MySqlIntegrationTest` + 前端 `vite build` |
 
 ## 2. 当前阶段
@@ -34,7 +34,15 @@
 - [x] 实验一 PNG、实验三架构图/证据/截图、实验二接口文档归档到 `docs/assets/`、`docs/接口文档.md`
 - [x] 测试：H2 32 个通过；`MySqlIntegrationTest`（2 个）在 CI 的真实 MySQL 上执行
 
-**下一阶段：阶段 1 派工 → 报工 → 计薪的实体/Service/接口**（见 `WBS.md`）
+**阶段 1：规范对齐 + 排产发布与派工（成员 A，已完成，2026-12-08）**
+
+- [x] 删除占位接口 `/api/v1/work-orders/{workOrderNo}`；`work_order.product_code` 关联 BOM；结果状态增加 PUBLISHED（ADR-012）
+- [x] `POST /api/scheduling-tasks/{taskId}/publish`、`GET /api/dispatches`、`GET /api/dispatches/{id}`、`PATCH /api/dispatches/{id}/status`
+- [x] 测试：H2 `DispatchApiTest` 7 个；真实 MySQL `MySqlDispatchIntegrationTest`（执行排产 → 发布 → 流转）在 CI 执行
+
+**进行中 / 待开发**
+- 报工、薪资规则、薪资结算后端（交给 Codex 基于 `main` 开分支）：放在 `com.example.mes.closedloop`，复用 `scheduling.common.ApiResponse` 与 `scheduling.exception.BusinessException`
+- 前端 5 个演示页面（成员 A）
 
 ## 3. 关键约束
 
@@ -65,7 +73,7 @@ cd frontend && npm install && npm run dev   # http://localhost:5173
 | 1 | 模板「BOM清单」的「装配工序」列填的是部位说明（侧袋、主袋…），不是工序枚举 | 落库到 remark，operation 置空，见 ADR-005；需老师确认 |
 | 2 | 模板 BOM 只有 F-001 一个成品，排产演示数据不足 | 阶段 1 补充 2~3 个款号 BOM |
 | 3 | Redis 依赖保留但未使用 | 阶段 3 用于排产结果缓存，或移除 |
-| 4 | 两套接口契约并存（`/api/v1`+`Result<T>` 与实验三 `/api/`+`ApiResponse`），且有两个工单接口 | ADR-008；是否统一待用户决定 |
+| 4 | 两套接口契约并存（`/api/v1`+`Result<T>` 与 `/api/`+`ApiResponse`） | 已拍板（ADR-012）：业务模块用 `ApiResponse`，前端 Axios 同时兼容两种 |
 | 5 | `salary_rule.operation_code` 无法加外键：`operation` 表按工单逐行存工序，`operation_code` 不唯一，也没有工序字典表 | 先用 CHECK 外的 Service 校验；如需强约束，新增工序字典表 |
-| 6 | `work_order` 只有 `product_name`，没有产品编码，无法关联 `mes_material`/`mes_bom` 做齐料计算 | 下一阶段给 work_order 增加 `product_code`（需改实验三表，先征求同意） |
+| 6 | `work_order.product_code` 无外键（mes_material 在 02 才建表） | 已加可空列和索引；写入时由 Service 校验存在性（待做） |
 | 7 | `docs/assets/experiment-03/evidence/` 日志里含本机 Windows 路径（用户名） | 已公开；如介意可脱敏后重新提交 |
