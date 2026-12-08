@@ -1,0 +1,40 @@
+﻿# ===== 构建产物 =====
+target/
+dist/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+# ===== 依赖 =====
+node_modules/
+.mvn/wrapper/maven-wrapper.jar
+
+# ===== IDE =====
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.classpath
+.project
+.settings/
+.factorypath
+.apt_generated
+.sts4-cache
+.springBeans
+
+# ===== 环境与日志 =====
+.env
+.env.local
+.env.*.local
+*.log
+logs/
+
+# ===== 系统文件 =====
+.DS_Store
+Thumbs.db
+~$*
+
+# ===== 原始压缩包（已解压为 backend/，不入库） =====
+*.zip
+HELP.md

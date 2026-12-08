@@ -1,0 +1,26 @@
+{
+  "name": "bag-mes-frontend",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "description": "箱包企业制造执行系统（MES）管理后台",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@element-plus/icons-vue": "^2.3.2",
+    "axios": "^1.22.0",
+    "element-plus": "^2.14.9",
+    "vue": "^3.5.47",
+    "vue-router": "^5.6.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.1.1",
+    "vite": "^8.4.1"
+  },
+  "engines": {
+    "node": ">=20.19"
+  }
+}
