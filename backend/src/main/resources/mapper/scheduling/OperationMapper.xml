@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mes.scheduling.mapper.OperationMapper">
+  <sql id="columns">`id`,`work_order_id`,`operation_code`,`operation_name`,`sequence_no`,`standard_processing_time`,`predecessor_operation_id`,`required_skill_code`,`created_at`,`updated_at`</sql>
+  <select id="findById" resultType="com.example.mes.scheduling.entity.Operation">SELECT <include refid="columns"/> FROM `operation` WHERE id=#{id}</select>
+  <select id="lockById" resultType="com.example.mes.scheduling.entity.Operation">SELECT <include refid="columns"/> FROM `operation` WHERE id=#{id} FOR UPDATE</select>
+  <select id="findAll" resultType="com.example.mes.scheduling.entity.Operation">SELECT <include refid="columns"/> FROM `operation` ORDER BY id LIMIT #{limit} OFFSET #{offset}</select>
+  <insert id="insert" useGeneratedKeys="true" keyProperty="id">INSERT INTO `operation` (`work_order_id`,`operation_code`,`operation_name`,`sequence_no`,`standard_processing_time`,`predecessor_operation_id`,`required_skill_code`) VALUES (#{workOrderId},#{operationCode},#{operationName},#{sequenceNo},#{standardProcessingTime},#{predecessorOperationId},#{requiredSkillCode})</insert>
+  <update id="update">UPDATE `operation` SET `work_order_id`=#{workOrderId},`operation_code`=#{operationCode},`operation_name`=#{operationName},`sequence_no`=#{sequenceNo},`standard_processing_time`=#{standardProcessingTime},`predecessor_operation_id`=#{predecessorOperationId},`required_skill_code`=#{requiredSkillCode} WHERE id=#{id}</update>
+  <delete id="delete">DELETE FROM `operation` WHERE id=#{id}</delete>
+  <select id="findByWorkOrderId" resultType="com.example.mes.scheduling.entity.Operation">SELECT <include refid="columns"/> FROM operation WHERE work_order_id=#{workOrderId} ORDER BY sequence_no</select>
+</mapper>

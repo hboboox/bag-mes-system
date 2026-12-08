@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mes.scheduling.mapper.SchedulingTaskMapper">
+  <sql id="columns">id,task_no,request_key,active_fingerprint,strategy_type,param_snapshot,selection_snapshot,status,plan_start_time,plan_end_time,remark,created_at,updated_at</sql>
+  <select id="findById" resultType="com.example.mes.scheduling.entity.SchedulingTask">SELECT <include refid="columns"/> FROM scheduling_task WHERE id=#{id}</select>
+  <select id="lockById" resultType="com.example.mes.scheduling.entity.SchedulingTask">SELECT <include refid="columns"/> FROM scheduling_task WHERE id=#{id} FOR UPDATE</select>
+  <select id="findAll" resultType="com.example.mes.scheduling.entity.SchedulingTask">SELECT <include refid="columns"/> FROM scheduling_task ORDER BY id DESC LIMIT #{limit} OFFSET #{offset}</select>
+  <insert id="insert" useGeneratedKeys="true" keyProperty="id">INSERT INTO scheduling_task (task_no,request_key,active_fingerprint,strategy_type,param_snapshot,selection_snapshot,status,plan_start_time,plan_end_time,remark) VALUES (#{taskNo},#{requestKey},#{activeFingerprint},#{strategyType},#{paramSnapshot},#{selectionSnapshot},#{status},#{planStartTime},#{planEndTime},#{remark})</insert>
+  <insert id="insertParam">INSERT INTO scheduling_strategy_param (task_id,priority_first,due_date_tolerance_minutes,setup_penalty_minutes,balance_load,minimize_idle) VALUES (#{taskId},#{priorityFirst},#{dueDateToleranceMinutes},#{setupPenaltyMinutes},#{balanceLoad},#{minimizeIdle})</insert>
+  <insert id="insertWorkOrder">INSERT INTO task_work_order (task_id,work_order_id) VALUES (#{taskId},#{workOrderId})</insert>
+  <insert id="reserve">INSERT INTO work_order_reservation (task_id,work_order_id) VALUES (#{taskId},#{workOrderId})</insert>
+  <update id="cancel">UPDATE scheduling_task SET status='CANCELLED',active_fingerprint=NULL WHERE id=#{id} AND status='PENDING'</update>
+  <delete id="releaseReservations">DELETE FROM work_order_reservation WHERE task_id=#{taskId}</delete>
+</mapper>

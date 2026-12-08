@@ -1,5 +1,7 @@
 """
-从《箱包BOM与物料主数据模板.xlsx》生成 backend/src/main/resources/db/data.sql。
+从《箱包BOM与物料主数据模板.xlsx》重新生成 backend/src/main/resources/db/04_data_seed.sql 中
+“-- >>> BEGIN GENERATED: material_bom” 与 “-- <<< END GENERATED: material_bom” 之间的物料/BOM 段，
+文件其余部分（实验二/三排产种子数据）保持不变。
 
 用法（仓库根目录）:
     pip install openpyxl
@@ -11,6 +13,8 @@
   与 Excel ROUND 一致，避免浮点误差。
 - BOM「装配工序」列在模板中实际填的是部位/说明文字（如“侧袋”“主袋”“1箱装20个”），
   不属于 裁料/车缝/总装/包装 枚举，因此落库到 remark，operation 置 NULL（见 .context/ADR.md ADR-005）。
+- 幂等：INSERT ... SELECT ... WHERE NOT EXISTS（物料按 material_code，BOM 按 parent_code+component_code，
+  根节点 parent_code 为 NULL 时用 IS NULL 判断），可重复执行，风格与实验三 data.sql 一致。
 - 校验：物料 67 条、BOM 41 条，BOM 子件/父件编码均存在于物料主数据，类别码与编码前缀一致。
 """
 from decimal import Decimal, ROUND_HALF_UP
@@ -21,7 +25,9 @@ import openpyxl
 
 ROOT = Path(__file__).resolve().parent.parent
 XLSX = ROOT / "箱包BOM与物料主数据模板.xlsx"
-OUT = ROOT / "backend" / "src" / "main" / "resources" / "db" / "data.sql"
+OUT = ROOT / "backend" / "src" / "main" / "resources" / "db" / "04_data_seed.sql"
+BEGIN = "-- >>> BEGIN GENERATED: material_bom"
+END = "-- <<< END GENERATED: material_bom"
 
 OPERATIONS = {"裁料", "车缝", "总装", "包装"}
 
@@ -79,31 +85,35 @@ def main():
     assert len(boms) == 41, len(boms)
 
     lines = [
-        "-- =============================================================",
-        "-- 箱包 MES 初始化数据（由 scripts/gen_sql_from_excel.py 自动生成，勿手改）",
-        "-- 来源：箱包BOM与物料主数据模板.xlsx",
-        f"-- 物料主数据 {len(materials)} 条，BOM 清单 {len(boms)} 条",
+        BEGIN,
+        f"-- 来源：箱包BOM与物料主数据模板.xlsx；物料主数据 {len(materials)} 条，BOM 清单 {len(boms)} 条",
         "-- qty_with_loss = ROUND(qty_per * (1 + loss_rate), 3)",
-        "-- =============================================================",
-        "",
         "-- ---------- mes_material ----------",
     ]
     for m in materials:
         code, group, group_name, name, spec, uom, proc, loss, remark = m
         lines.append(
             "INSERT INTO mes_material (material_code, material_group, group_name, material_name, specification, "
-            "base_uom, procurement_type, loss_rate, remark) VALUES "
-            f"({q(code)}, {q(group)}, {q(group_name)}, {q(name)}, {q(spec)}, {q(uom)}, {q(proc)}, {dec(loss, 4)}, {q(remark)});"
+            "base_uom, procurement_type, loss_rate, remark) "
+            f"SELECT {q(code)}, {q(group)}, {q(group_name)}, {q(name)}, {q(spec)}, {q(uom)}, {q(proc)}, {dec(loss, 4)}, {q(remark)} "
+            f"WHERE NOT EXISTS (SELECT 1 FROM mes_material WHERE material_code = {q(code)});"
         )
-    lines += ["", "-- ---------- mes_bom ----------"]
+    lines.append("-- ---------- mes_bom ----------")
     for b in boms:
         level, parent, comp, qty, loss, qwl, op, note = b
+        parent_cond = "parent_code IS NULL" if parent is None else f"parent_code = {q(parent)}"
         lines.append(
-            "INSERT INTO mes_bom (bom_level, parent_code, component_code, qty_per, loss_rate, qty_with_loss, operation, remark) VALUES "
-            f"({level}, {q(parent)}, {q(comp)}, {dec(qty, 4)}, {dec(loss, 4)}, {dec(qwl, 3)}, {q(op)}, {q(note)});"
+            "INSERT INTO mes_bom (bom_level, parent_code, component_code, qty_per, loss_rate, qty_with_loss, operation, remark) "
+            f"SELECT {level}, {q(parent)}, {q(comp)}, {dec(qty, 4)}, {dec(loss, 4)}, {dec(qwl, 3)}, {q(op)}, {q(note)} "
+            f"WHERE NOT EXISTS (SELECT 1 FROM mes_bom WHERE {parent_cond} AND component_code = {q(comp)});"
         )
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    lines.append(END)
+    text = OUT.read_text(encoding="utf-8")
+    if text.count(BEGIN) != 1 or text.count(END) != 1:
+        sys.exit(f"{OUT} 中生成标记缺失或重复")
+    head, rest = text.split(BEGIN, 1)
+    _, tail = rest.split(END, 1)
+    OUT.write_text(head + "\n".join(lines) + tail, encoding="utf-8", newline="\n")
     print(f"OK: {OUT} materials={len(materials)} boms={len(boms)}")
 
 

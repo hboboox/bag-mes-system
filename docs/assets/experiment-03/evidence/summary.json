@@ -1,0 +1,86 @@
+{
+  "run": "2b18c6d8",
+  "passed": true,
+  "batch": [
+    {
+      "id": 6,
+      "orderNo": "E3-2B18C6D8-ORD1",
+      "productName": "商务双肩包",
+      "quantity": 30,
+      "priority": 2,
+      "dueDate": "2026-12-01T16:45:00",
+      "materialReady": true,
+      "status": "RELEASED",
+      "createdAt": "2026-12-02T19:30:00.233",
+      "updatedAt": "2026-12-02T19:30:00.233"
+    },
+    {
+      "id": 7,
+      "orderNo": "E3-2B18C6D8-RUSH",
+      "productName": "急单拉链包",
+      "quantity": 30,
+      "priority": 5,
+      "dueDate": "2026-12-01T10:30:00",
+      "materialReady": true,
+      "status": "RELEASED",
+      "createdAt": "2026-12-02T19:30:00.364",
+      "updatedAt": "2026-12-02T19:30:00.364"
+    },
+    {
+      "id": 8,
+      "orderNo": "E3-2B18C6D8-ORD2",
+      "productName": "轻便手提袋",
+      "quantity": 30,
+      "priority": 3,
+      "dueDate": "2026-12-01T15:00:00",
+      "materialReady": true,
+      "status": "RELEASED",
+      "createdAt": "2026-12-02T19:30:00.442",
+      "updatedAt": "2026-12-02T19:30:00.442"
+    },
+    {
+      "id": 9,
+      "orderNo": "E3-2B18C6D8-ORD3",
+      "productName": "轻便手提袋",
+      "quantity": 30,
+      "priority": 3,
+      "dueDate": "2026-12-01T15:00:00",
+      "materialReady": true,
+      "status": "RELEASED",
+      "createdAt": "2026-12-02T19:30:00.536",
+      "updatedAt": "2026-12-02T19:30:00.536"
+    }
+  ],
+  "metrics": {
+    "recommended": {
+      "status": "FEASIBLE",
+      "scheduled": 8,
+      "totalOperations": 8,
+      "onTimeOrders": 4,
+      "totalOrders": 4,
+      "occupiedSpanMinutes": 405.0,
+      "processingMinutes": 495.0,
+      "capacityMinutes": 1080.0,
+      "utilizationPct": 45.833333333333336,
+      "hardViolations": 0,
+      "computeMedianMs": 0.6196
+    },
+    "baseline": {
+      "status": "INFEASIBLE",
+      "scheduled": 6,
+      "totalOperations": 8,
+      "onTimeOrders": 3,
+      "totalOrders": 4,
+      "occupiedSpanMinutes": 355.0,
+      "processingMinutes": 430.0,
+      "capacityMinutes": 1080.0,
+      "utilizationPct": 39.81481481481482,
+      "hardViolations": 0,
+      "computeMedianMs": 0.3473
+    }
+  },
+  "comparisonHttpMedianMs": 31.6124,
+  "mainTaskId": 2,
+  "resultId": 1,
+  "requestCount": 53
+}

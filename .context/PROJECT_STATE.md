@@ -10,9 +10,9 @@
 | 远程仓库 | https://github.com/hboboox/bag-mes-system |
 | 后端 | Java 21 · Spring Boot 4.0.0 · MyBatis-Plus 3.5.19 · MySQL 8 · Apache POI 5.5.1 |
 | 前端 | Vue 3 · Vite · Element Plus · Axios · Vue Router |
-| 包结构 | `com.example.mes`（controller / service / mapper / entity / dto / vo / common / config / aspect） |
-| 接口规范 | 前缀 `/api/v1/`；统一响应 `Result<T>{code, status, message, data}`（**结构冻结，不得修改**） |
-| CI | GitHub Actions：后端 `mvnw verify`（H2）+ MySQL 8 脚本校验 + 前端 `vite build` |
+| 包结构 | `com.example.mes`（controller / service / mapper / entity / dto / vo / common / config / aspect）；实验三排产底座在 `com.example.mes.scheduling.*` |
+| 接口规范 | 新模块：前缀 `/api/v1/` + `Result<T>{code, status, message, data}`（**结构冻结**）；实验三排产模块：`/api/...` + `ApiResponse{code, message, data, traceId, timestamp}`，原样保留（ADR-008） |
+| CI | GitHub Actions：后端 `mvnw verify`（H2）+ MySQL 8.4 执行 01~04 两遍并校验 22 表/数据量 + 实验三 `MySqlIntegrationTest` + 前端 `vite build` |
 
 ## 2. 当前阶段
 
@@ -20,16 +20,26 @@
 
 - [x] `mes/` 工程规范化为 `backend/`，补齐依赖与分层
 - [x] 全局异常处理 `GlobalExceptionHandler`、AOP 耗时监控 + 操作日志审计 `ApiLogAspect`
-- [x] 解析 Excel 模板 → `db/schema.sql`、`db/data.sql`（67 物料 / 41 BOM）
+- [x] 解析 Excel 模板 → 物料/BOM 初始化数据（67 物料 / 41 BOM，现位于 `db/04_data_seed.sql` 生成段）
 - [x] 物料主数据 CRUD、BOM 多级展开、物料需求计算、Excel 导入接口
 - [x] 前端骨架：五大菜单、物料/BOM/导入/操作日志页面
 - [x] 交付文档模板（docs/01~04）、CI 流水线
 
-**下一阶段：阶段 1 需求细化与工艺路线建模**（见 `WBS.md` 2.x）
+**阶段 0.5：实验一~三底座合并（已完成，2026-12-08）**
+
+- [x] `JavaEE-Experiment-03/mes-scheduling` 并入 `backend/`，包迁移到 `com.example.mes.scheduling.*`（ADR-007）
+- [x] Boot 3.5 → 4.0 适配：Jackson 3、TestRestTemplate 新包、MyBatis-Plus starter 承载实验三 XML Mapper（ADR-009）
+- [x] 同名 Bean（WorkOrderController、GlobalExceptionHandler）用全限定名 Bean 命名解决；实验三异常处理按包隔离（ADR-010）
+- [x] 数据库脚本重组为 `db/01~04`：15 张排产表 + 物料/BOM 2 张 + 闭环 4 张（派工/报工/薪资规则/薪资结算）+ 审计 1 张 = 22 张
+- [x] 实验一 PNG、实验三架构图/证据/截图、实验二接口文档归档到 `docs/assets/`、`docs/接口文档.md`
+- [x] 测试：H2 32 个通过；`MySqlIntegrationTest`（2 个）在 CI 的真实 MySQL 上执行
+
+**下一阶段：阶段 1 派工 → 报工 → 计薪的实体/Service/接口**（见 `WBS.md`）
 
 ## 3. 关键约束
 
 1. `Result<T>` 的 4 个字段与静态工厂方法签名不得改动（老师提供的接口契约）。
+5. 实验三代码与 `db/01` 原样继承，只允许做兼容性改动并在文件头/ADR 写明（目前：包名、Jackson 3、TestRestTemplate、BOOLEAN CHECK 写法）。
 2. `mes_material` / `mes_bom` 字段名严格对齐模板「MES导入字段对照」Sheet。
 3. 数量计算一律 `BigDecimal` + `HALF_UP`，含损耗用量保留 3 位小数。
 4. 数据库密码只走环境变量 `MES_DB_PASSWORD`，禁止提交到仓库。
@@ -39,8 +49,9 @@
 ```bash
 # 1) 建库并导入初始化数据
 mysql -uroot -p -e "CREATE DATABASE bag_mes DEFAULT CHARACTER SET utf8mb4"
-mysql -uroot -p bag_mes < backend/src/main/resources/db/schema.sql
-mysql -uroot -p bag_mes < backend/src/main/resources/db/data.sql
+for f in 01_schema_scheduling 02_schema_material_bom 03_schema_closed_loop 04_data_seed; do
+  mysql -uroot -p --default-character-set=utf8mb4 bag_mes < backend/src/main/resources/db/$f.sql
+done   # 四个脚本都可重复执行（IF NOT EXISTS + NOT EXISTS 去重）
 # 2) 后端
 cd backend && MES_DB_PASSWORD=你的密码 ./mvnw spring-boot:run
 # 3) 前端
@@ -54,3 +65,7 @@ cd frontend && npm install && npm run dev   # http://localhost:5173
 | 1 | 模板「BOM清单」的「装配工序」列填的是部位说明（侧袋、主袋…），不是工序枚举 | 落库到 remark，operation 置空，见 ADR-005；需老师确认 |
 | 2 | 模板 BOM 只有 F-001 一个成品，排产演示数据不足 | 阶段 1 补充 2~3 个款号 BOM |
 | 3 | Redis 依赖保留但未使用 | 阶段 3 用于排产结果缓存，或移除 |
+| 4 | 两套接口契约并存（`/api/v1`+`Result<T>` 与实验三 `/api/`+`ApiResponse`），且有两个工单接口 | ADR-008；是否统一待用户决定 |
+| 5 | `salary_rule.operation_code` 无法加外键：`operation` 表按工单逐行存工序，`operation_code` 不唯一，也没有工序字典表 | 先用 CHECK 外的 Service 校验；如需强约束，新增工序字典表 |
+| 6 | `work_order` 只有 `product_name`，没有产品编码，无法关联 `mes_material`/`mes_bom` 做齐料计算 | 下一阶段给 work_order 增加 `product_code`（需改实验三表，先征求同意） |
+| 7 | `docs/assets/experiment-03/evidence/` 日志里含本机 Windows 路径（用户名） | 已公开；如介意可脱敏后重新提交 |

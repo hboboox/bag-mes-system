@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mes.scheduling.mapper.EquipmentMapper">
+  <sql id="columns">`id`,`equipment_code`,`equipment_name`,`equipment_type`,`status`,`created_at`,`updated_at`</sql>
+  <select id="findById" resultType="com.example.mes.scheduling.entity.Equipment">SELECT <include refid="columns"/> FROM `equipment` WHERE id=#{id}</select>
+  <select id="lockById" resultType="com.example.mes.scheduling.entity.Equipment">SELECT <include refid="columns"/> FROM `equipment` WHERE id=#{id} FOR UPDATE</select>
+  <select id="findAll" resultType="com.example.mes.scheduling.entity.Equipment">SELECT <include refid="columns"/> FROM `equipment` ORDER BY id LIMIT #{limit} OFFSET #{offset}</select>
+  <insert id="insert" useGeneratedKeys="true" keyProperty="id">INSERT INTO `equipment` (`equipment_code`,`equipment_name`,`equipment_type`,`status`) VALUES (#{equipmentCode},#{equipmentName},#{equipmentType},#{status})</insert>
+  <update id="update">UPDATE `equipment` SET `equipment_code`=#{equipmentCode},`equipment_name`=#{equipmentName},`equipment_type`=#{equipmentType},`status`=#{status} WHERE id=#{id}</update>
+  <delete id="delete">DELETE FROM `equipment` WHERE id=#{id}</delete>
+</mapper>

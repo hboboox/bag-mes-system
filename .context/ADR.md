@@ -69,6 +69,70 @@
 
 ---
 
-## ADR-006 测试数据库使用 H2（MySQL 模式）+ CI 真实 MySQL 校验脚本
+## ADR-006 测试数据库使用 H2（MySQL 模式）+ CI 真实 MySQL 校验脚本（脚本名已随 ADR-011 更新为 01~04）
 
 **决策**：单元/集成测试使用 H2 内存库（`MODE=MySQL`），CI 无需外部服务即可跑通；另设 `db-scripts` Job 用 MySQL 8.4 容器执行 `schema.sql`/`data.sql` 并校验 67/41 条与含损耗用量公式，弥补 H2 方言差异风险。
+
+---
+
+## ADR-007 实验三 mes-scheduling 并入 backend/，包迁移到 com.example.mes.scheduling（2026-12-08）
+
+**背景**：实验三是 Boot 3.5 / Java 17 / `com.mes.scheduling` 的独立工程，本仓库是 Boot 4.0 / Java 21 / `com.example.mes`。要求 100% 继承实验一~三成果，且不能出现包冲突。
+
+**决策**：源码整体平移到 `com.example.mes.scheduling.*`（只改 package/import，类名与逻辑不动），删除其启动类，由 `MesApplication` 统一扫描；XML Mapper 放 `resources/mapper/scheduling/`，命名空间同步改名；`logback-spring.xml` 原样保留。
+
+**备选**：保留 `com.mes.scheduling` 并加 `scanBasePackages`（两个根包，后续新模块归属混乱）；做成 Maven 多模块（版本不同，需要重复维护依赖，课程项目过度设计）。
+
+**后果**：实验三的类在新包下可直接被新模块（派工、报工）调用；原工程归档在 `docs/assets/experiment-03/` 供对照。
+
+---
+
+## ADR-008 两套接口契约暂时并存
+
+**背景**：新模块约定 `/api/v1/` + `Result<T>{code,status,message,data}`（冻结）；实验三是 `/api/...` + `ApiResponse{code,message,data,traceId,timestamp}`，并使用真实 HTTP 状态码（201/400/404/409/500），其集成测试与截图证据都基于这套契约。
+
+**决策**：本次合并不改实验三的路径与响应体，保证“原样继承”和实验三测试可复跑。实验三的 `GlobalExceptionHandler` 限定 `basePackages = "com.example.mes.scheduling"` 且 `@Order(HIGHEST_PRECEDENCE)`，只处理排产模块；原有全局处理器不限包，兜底其余接口。
+
+**后果**：前端需按模块区分两种响应结构；`/api/v1/work-orders`（原工程模拟工单）与 `/api/work-orders`（实验三真实工单）同时存在。**是否统一为 `/api/v1` + `Result<T>` 需用户决定**，统一时应同步修改实验三集成测试与接口文档。
+
+---
+
+## ADR-009 Spring Boot 3.5 → 4.0 的兼容性改动
+
+| 实验三原写法 | 改为 | 原因 |
+|---|---|---|
+| `com.fasterxml.jackson.databind.ObjectMapper`、`JsonProcessingException` | `tools.jackson.databind.ObjectMapper`、`tools.jackson.core.JacksonException` | Boot 4 默认 Jackson 3 |
+| `spring.jackson.mapper.allow-coercion-of-scalars=false` | `config/JacksonConfig`（`JsonMapperBuilderCustomizer` + CoercionConfig） | Jackson 3 删除了该 MapperFeature |
+| `mybatis-spring-boot-starter 3.0.5` | 复用 `mybatis-plus-spring-boot4-starter`，`mybatis-plus.mapper-locations=classpath*:/mapper/**/*.xml` | 两个 starter 同时存在会重复注册 SqlSessionFactory |
+| `org.springframework.boot.test.web.client.TestRestTemplate` | `org.springframework.boot.resttestclient.TestRestTemplate` + `@AutoConfigureTestRestTemplate` | Boot 4 拆分到 `spring-boot-resttestclient` |
+
+---
+
+## ADR-010 同名 Bean 使用全限定名 Bean 命名
+
+**背景**：`WorkOrderController`、`GlobalExceptionHandler` 在新旧两个包中同名，默认 Bean 名冲突导致启动失败。
+
+**决策**：`@SpringBootApplication(nameGenerator = FullyQualifiedAnnotationBeanNameGenerator.class)`。不重命名实验三的类，保持继承原貌。Mapper 由 `@MapperScan` 注册，仍用短名（如 `schedulingTaskMapper`），实验三测试中的 `@Qualifier` 不受影响。
+
+---
+
+## ADR-011 数据库脚本重组为 01~04，并新增闭环四表（2026-12-08）
+
+**决策**：
+
+| 脚本 | 内容 |
+|---|---|
+| 01_schema_scheduling.sql | 实验三 15 张表（含 `scheduling_task` 的 COMPLETED） |
+| 02_schema_material_bom.sql | `mes_material`、`mes_bom`、系统审计表 `mes_operation_log` |
+| 03_schema_closed_loop.sql | `work_dispatch`、`production_report`、`salary_rule`、`salary_settlement` |
+| 04_data_seed.sql | 实验二/三排产种子数据 + 67 物料 / 41 BOM（生成段） |
+
+共 22 张表（15 + 2 + 4 + 审计 1）。全部 `CREATE TABLE IF NOT EXISTS`、种子数据按业务键 `NOT EXISTS` 去重，可重复执行，CI 在 MySQL 8.4 上连续执行两遍验证。
+
+**闭环表的一致性约束放在数据库层**：派工单的 (工序, 工单) 复合外键引用 `operation(id, work_order_id)`；报工单的 (派工单, 工单, 工序, 人员) 复合外键引用派工单，保证报工内容与派工一致；结算的 (报工单, 人员) 复合外键保证结算给报工人；`salary_rule` 用 `active_rule_code` 唯一列保证同一规则编码只有一个启用版本（沿用实验三 `active_fingerprint` 的做法）。
+
+**为兼容 H2 测试库对实验三原文件做的最小改动**（MySQL 上语义等价）：去掉 `SET NAMES`（01）；BOOLEAN 列 CHECK 的 0/1 写成 FALSE/TRUE（01 三处）；`START TRANSACTION` 写成 `BEGIN`（04）。
+
+**取代**：此前未提交的 v2 闭环草案（process_step / employee 等独立表）与实验三表重复，已废弃删除；原 `schema.sql`、`data.sql` 由 02、04 取代。
+
+**已知缺口**：`salary_rule.operation_code` 无外键（`operation.operation_code` 按工单重复，无工序字典表）；`work_order` 无产品编码，暂不能关联 BOM。

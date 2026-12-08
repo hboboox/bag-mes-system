@@ -12,7 +12,7 @@
 	<artifactId>bag-mes-backend</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name>bag-mes-backend</name>
-	<description>箱包企业制造执行系统（MES）后端</description>
+	<description>箱包企业制造执行系统（MES）后端：原 mes 工程 + 实验三排产底座（com.example.mes.scheduling）</description>
 
 	<properties>
 		<java.version>21</java.version>
@@ -100,6 +100,12 @@
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-webmvc-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<!-- 实验三 MySqlIntegrationTest 使用 TestRestTemplate（Boot 4 拆分为独立模块） -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-resttestclient</artifactId>
 			<scope>test</scope>
 		</dependency>
 		<dependency>

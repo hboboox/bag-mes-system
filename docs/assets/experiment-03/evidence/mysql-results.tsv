@@ -1,0 +1,41 @@
+VERSION()	@@port
+8.0.45	13306
+Tables_in_mes_exp02
+equipment
+equipment_operation_capability
+equipment_shift
+operation
+scheduling_result
+scheduling_result_detail
+scheduling_strategy_param
+scheduling_task
+shift
+task_work_order
+work_order
+work_order_reservation
+worker
+worker_shift
+worker_skill
+result_headers
+4
+result_details
+13
+id	task_id	version_no	algorithm_version	scheduling_status	snapshot_orders	snapshot_operations
+1	2	1	HYBRID_EDD_SPT-1.0.0	FEASIBLE	4	8
+2	3	1	HYBRID_EDD_SPT-1.0.0	FEASIBLE	1	2
+3	4	1	HYBRID_EDD_SPT-1.0.0	INFEASIBLE	1	2
+4	5	1	HYBRID_EDD_SPT-1.0.0	FEASIBLE	1	1
+work_order_id	operation_id	equipment_id	worker_id	start_time	end_time	scheduling_status	conflict_reason	allocation_reason
+7	28	1	1	2026-12-01 08:00:00.000	2026-12-01 08:30:00.000	SCHEDULED	NULL	HYBRID_EDD_SPT; priority=5; due=2026-12-01T10:30; batchMinutes=30.000; earliest feasible finish; qualified staff and shift
+7	29	2	2	2026-12-01 08:30:00.000	2026-12-01 09:05:00.000	SCHEDULED	NULL	HYBRID_EDD_SPT; priority=5; due=2026-12-01T10:30; batchMinutes=35.000; earliest feasible finish; qualified staff and shift
+9	32	1	1	2026-12-01 08:45:00.000	2026-12-01 09:30:00.000	SCHEDULED	NULL	HYBRID_EDD_SPT; priority=3; due=2026-12-01T15:00; batchMinutes=45.000; earliest feasible finish; qualified staff and shift
+9	33	2	2	2026-12-01 09:30:00.000	2026-12-01 10:20:00.000	SCHEDULED	NULL	HYBRID_EDD_SPT; priority=3; due=2026-12-01T15:00; batchMinutes=50.000; earliest feasible finish; qualified staff and shift
+8	30	1	1	2026-12-01 09:30:00.000	2026-12-01 10:40:00.000	SCHEDULED	NULL	HYBRID_EDD_SPT; priority=3; due=2026-12-01T15:00; batchMinutes=70.000; earliest feasible finish; qualified staff and shift
+8	31	2	2	2026-12-01 10:40:00.000	2026-12-01 11:15:00.000	SCHEDULED	NULL	HYBRID_EDD_SPT; priority=3; due=2026-12-01T15:00; batchMinutes=35.000; earliest feasible finish; qualified staff and shift
+6	26	1	1	2026-12-01 10:55:00.000	2026-12-01 13:50:00.000	SCHEDULED	NULL	HYBRID_EDD_SPT; priority=2; due=2026-12-01T16:45; batchMinutes=175.000; earliest feasible finish; qualified staff and shift
+6	27	2	2	2026-12-01 13:50:00.000	2026-12-01 14:45:00.000	SCHEDULED	NULL	HYBRID_EDD_SPT; priority=2; due=2026-12-01T16:45; batchMinutes=55.000; earliest feasible finish; qualified staff and shift
+10	34	1	1	2026-12-01 14:05:00.000	2026-12-01 14:25:00.000	SCHEDULED	NULL	HYBRID_EDD_SPT; priority=5; due=2026-12-01T17:00; batchMinutes=20.000; earliest feasible finish; qualified staff and shift
+10	35	2	2	2026-12-01 15:00:00.000	2026-12-01 15:15:00.000	SCHEDULED	NULL	HYBRID_EDD_SPT; priority=5; due=2026-12-01T17:00; batchMinutes=15.000; earliest feasible finish; qualified staff and shift
+12	37	NULL	NULL	NULL	NULL	CONFLICT	NO_QUALIFIED_RESOURCE_WINDOW	NULL
+12	38	NULL	NULL	NULL	NULL	UNASSIGNED	PREDECESSOR_UNSCHEDULED	NULL
+13	39	1	1	2026-12-01 15:00:00.000	2026-12-01 15:05:00.000	SCHEDULED	NULL	HYBRID_EDD_SPT; priority=3; due=2026-12-01T17:00; batchMinutes=5.000; earliest feasible finish; qualified staff and shift

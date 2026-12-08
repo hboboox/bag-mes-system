@@ -20,7 +20,7 @@ import com.example.mes.mapper.BomMapper;
 import com.example.mes.mapper.MaterialMapper;
 
 /**
- * 校验 db/schema.sql + db/data.sql 与 Excel 模板约定一致。
+ * 校验 db/02_schema_material_bom.sql + db/04_data_seed.sql 中的物料/BOM 与 Excel 模板约定一致。
  */
 @SpringBootTest
 @ActiveProfiles("test")

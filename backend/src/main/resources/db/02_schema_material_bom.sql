@@ -1,19 +1,15 @@
 -- =============================================================
--- 箱包 MES 数据库结构（MySQL 8.x，字符集 utf8mb4）
--- 字段名严格对齐《箱包BOM与物料主数据模板.xlsx》「MES导入字段对照」Sheet
--- 同一脚本在测试中由 H2（MODE=MySQL）执行，因此只使用两者都支持的语法
--- 用法：CREATE DATABASE bag_mes DEFAULT CHARACTER SET utf8mb4;
---       mysql -uroot -p bag_mes < schema.sql && mysql -uroot -p bag_mes < data.sql
+-- 02 物料主数据 + BOM（字段名严格对齐《箱包BOM与物料主数据模板.xlsx》「MES导入字段对照」Sheet）
+--    以及系统审计表 mes_operation_log（AOP 审计切面写入，系统监控模块展示）
+-- 数据（67 条物料 + 41 条 BOM）在 04_data_seed.sql 中
+-- 与 01 保持同一风格：CREATE TABLE IF NOT EXISTS、无 DROP；重建请删库后按 01~04 重新执行
+-- 同一脚本也由 H2（MODE=MySQL）在自动化测试中执行，只使用两者都支持的语法
 -- =============================================================
 
-DROP TABLE IF EXISTS mes_bom;
-DROP TABLE IF EXISTS mes_material;
-DROP TABLE IF EXISTS mes_operation_log;
-
 -- ---------------------------------------------------------
--- 物料主数据（67 条初始数据）
+-- 物料主数据
 -- ---------------------------------------------------------
-CREATE TABLE mes_material (
+CREATE TABLE IF NOT EXISTS mes_material (
     id               BIGINT        NOT NULL AUTO_INCREMENT COMMENT '主键',
     material_code    VARCHAR(32)   NOT NULL COMMENT '物料编码：类别码-3位流水号，唯一，停用不复用',
     material_group   VARCHAR(8)    NOT NULL COMMENT '类别码：M01~M11 / G / F，与编码前缀一致',
@@ -29,16 +25,15 @@ CREATE TABLE mes_material (
     PRIMARY KEY (id),
     CONSTRAINT uk_material_code UNIQUE (material_code),
     CONSTRAINT ck_material_procurement CHECK (procurement_type IN ('外购', '自制')),
-    CONSTRAINT ck_material_loss_rate CHECK (loss_rate >= 0 AND loss_rate < 1)
+    CONSTRAINT ck_material_loss_rate CHECK (loss_rate >= 0 AND loss_rate < 1),
+    KEY idx_material_group (material_group)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT = '物料主数据';
 
-CREATE INDEX idx_material_group ON mes_material (material_group);
-
 -- ---------------------------------------------------------
--- BOM 清单（41 条初始数据，示例产品 F-001 城市通勤双肩包20L）
+-- BOM 清单（示例产品 F-001 城市通勤双肩包20L）
 -- 层级：0=成品根节点（parent_code 为空），1=总装直接件，2=部件下物料
 -- ---------------------------------------------------------
-CREATE TABLE mes_bom (
+CREATE TABLE IF NOT EXISTS mes_bom (
     id             BIGINT         NOT NULL AUTO_INCREMENT COMMENT '主键',
     bom_level      INT            NOT NULL COMMENT '层级：0=成品，1=总装直接件，2=部件下物料',
     parent_code    VARCHAR(32)    NULL     COMMENT '父件编码，根节点留空',
@@ -55,16 +50,15 @@ CREATE TABLE mes_bom (
     CONSTRAINT fk_bom_component FOREIGN KEY (component_code) REFERENCES mes_material (material_code),
     CONSTRAINT fk_bom_parent FOREIGN KEY (parent_code) REFERENCES mes_material (material_code),
     CONSTRAINT ck_bom_level CHECK (bom_level >= 0),
-    CONSTRAINT ck_bom_qty CHECK (qty_per > 0)
+    CONSTRAINT ck_bom_qty CHECK (qty_per > 0),
+    KEY idx_bom_parent (parent_code),
+    KEY idx_bom_component (component_code)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT = 'BOM清单';
 
-CREATE INDEX idx_bom_parent ON mes_bom (parent_code);
-CREATE INDEX idx_bom_component ON mes_bom (component_code);
-
 -- ---------------------------------------------------------
--- 接口操作日志（AOP 审计切面写入，系统监控模块展示）
+-- 系统表：接口操作日志（不计入 21 张业务表）
 -- ---------------------------------------------------------
-CREATE TABLE mes_operation_log (
+CREATE TABLE IF NOT EXISTS mes_operation_log (
     id           BIGINT        NOT NULL AUTO_INCREMENT COMMENT '主键',
     http_method  VARCHAR(10)   NOT NULL COMMENT 'HTTP 方法',
     request_uri  VARCHAR(255)  NOT NULL COMMENT '接口路径',
@@ -76,7 +70,6 @@ CREATE TABLE mes_operation_log (
     cost_ms      BIGINT        NOT NULL COMMENT '耗时（毫秒）',
     client_ip    VARCHAR(64)   NULL     COMMENT '客户端 IP',
     create_time  DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '记录时间',
-    PRIMARY KEY (id)
+    PRIMARY KEY (id),
+    KEY idx_oplog_time (create_time)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT = '接口操作日志';
-
-CREATE INDEX idx_oplog_time ON mes_operation_log (create_time);

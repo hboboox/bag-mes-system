@@ -8,7 +8,7 @@
 | 1.1 | Git 仓库、GitHub 远程、CI 流水线 | ci.yml、仓库地址 | — | 0.5 | ✅ |
 | 1.2 | 后端工程规范化（mes → backend）、依赖与分层 | backend/ | — | 1 | ✅ |
 | 1.3 | 全局异常处理、AOP 耗时监控与操作日志审计 | GlobalExceptionHandler、ApiLogAspect | 1.2 | 0.5 | ✅ |
-| 1.4 | Excel 模板解析、建表与初始化脚本 | schema.sql、data.sql | 1.2 | 0.5 | ✅ |
+| 1.4 | Excel 模板解析、建表与初始化脚本 | db/02、db/04 生成段 | 1.2 | 0.5 | ✅ |
 | 1.5 | 前端骨架（菜单、Axios 封装） | frontend/ | — | 0.5 | ✅ |
 | 1.6 | 文档模板与项目上下文 | docs/、.context/ | — | 0.5 | ✅ |
 | **2** | **基础主数据** | | | | |

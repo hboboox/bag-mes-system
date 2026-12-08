@@ -7,7 +7,7 @@ bag-mes-system/
 │   ├── REPO_MAP.md              # 本文件
 │   ├── ADR.md                   # 架构决策记录
 │   └── WBS.md                   # 任务拆解表
-├── .github/workflows/ci.yml     # CI：后端测试 + MySQL 脚本校验 + 前端构建
+├── .github/workflows/ci.yml     # CI：后端测试 + MySQL 01~04 校验 + 实验三集成测试 + 前端构建
 ├── backend/                     # Spring Boot 4 后端（由老师提供的 mes/ 升级而来）
 │   ├── pom.xml
 │   └── src/
@@ -21,19 +21,23 @@ bag-mes-system/
 │       │   ├── entity/          # Material、Bom、OperationLog
 │       │   ├── mapper/          # MyBatis-Plus BaseMapper
 │       │   ├── service/         # MaterialService、BomService、ExcelImportService、OperationLogService
-│       │   └── vo/              # Result<T>（冻结）、PageVO、BomNodeVO、MaterialRequirementVO、ImportResultVO
+│       │   ├── vo/              # Result<T>（冻结）、PageVO、BomNodeVO、MaterialRequirementVO、ImportResultVO
+│       │   └── scheduling/      # 实验三排产底座：controller/service/mapper/dto/enums/exception/web（ApiResponse、AccessLogFilter）
 │       ├── main/resources/
 │       │   ├── application.properties
-│       │   └── db/schema.sql, data.sql
-│       └── test/                # H2 集成测试 + 单元测试
+│       │   ├── logback-spring.xml   # 实验三日志配置（traceId）
+│       │   ├── mapper/scheduling/*.xml  # 实验三 XML Mapper
+│       │   └── db/01_schema_scheduling.sql, 02_schema_material_bom.sql, 03_schema_closed_loop.sql, 04_data_seed.sql
+│       └── test/                # H2 集成测试 + 单元测试；scheduling/MySqlIntegrationTest（MES_TEST_MYSQL=true 才执行）
 ├── frontend/                    # Vue 3 + Vite + Element Plus
 │   └── src/
 │       ├── api/                 # request.js（Result<T> 拦截器）、masterData.js、monitor.js
 │       ├── layout/AppLayout.vue # 侧边栏 + 顶栏
 │       ├── router/              # index.js（路由）、menu.js（五大菜单）
 │       └── views/               # Dashboard、master-data/*、monitor/*、Placeholder
-├── docs/                        # 四份交付文档
-├── scripts/gen_sql_from_excel.py# Excel → data.sql 生成器
+├── docs/                        # 四份交付文档 + 接口文档.md（实验二）
+│   └── assets/experiment-01/, experiment-03/  # 实验一截图；实验三架构图、证据、截图、原始 SQL
+├── scripts/gen_sql_from_excel.py# Excel → 04_data_seed.sql 物料/BOM 生成段
 └── 箱包BOM与物料主数据模板.xlsx   # 业务数据模板（数据源）
 ```
 
@@ -51,9 +55,26 @@ bag-mes-system/
 | POST | /api/v1/imports/bom-material | 上传 Excel 模板导入 |
 | GET | /api/v1/monitor/operation-logs | 操作日志分页 |
 
+实验三排产模块（`/api/...` + `ApiResponse`，详见 `docs/接口文档.md` 与 `docs/assets/experiment-03/README-实验三.md`）：
+
+| 方法 | 路径 | 说明 |
+|---|---|---|
+| POST/GET | /api/work-orders | 新增 / 分页查询工单 |
+| GET/PUT/DELETE | /api/work-orders/{id} | 工单详情 / 修改 / 删除 |
+| POST/GET | /api/operations | 新增 / 查询工序 |
+| GET/PUT/DELETE | /api/operations/{id} | 工序详情 / 修改 / 删除 |
+| POST/GET | /api/equipment | 新增 / 查询设备 |
+| GET/PUT/DELETE | /api/equipment/{id} | 设备详情 / 修改 / 删除 |
+| POST/GET | /api/scheduling-tasks | 创建 / 查询排产任务 |
+| GET | /api/scheduling-tasks/{id}、/{id}/inputs | 任务详情 / 输入快照 |
+| PATCH | /api/scheduling-tasks/{id}/status | 修改任务状态 |
+| POST | /api/scheduling-tasks/{id}/cancel | 取消任务 |
+| POST | /api/scheduling-tasks/{id}/execute、/compare | 执行排产 / 策略对比 |
+| GET | /api/scheduling-tasks/{id}/results | 排产结果 |
+
 ## 自动化资产
 
 | 名称 | 位置 | 用途 |
 |---|---|---|
-| gen_sql_from_excel | scripts/gen_sql_from_excel.py | Excel 模板 → data.sql，模板变更后重跑 |
+| gen_sql_from_excel | scripts/gen_sql_from_excel.py | Excel 模板 → 04_data_seed.sql 标记段，模板变更后重跑 |
 | CI | .github/workflows/ci.yml | push 自动编译测试 |

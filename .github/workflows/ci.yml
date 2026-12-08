@@ -44,7 +44,7 @@ jobs:
           if-no-files-found: ignore
 
   db-scripts:
-    name: 初始化脚本在真实 MySQL 8 上执行校验
+    name: 01~04 脚本 + 实验三集成测试（真实 MySQL 8.4）
     runs-on: ubuntu-latest
     services:
       mysql:
@@ -59,18 +59,54 @@ jobs:
           --health-interval=5s --health-timeout=5s --health-retries=20
     steps:
       - uses: actions/checkout@v5
-      - name: Run schema.sql + data.sql and verify counts
+
+      - name: Run 01~04 twice (idempotent) and verify tables / counts
         env:
           MYSQL_PWD: ci_only_password
         run: |
           M="mysql -h 127.0.0.1 -uroot --default-character-set=utf8mb4 bag_mes"
-          $M < backend/src/main/resources/db/schema.sql
-          $M < backend/src/main/resources/db/data.sql
-          mat=$($M -N -e "SELECT COUNT(*) FROM mes_material")
-          bom=$($M -N -e "SELECT COUNT(*) FROM mes_bom")
-          bad=$($M -N -e "SELECT COUNT(*) FROM mes_bom WHERE qty_with_loss <> ROUND(qty_per*(1+loss_rate),3)")
-          echo "materials=$mat boms=$bom bad_qty_with_loss=$bad"
-          test "$mat" = "67" && test "$bom" = "41" && test "$bad" = "0"
+          for round in 1 2; do
+            for f in 01_schema_scheduling 02_schema_material_bom 03_schema_closed_loop 04_data_seed; do
+              echo "round $round: $f.sql"
+              $M < backend/src/main/resources/db/$f.sql
+            done
+          done
+          q() { $M -N -e "$1"; }
+          tables=$(q "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='bag_mes'")
+          mat=$(q "SELECT COUNT(*) FROM mes_material")
+          bom=$(q "SELECT COUNT(*) FROM mes_bom")
+          bad=$(q "SELECT COUNT(*) FROM mes_bom WHERE qty_with_loss <> ROUND(qty_per*(1+loss_rate),3)")
+          wo=$(q "SELECT COUNT(*) FROM work_order"); op=$(q "SELECT COUNT(*) FROM operation")
+          eq=$(q "SELECT COUNT(*) FROM equipment"); wk=$(q "SELECT COUNT(*) FROM worker")
+          echo "tables=$tables materials=$mat boms=$bom bad_qty_with_loss=$bad work_orders=$wo operations=$op equipment=$eq workers=$wk"
+          test "$tables" = "22" && test "$mat" = "67" && test "$bom" = "41" && test "$bad" = "0"
+          test "$wo" = "4" && test "$op" = "24" && test "$eq" = "7" && test "$wk" = "6"
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Experiment 3 MySqlIntegrationTest
+        working-directory: backend
+        env:
+          MES_TEST_MYSQL: 'true'
+          MES_DB_URL: jdbc:mysql://127.0.0.1:3306/bag_mes?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+          MES_DB_USER: root
+          MES_DB_PASSWORD: ci_only_password
+        run: |
+          chmod +x mvnw
+          ./mvnw -B -ntp test -Dtest=MySqlIntegrationTest -Dsurefire.failIfNoSpecifiedTests=false
+
+      - name: Upload integration test reports
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: mysql-integration-reports
+          path: backend/target/surefire-reports/
+          if-no-files-found: ignore
 
   frontend:
     name: 前端构建（Vue 3 + Vite）

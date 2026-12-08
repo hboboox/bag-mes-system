@@ -27,8 +27,9 @@
 ```bash
 # 数据库
 mysql -uroot -p -e "CREATE DATABASE bag_mes DEFAULT CHARACTER SET utf8mb4"
-mysql -uroot -p bag_mes < backend/src/main/resources/db/schema.sql
-mysql -uroot -p bag_mes < backend/src/main/resources/db/data.sql
+for f in 01_schema_scheduling 02_schema_material_bom 03_schema_closed_loop 04_data_seed; do
+  mysql -uroot -p --default-character-set=utf8mb4 bag_mes < backend/src/main/resources/db/$f.sql
+done   # 四个脚本都可重复执行（IF NOT EXISTS + NOT EXISTS 去重）
 
 # 后端（http://localhost:8080）
 cd backend

@@ -12,7 +12,7 @@ import com.baomidou.mybatisplus.extension.plugins.inner.PaginationInnerIntercept
  * 分页插件不指定 DbType，按连接自动识别方言，使生产 MySQL 与测试 H2 共用同一配置。
  */
 @Configuration
-@MapperScan("com.example.mes.mapper")
+@MapperScan({"com.example.mes.mapper", "com.example.mes.scheduling.mapper"})
 public class MybatisPlusConfig {
 
     @Bean

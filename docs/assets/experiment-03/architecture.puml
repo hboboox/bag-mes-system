@@ -1,0 +1,19 @@
+@startuml
+!pragma layout smetana
+skinparam monochrome true
+skinparam shadowing false
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 16
+top to bottom direction
+rectangle "HTTP 与 ApiResponse" as http
+rectangle "Controller\n工单 · 工序 · 设备 · 排产任务 · 排产结果" as controller
+rectangle "Service\n任务输入与状态校验 · 执行事务 · 分页查询" as service
+rectangle "DispatchPlanner\n优先级 + EDD + SPT / FIFO 对照" as planner
+rectangle "MyBatis Mapper\n工单与工序联查 · 资源窗口 · 结果读写" as mapper
+database "MySQL 15 张表\n工单 / 工序 / 设备 / 班次 / 人员\n任务 / 策略参数 / 结果主从表及关联表" as db
+http --> controller
+controller --> service
+service --> planner : 同一快照
+service --> mapper : 加载输入、保存及查询结果
+mapper --> db
+@enduml
