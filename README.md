@@ -40,6 +40,25 @@
 
 Maven 不用单独安装，仓库自带 `mvnw`。
 
+## Windows 一键脚本（`scripts/local/`）
+
+先把数据库密码设为用户级环境变量，只需设置一次，之后打开的新终端都能读到：
+
+```powershell
+[Environment]::SetEnvironmentVariable('MES_DB_PASSWORD', (Read-Host 'MySQL root 密码'), 'User')
+```
+
+| 操作 | 命令 |
+|---|---|
+| 初始化数据库：建库、按 01~04 执行脚本，并核对 22 张表和种子数据 | `powershell -ExecutionPolicy Bypass -File scripts\local\init-db.ps1` |
+| 后台启动后端（:8080）和前端（:5173），连接 MySQL | `powershell -ExecutionPolicy Bypass -File scripts\local\start.ps1` |
+| 不连 MySQL，改用 H2 内存库启动（重启后数据清空） | `powershell -ExecutionPolicy Bypass -File scripts\local\start.ps1 -H2` |
+| 停止前后端 | `powershell -ExecutionPolicy Bypass -File scripts\local\stop.ps1` |
+
+日志写在 `%LOCALAPPDATA%\bag-mes\logs\` 下的 `backend.log` 和 `frontend.log`。
+
+下面是手工逐步操作的方式。
+
 ## 1. 初始化 MySQL（按 01 → 02 → 03 → 04 顺序）
 
 四个脚本都可以重复执行（`CREATE TABLE IF NOT EXISTS` + `INSERT … WHERE NOT EXISTS`），执行后应有 22 张表。
