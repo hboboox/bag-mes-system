@@ -171,6 +171,23 @@ class DispatchApiTest {
                 .andExpect(jsonPath("$.data.productCode").value("F-001"));
     }
 
+    @Test
+    void resourcesOverviewAndAuditLogCarryTraceId() throws Exception {
+        MockMvc traced = MockMvcBuilders.webAppContextSetup(wac)
+                .addFilters(new com.example.mes.scheduling.config.AccessLogFilter()).build();
+        var response = traced.perform(get("/api/resources"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.equipment.length()").value(7))
+                .andExpect(jsonPath("$.data.workers.length()").value(6))
+                .andExpect(jsonPath("$.data.workers[0].skills[0].skillCode").value("CUT"))
+                .andExpect(jsonPath("$.data.equipment[0].capabilities[0].operationCode").value("CUT"))
+                .andReturn().getResponse();
+        String trace = response.getHeader("X-Trace-Id");
+        org.junit.jupiter.api.Assertions.assertNotNull(trace);
+        assertEquals(1, id("SELECT COUNT(*) FROM mes_operation_log WHERE trace_id=? AND request_uri='/api/resources' "
+                + "AND success=1", trace));
+    }
+
     private ResultActions change(long id, String status, String remark) throws Exception {
         String body = remark == null ? "{\"status\":\"" + status + "\"}"
                 : "{\"status\":\"" + status + "\",\"remark\":\"" + remark + "\"}";

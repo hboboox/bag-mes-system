@@ -61,6 +61,7 @@ public class ApiLogAspect {
         entry.setHandler(sig.getDeclaringType().getSimpleName() + "#" + sig.getName());
         entry.setRequestArgs(truncate(describeArgs(sig.getParameterNames(), pjp.getArgs())));
         entry.setClientIp(request == null ? null : clientIp(request));
+        entry.setTraceId(org.slf4j.MDC.get("traceId"));
 
         try {
             Object ret = pjp.proceed();
@@ -70,6 +71,10 @@ public class ApiLogAspect {
                 if (!entry.getSuccess()) {
                     entry.setErrorMsg(truncate(r.getMessage(), 500));
                 }
+            } else if (ret instanceof com.example.mes.scheduling.common.ApiResponse<?> a) {
+                // 排产与业务闭环接口：ApiResponse 成功时 code="OK"
+                entry.setSuccess("OK".equals(a.code()));
+                entry.setResultCode(ErrorCode.SUCCESS.getCode());
             } else {
                 entry.setSuccess(true);
                 entry.setResultCode(ErrorCode.SUCCESS.getCode());
@@ -77,7 +82,14 @@ public class ApiLogAspect {
             return ret;
         } catch (Throwable t) {
             entry.setSuccess(false);
-            entry.setResultCode(t instanceof BusinessException be ? be.getCode() : ErrorCode.INTERNAL_ERROR.getCode());
+            if (t instanceof BusinessException be) {
+                entry.setResultCode(be.getCode());
+            } else if (t instanceof com.example.mes.scheduling.exception.BusinessException sbe) {
+                // 实验三业务异常：记录其 HTTP 状态码（400/404/409）与业务码
+                entry.setResultCode(sbe.getStatus());
+            } else {
+                entry.setResultCode(ErrorCode.INTERNAL_ERROR.getCode());
+            }
             entry.setErrorMsg(truncate(t.getClass().getSimpleName() + ": " + t.getMessage(), 500));
             throw t;
         } finally {

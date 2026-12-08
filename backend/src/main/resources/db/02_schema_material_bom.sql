@@ -56,7 +56,7 @@ CREATE TABLE IF NOT EXISTS mes_bom (
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT = 'BOM清单';
 
 -- ---------------------------------------------------------
--- 系统表：接口操作日志（不计入 21 张业务表）
+-- 系统表：接口操作日志（不计入 21 张业务表）；trace_id 为 2026-12-08 新增，旧库升级见 db/migration
 -- ---------------------------------------------------------
 CREATE TABLE IF NOT EXISTS mes_operation_log (
     id           BIGINT        NOT NULL AUTO_INCREMENT COMMENT '主键',
@@ -69,7 +69,9 @@ CREATE TABLE IF NOT EXISTS mes_operation_log (
     error_msg    VARCHAR(500)  NULL     COMMENT '失败原因',
     cost_ms      BIGINT        NOT NULL COMMENT '耗时（毫秒）',
     client_ip    VARCHAR(64)   NULL     COMMENT '客户端 IP',
+    trace_id     VARCHAR(64)   NULL     COMMENT '链路追踪号（AccessLogFilter 生成，响应头 X-Trace-Id）',
     create_time  DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '记录时间',
     PRIMARY KEY (id),
-    KEY idx_oplog_time (create_time)
+    KEY idx_oplog_time (create_time),
+    KEY idx_oplog_trace (trace_id)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COMMENT = '接口操作日志';

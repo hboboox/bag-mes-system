@@ -80,6 +80,9 @@ bag-mes-system/
 | GET | /api/dispatches | 派工单列表：status、workerId、workOrderId、taskId |
 | GET | /api/dispatches/{id} | 派工单详情 |
 | PATCH | /api/dispatches/{id}/status | 派工状态流转 |
+| GET | /api/resources | 资源看板：设备+工序能力、操作工+技能、班次（只读） |
+
+报工与薪资接口约定见 `docs/接口约定-报工与薪资.md`（待 Codex 实现）。
 
 ## 自动化资产
 

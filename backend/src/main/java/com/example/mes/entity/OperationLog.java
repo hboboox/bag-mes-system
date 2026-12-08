@@ -41,6 +41,9 @@ public class OperationLog {
 
     private String clientIp;
 
+    /** 链路追踪号，与响应头 X-Trace-Id、ApiResponse.traceId 一致 */
+    private String traceId;
+
     @TableField(insertStrategy = FieldStrategy.NEVER, updateStrategy = FieldStrategy.NEVER)
     private LocalDateTime createTime;
 }
