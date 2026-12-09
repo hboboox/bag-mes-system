@@ -77,6 +77,30 @@ class MultiProductSeedApiTest {
         .andExpect(jsonPath("$.data.result.schedulingStatus").value("FEASIBLE"));
   }
 
+  /** 回归（ADR-016）：班次覆盖整个 12 月后，以“当前日期”12-09~12-14 为窗口排新建工单，6 道工序全部排入。 */
+  @Test
+  void newOrderIsSchedulableInMidDecemberWindow() throws Exception {
+    long id = created(json(post("/api/work-orders/with-routing"), """
+        {"orderNo":"WO-MP-MID","productCode":"F-001","quantity":100,"priority":3,"dueDate":"2026-12-14T17:00:00"}
+        """).andExpect(status().isCreated())
+        .andExpect(jsonPath("$.data.workOrder.materialReady").value(true))
+        .andExpect(jsonPath("$.data.steps[*].operationCode")
+            .value(org.hamcrest.Matchers.contains("CUT", "SEW", "GLUE", "ASSEMBLE", "QC", "PACK"))));
+    String task = json(post("/api/scheduling-tasks").header("Idempotency-Key", "mid-" + UUID.randomUUID()), """
+        {"workOrderIds":[%d],"planStartTime":"2026-12-09T08:00:00","planEndTime":"2026-12-14T17:00:00",
+         "strategyType":"HYBRID_EDD_SPT",
+         "strategyParams":{"priorityFirst":true,"dueDateToleranceMinutes":0,"setupPenaltyMinutes":10,
+                           "balanceLoad":true,"minimizeIdle":true}}
+        """.formatted(id))
+        .andExpect(status().isCreated())
+        .andReturn().getResponse().getContentAsString();
+    mvc.perform(post("/api/scheduling-tasks/{id}/execute", ((Number) JsonPath.read(task, "$.data.id")).longValue()))
+        .andExpect(status().isCreated())
+        .andExpect(jsonPath("$.data.result.schedulingStatus").value("FEASIBLE"))
+        .andExpect(jsonPath("$.data.result.details.length()").value(6))
+        .andExpect(jsonPath("$.data.result.details[?(@.startTime < '2026-12-09')]").isEmpty());
+  }
+
   private ResultActions create(String orderNo, String productCode, int qty) throws Exception {
     return json(post("/api/work-orders/with-routing"), """
         {"orderNo":"%s","productCode":"%s","quantity":%d,"priority":3,"dueDate":"2026-12-08T17:00:00"}

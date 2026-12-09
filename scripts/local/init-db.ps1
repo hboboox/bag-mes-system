@@ -57,6 +57,7 @@ $checks = [ordered]@{
   '工单'     = @('SELECT COUNT(*) FROM work_order', 4)
   '工序'     = @('SELECT COUNT(*) FROM operation', 24)
   '设备'     = @('SELECT COUNT(*) FROM equipment', 7)
+  '班次'     = @('SELECT COUNT(*) FROM shift', 57)
   '操作工'   = @('SELECT COUNT(*) FROM worker', 6)
 }
 $ok = $true

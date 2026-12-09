@@ -85,6 +85,8 @@ jobs:
           echo "DEMO-BAG-001.product_code=$pc"; test "$pc" = "F-001"
           stk=$(q "SELECT COUNT(*) FROM mes_material_stock"); roots=$(q "SELECT COUNT(*) FROM mes_bom WHERE parent_code IS NULL")
           echo "stock_rows=$stk bom_roots=$roots"; test "$stk" = "64" && test "$roots" = "3"
+          sh=$(q "SELECT COUNT(*) FROM shift"); shend=$(q "SELECT DATE(MAX(end_time)) FROM shift")
+          echo "shifts=$sh last_shift_end=$shend"; test "$sh" = "57" && test "$shend" = "2027-01-01"
 
       - name: Set up JDK 21
         uses: actions/setup-java@v5

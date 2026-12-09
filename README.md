@@ -156,7 +156,7 @@ cd backend
 ./mvnw verify
 ```
 
-使用 H2 内存库，不需要本地 MySQL。共 81 个测试：本机执行 77 个，另外 4 个 MySQL 专用测试会被跳过（CI 在 MySQL 8.4 上执行）。
+使用 H2 内存库，不需要本地 MySQL。共 82 个测试：本机执行 78 个，另外 4 个 MySQL 专用测试会被跳过（CI 在 MySQL 8.4 上执行）。
 
 在真实 MySQL 上运行那 4 个测试（需要先完成第 1 步，库名为 `bag_mes`）：
 

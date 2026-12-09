@@ -81,11 +81,12 @@ class ClosedLoopSchemaTest {
         assertEquals(24, count("SELECT COUNT(*) FROM operation"));
         assertEquals(7, count("SELECT COUNT(*) FROM equipment"));
         assertEquals(6, count("SELECT COUNT(*) FROM equipment_operation_capability"));
-        assertEquals(5, count("SELECT COUNT(*) FROM shift"));
+        // 12-01~12-05 白班 5 个 + 12-06~12-31 白班 26 个、夜班 26 个（ADR-016）
+        assertEquals(57, count("SELECT COUNT(*) FROM shift"));
         assertEquals(6, count("SELECT COUNT(*) FROM worker"));
         assertEquals(6, count("SELECT COUNT(*) FROM worker_skill"));
-        assertEquals(7 * 5, count("SELECT COUNT(*) FROM equipment_shift"));
-        assertEquals(6 * 5, count("SELECT COUNT(*) FROM worker_shift"));
+        assertEquals(7 * 57, count("SELECT COUNT(*) FROM equipment_shift"));
+        assertEquals(6 * 57, count("SELECT COUNT(*) FROM worker_shift"));
     }
 
     @Test

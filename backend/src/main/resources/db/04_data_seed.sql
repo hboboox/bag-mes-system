@@ -6,6 +6,7 @@
 --           → worker → worker_skill → worker_shift
 --   第二段  物料主数据 67 条 + BOM 41 条（由 scripts/gen_sql_from_excel.py 在标记之间重新生成，勿手改）
 --           mes_material → mes_bom（BOM 外键引用 material_code，因此物料必须先插入）
+--           班次：12-01~12-05 白班（实验三原样）+ 12-06~12-31 白班与夜班，共 57 个（ADR-016）
 -- 两段之间没有外键关系，自增 ID 不会互相冲突。第三段给演示工单补产品编码（只填空值，可重复执行）。
 --   第四段  多产品演示：F-002 拉杆箱、F-003 斜挎包及半成品/BOM（手工维护，在 GENERATED 段之外；合计物料 77 条、BOM 92 条）
 --   第五段  mes_material_stock 期初库存：外购料默认 5000，单件用量大的按最大单件需求 × 500 件取整（ADR-015）
@@ -60,6 +61,61 @@ INSERT INTO `shift` (shift_code,start_time,end_time,status) SELECT 'DEMO-SHIFT-2
 INSERT INTO `shift` (shift_code,start_time,end_time,status) SELECT 'DEMO-SHIFT-3','2026-12-03 08:00:00','2026-12-03 17:00:00','ACTIVE' WHERE NOT EXISTS (SELECT 1 FROM `shift` WHERE shift_code='DEMO-SHIFT-3');
 INSERT INTO `shift` (shift_code,start_time,end_time,status) SELECT 'DEMO-SHIFT-4','2026-12-04 08:00:00','2026-12-04 17:00:00','ACTIVE' WHERE NOT EXISTS (SELECT 1 FROM `shift` WHERE shift_code='DEMO-SHIFT-4');
 INSERT INTO `shift` (shift_code,start_time,end_time,status) SELECT 'DEMO-SHIFT-5','2026-12-05 08:00:00','2026-12-05 17:00:00','ACTIVE' WHERE NOT EXISTS (SELECT 1 FROM `shift` WHERE shift_code='DEMO-SHIFT-5');
+-- 班次扩展（ADR-016）：12-06~12-31 每日白班 08:00~17:00（DEMO-SHIFT-6~31）与夜班 20:00~次日 05:00（DEMO-SHIFT-N6~N31），
+-- 让 12 月任意日期的计划窗口都能匹配到设备与人员班次。12-01~12-05 保持实验三原样（只有白班），以免改变实验三证据与排产时刻断言。
+-- 编码仍以 DEMO-SHIFT- 开头，下面两条 CROSS JOIN 会把它们分配给全部 7 台演示设备和 6 名操作工。
+INSERT INTO `shift` (shift_code,start_time,end_time,status) SELECT 'DEMO-SHIFT-6','2026-12-06 08:00:00','2026-12-06 17:00:00','ACTIVE' WHERE NOT EXISTS (SELECT 1 FROM `shift` WHERE shift_code='DEMO-SHIFT-6');
+INSERT INTO `shift` (shift_code,start_time,end_time,status) SELECT 'DEMO-SHIFT-N6','2026-12-06 20:00:00','2026-12-07 05:00:00','ACTIVE' WHERE NOT EXISTS (SELECT 1 FROM `shift` WHERE shift_code='DEMO-SHIFT-N6');
+INSERT INTO `shift` (shift_code,start_time,end_time,status) SELECT 'DEMO-SHIFT-7','2026-12-07 08:00:00','2026-12-07 17:00:00','ACTIVE' WHERE NOT EXISTS (SELECT 1 FROM `shift` WHERE shift_code='DEMO-SHIFT-7');
+INSERT INTO `shift` (shift_code,start_time,end_time,status) SELECT 'DEMO-SHIFT-N7','2026-12-07 20:00:00','2026-12-08 05:00:00','ACTIVE' WHERE NOT EXISTS (SELECT 1 FROM `shift` WHERE shift_code='DEMO-SHIFT-N7');
+INSERT INTO `shift` (shift_code,start_time,end_time,status) SELECT 'DEMO-SHIFT-8','2026-12-08 08:00:00','2026-12-08 17:00:00','ACTIVE' WHERE NOT EXISTS (SELECT 1 FROM `shift` WHERE shift_code='DEMO-SHIFT-8');
+INSERT INTO `shift` (shift_code,start_time,end_time,status) SELECT 'DEMO-SHIFT-N8','2026-12-08 20:00:00','2026-12-09 05:00:00','ACTIVE' WHERE NOT EXISTS (SELECT 1 FROM `shift` WHERE shift_code='DEMO-SHIFT-N8');
+INSERT INTO `shift` (shift_code,start_time,end_time,status) SELECT 'DEMO-SHIFT-9','2026-12-09 08:00:00','2026-12-09 17:00:00','ACTIVE' WHERE NOT EXISTS (SELECT 1 FROM `shift` WHERE shift_code='DEMO-SHIFT-9');
+INSERT INTO `shift` (shift_code,start_time,end_time,status) SELECT 'DEMO-SHIFT-N9','2026-12-09 20:00:00','2026-12-10 05:00:00','ACTIVE' WHERE NOT EXISTS (SELECT 1 FROM `shift` WHERE shift_code='DEMO-SHIFT-N9');
+INSERT INTO `shift` (shift_code,start_time,end_time,status) SELECT 'DEMO-SHIFT-10','2026-12-10 08:00:00','2026-12-10 17:00:00','ACTIVE' WHERE NOT EXISTS (SELECT 1 FROM `shift` WHERE shift_code='DEMO-SHIFT-10');
+INSERT INTO `shift` (shift_code,start_time,end_time,status) SELECT 'DEMO-SHIFT-N10','2026-12-10 20:00:00','2026-12-11 05:00:00','ACTIVE' WHERE NOT EXISTS (SELECT 1 FROM `shift` WHERE shift_code='DEMO-SHIFT-N10');
+INSERT INTO `shift` (shift_code,start_time,end_time,status) SELECT 'DEMO-SHIFT-11','2026-12-11 08:00:00','2026-12-11 17:00:00','ACTIVE' WHERE NOT EXISTS (SELECT 1 FROM `shift` WHERE shift_code='DEMO-SHIFT-11');
+INSERT INTO `shift` (shift_code,start_time,end_time,status) SELECT 'DEMO-SHIFT-N11','2026-12-11 20:00:00','2026-12-12 05:00:00','ACTIVE' WHERE NOT EXISTS (SELECT 1 FROM `shift` WHERE shift_code='DEMO-SHIFT-N11');
+INSERT INTO `shift` (shift_code,start_time,end_time,status) SELECT 'DEMO-SHIFT-12','2026-12-12 08:00:00','2026-12-12 17:00:00','ACTIVE' WHERE NOT EXISTS (SELECT 1 FROM `shift` WHERE shift_code='DEMO-SHIFT-12');
+INSERT INTO `shift` (shift_code,start_time,end_time,status) SELECT 'DEMO-SHIFT-N12','2026-12-12 20:00:00','2026-12-13 05:00:00','ACTIVE' WHERE NOT EXISTS (SELECT 1 FROM `shift` WHERE shift_code='DEMO-SHIFT-N12');
+INSERT INTO `shift` (shift_code,start_time,end_time,status) SELECT 'DEMO-SHIFT-13','2026-12-13 08:00:00','2026-12-13 17:00:00','ACTIVE' WHERE NOT EXISTS (SELECT 1 FROM `shift` WHERE shift_code='DEMO-SHIFT-13');
+INSERT INTO `shift` (shift_code,start_time,end_time,status) SELECT 'DEMO-SHIFT-N13','2026-12-13 20:00:00','2026-12-14 05:00:00','ACTIVE' WHERE NOT EXISTS (SELECT 1 FROM `shift` WHERE shift_code='DEMO-SHIFT-N13');
+INSERT INTO `shift` (shift_code,start_time,end_time,status) SELECT 'DEMO-SHIFT-14','2026-12-14 08:00:00','2026-12-14 17:00:00','ACTIVE' WHERE NOT EXISTS (SELECT 1 FROM `shift` WHERE shift_code='DEMO-SHIFT-14');
+INSERT INTO `shift` (shift_code,start_time,end_time,status) SELECT 'DEMO-SHIFT-N14','2026-12-14 20:00:00','2026-12-15 05:00:00','ACTIVE' WHERE NOT EXISTS (SELECT 1 FROM `shift` WHERE shift_code='DEMO-SHIFT-N14');
+INSERT INTO `shift` (shift_code,start_time,end_time,status) SELECT 'DEMO-SHIFT-15','2026-12-15 08:00:00','2026-12-15 17:00:00','ACTIVE' WHERE NOT EXISTS (SELECT 1 FROM `shift` WHERE shift_code='DEMO-SHIFT-15');
+INSERT INTO `shift` (shift_code,start_time,end_time,status) SELECT 'DEMO-SHIFT-N15','2026-12-15 20:00:00','2026-12-16 05:00:00','ACTIVE' WHERE NOT EXISTS (SELECT 1 FROM `shift` WHERE shift_code='DEMO-SHIFT-N15');
+INSERT INTO `shift` (shift_code,start_time,end_time,status) SELECT 'DEMO-SHIFT-16','2026-12-16 08:00:00','2026-12-16 17:00:00','ACTIVE' WHERE NOT EXISTS (SELECT 1 FROM `shift` WHERE shift_code='DEMO-SHIFT-16');
+INSERT INTO `shift` (shift_code,start_time,end_time,status) SELECT 'DEMO-SHIFT-N16','2026-12-16 20:00:00','2026-12-17 05:00:00','ACTIVE' WHERE NOT EXISTS (SELECT 1 FROM `shift` WHERE shift_code='DEMO-SHIFT-N16');
+INSERT INTO `shift` (shift_code,start_time,end_time,status) SELECT 'DEMO-SHIFT-17','2026-12-17 08:00:00','2026-12-17 17:00:00','ACTIVE' WHERE NOT EXISTS (SELECT 1 FROM `shift` WHERE shift_code='DEMO-SHIFT-17');
+INSERT INTO `shift` (shift_code,start_time,end_time,status) SELECT 'DEMO-SHIFT-N17','2026-12-17 20:00:00','2026-12-18 05:00:00','ACTIVE' WHERE NOT EXISTS (SELECT 1 FROM `shift` WHERE shift_code='DEMO-SHIFT-N17');
+INSERT INTO `shift` (shift_code,start_time,end_time,status) SELECT 'DEMO-SHIFT-18','2026-12-18 08:00:00','2026-12-18 17:00:00','ACTIVE' WHERE NOT EXISTS (SELECT 1 FROM `shift` WHERE shift_code='DEMO-SHIFT-18');
+INSERT INTO `shift` (shift_code,start_time,end_time,status) SELECT 'DEMO-SHIFT-N18','2026-12-18 20:00:00','2026-12-19 05:00:00','ACTIVE' WHERE NOT EXISTS (SELECT 1 FROM `shift` WHERE shift_code='DEMO-SHIFT-N18');
+INSERT INTO `shift` (shift_code,start_time,end_time,status) SELECT 'DEMO-SHIFT-19','2026-12-19 08:00:00','2026-12-19 17:00:00','ACTIVE' WHERE NOT EXISTS (SELECT 1 FROM `shift` WHERE shift_code='DEMO-SHIFT-19');
+INSERT INTO `shift` (shift_code,start_time,end_time,status) SELECT 'DEMO-SHIFT-N19','2026-12-19 20:00:00','2026-12-20 05:00:00','ACTIVE' WHERE NOT EXISTS (SELECT 1 FROM `shift` WHERE shift_code='DEMO-SHIFT-N19');
+INSERT INTO `shift` (shift_code,start_time,end_time,status) SELECT 'DEMO-SHIFT-20','2026-12-20 08:00:00','2026-12-20 17:00:00','ACTIVE' WHERE NOT EXISTS (SELECT 1 FROM `shift` WHERE shift_code='DEMO-SHIFT-20');
+INSERT INTO `shift` (shift_code,start_time,end_time,status) SELECT 'DEMO-SHIFT-N20','2026-12-20 20:00:00','2026-12-21 05:00:00','ACTIVE' WHERE NOT EXISTS (SELECT 1 FROM `shift` WHERE shift_code='DEMO-SHIFT-N20');
+INSERT INTO `shift` (shift_code,start_time,end_time,status) SELECT 'DEMO-SHIFT-21','2026-12-21 08:00:00','2026-12-21 17:00:00','ACTIVE' WHERE NOT EXISTS (SELECT 1 FROM `shift` WHERE shift_code='DEMO-SHIFT-21');
+INSERT INTO `shift` (shift_code,start_time,end_time,status) SELECT 'DEMO-SHIFT-N21','2026-12-21 20:00:00','2026-12-22 05:00:00','ACTIVE' WHERE NOT EXISTS (SELECT 1 FROM `shift` WHERE shift_code='DEMO-SHIFT-N21');
+INSERT INTO `shift` (shift_code,start_time,end_time,status) SELECT 'DEMO-SHIFT-22','2026-12-22 08:00:00','2026-12-22 17:00:00','ACTIVE' WHERE NOT EXISTS (SELECT 1 FROM `shift` WHERE shift_code='DEMO-SHIFT-22');
+INSERT INTO `shift` (shift_code,start_time,end_time,status) SELECT 'DEMO-SHIFT-N22','2026-12-22 20:00:00','2026-12-23 05:00:00','ACTIVE' WHERE NOT EXISTS (SELECT 1 FROM `shift` WHERE shift_code='DEMO-SHIFT-N22');
+INSERT INTO `shift` (shift_code,start_time,end_time,status) SELECT 'DEMO-SHIFT-23','2026-12-23 08:00:00','2026-12-23 17:00:00','ACTIVE' WHERE NOT EXISTS (SELECT 1 FROM `shift` WHERE shift_code='DEMO-SHIFT-23');
+INSERT INTO `shift` (shift_code,start_time,end_time,status) SELECT 'DEMO-SHIFT-N23','2026-12-23 20:00:00','2026-12-24 05:00:00','ACTIVE' WHERE NOT EXISTS (SELECT 1 FROM `shift` WHERE shift_code='DEMO-SHIFT-N23');
+INSERT INTO `shift` (shift_code,start_time,end_time,status) SELECT 'DEMO-SHIFT-24','2026-12-24 08:00:00','2026-12-24 17:00:00','ACTIVE' WHERE NOT EXISTS (SELECT 1 FROM `shift` WHERE shift_code='DEMO-SHIFT-24');
+INSERT INTO `shift` (shift_code,start_time,end_time,status) SELECT 'DEMO-SHIFT-N24','2026-12-24 20:00:00','2026-12-25 05:00:00','ACTIVE' WHERE NOT EXISTS (SELECT 1 FROM `shift` WHERE shift_code='DEMO-SHIFT-N24');
+INSERT INTO `shift` (shift_code,start_time,end_time,status) SELECT 'DEMO-SHIFT-25','2026-12-25 08:00:00','2026-12-25 17:00:00','ACTIVE' WHERE NOT EXISTS (SELECT 1 FROM `shift` WHERE shift_code='DEMO-SHIFT-25');
+INSERT INTO `shift` (shift_code,start_time,end_time,status) SELECT 'DEMO-SHIFT-N25','2026-12-25 20:00:00','2026-12-26 05:00:00','ACTIVE' WHERE NOT EXISTS (SELECT 1 FROM `shift` WHERE shift_code='DEMO-SHIFT-N25');
+INSERT INTO `shift` (shift_code,start_time,end_time,status) SELECT 'DEMO-SHIFT-26','2026-12-26 08:00:00','2026-12-26 17:00:00','ACTIVE' WHERE NOT EXISTS (SELECT 1 FROM `shift` WHERE shift_code='DEMO-SHIFT-26');
+INSERT INTO `shift` (shift_code,start_time,end_time,status) SELECT 'DEMO-SHIFT-N26','2026-12-26 20:00:00','2026-12-27 05:00:00','ACTIVE' WHERE NOT EXISTS (SELECT 1 FROM `shift` WHERE shift_code='DEMO-SHIFT-N26');
+INSERT INTO `shift` (shift_code,start_time,end_time,status) SELECT 'DEMO-SHIFT-27','2026-12-27 08:00:00','2026-12-27 17:00:00','ACTIVE' WHERE NOT EXISTS (SELECT 1 FROM `shift` WHERE shift_code='DEMO-SHIFT-27');
+INSERT INTO `shift` (shift_code,start_time,end_time,status) SELECT 'DEMO-SHIFT-N27','2026-12-27 20:00:00','2026-12-28 05:00:00','ACTIVE' WHERE NOT EXISTS (SELECT 1 FROM `shift` WHERE shift_code='DEMO-SHIFT-N27');
+INSERT INTO `shift` (shift_code,start_time,end_time,status) SELECT 'DEMO-SHIFT-28','2026-12-28 08:00:00','2026-12-28 17:00:00','ACTIVE' WHERE NOT EXISTS (SELECT 1 FROM `shift` WHERE shift_code='DEMO-SHIFT-28');
+INSERT INTO `shift` (shift_code,start_time,end_time,status) SELECT 'DEMO-SHIFT-N28','2026-12-28 20:00:00','2026-12-29 05:00:00','ACTIVE' WHERE NOT EXISTS (SELECT 1 FROM `shift` WHERE shift_code='DEMO-SHIFT-N28');
+INSERT INTO `shift` (shift_code,start_time,end_time,status) SELECT 'DEMO-SHIFT-29','2026-12-29 08:00:00','2026-12-29 17:00:00','ACTIVE' WHERE NOT EXISTS (SELECT 1 FROM `shift` WHERE shift_code='DEMO-SHIFT-29');
+INSERT INTO `shift` (shift_code,start_time,end_time,status) SELECT 'DEMO-SHIFT-N29','2026-12-29 20:00:00','2026-12-30 05:00:00','ACTIVE' WHERE NOT EXISTS (SELECT 1 FROM `shift` WHERE shift_code='DEMO-SHIFT-N29');
+INSERT INTO `shift` (shift_code,start_time,end_time,status) SELECT 'DEMO-SHIFT-30','2026-12-30 08:00:00','2026-12-30 17:00:00','ACTIVE' WHERE NOT EXISTS (SELECT 1 FROM `shift` WHERE shift_code='DEMO-SHIFT-30');
+INSERT INTO `shift` (shift_code,start_time,end_time,status) SELECT 'DEMO-SHIFT-N30','2026-12-30 20:00:00','2026-12-31 05:00:00','ACTIVE' WHERE NOT EXISTS (SELECT 1 FROM `shift` WHERE shift_code='DEMO-SHIFT-N30');
+INSERT INTO `shift` (shift_code,start_time,end_time,status) SELECT 'DEMO-SHIFT-31','2026-12-31 08:00:00','2026-12-31 17:00:00','ACTIVE' WHERE NOT EXISTS (SELECT 1 FROM `shift` WHERE shift_code='DEMO-SHIFT-31');
+INSERT INTO `shift` (shift_code,start_time,end_time,status) SELECT 'DEMO-SHIFT-N31','2026-12-31 20:00:00','2027-01-01 05:00:00','ACTIVE' WHERE NOT EXISTS (SELECT 1 FROM `shift` WHERE shift_code='DEMO-SHIFT-N31');
 INSERT INTO equipment_shift SELECT e.id,s.id FROM equipment e CROSS JOIN `shift` s WHERE e.equipment_code LIKE 'DEMO-EQ-%' AND s.shift_code LIKE 'DEMO-SHIFT-%' AND NOT EXISTS (SELECT 1 FROM equipment_shift x WHERE x.equipment_id=e.id AND x.shift_id=s.id);
 INSERT INTO `worker` (worker_code,worker_name,status) SELECT 'DEMO-WORKER-1','模拟操作员1','AVAILABLE' WHERE NOT EXISTS (SELECT 1 FROM `worker` WHERE worker_code='DEMO-WORKER-1');
 INSERT INTO worker_skill SELECT w.id,'CUT','2027-12-31 23:59:59' FROM worker w WHERE w.worker_code='DEMO-WORKER-1' AND NOT EXISTS (SELECT 1 FROM worker_skill s WHERE s.worker_id=w.id AND s.skill_code='CUT');

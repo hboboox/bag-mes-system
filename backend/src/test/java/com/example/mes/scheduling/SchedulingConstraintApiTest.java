@@ -123,9 +123,10 @@ class SchedulingConstraintApiTest {
   /** 边界：计划窗口落在班次之外（无排班）时没有资源窗口；工序不跨班次（9 小时班次排不下 10 小时工序）。 */
   @Test
   void shiftCalendarBoundsEveryOperation() throws Exception {
-    long offShift = order("班外", 3, "2026-12-12T17:00:00");
+    // 种子班次覆盖整个 2026-12（ADR-016），班外窗口改用没有任何班次的 2027-01
+    long offShift = order("班外", 3, "2027-01-12T17:00:00");
     operation(offShift, "CUT", 1, "30.000", null);
-    long task = task("2026-12-10T08:00:00", "2026-12-12T17:00:00", offShift);
+    long task = task("2027-01-10T08:00:00", "2027-01-12T17:00:00", offShift);
     mvc.perform(post("/api/scheduling-tasks/{id}/execute", task)).andExpect(status().isCreated());
     assertThat(statusOf(task, offShift)).isEqualTo("CONFLICT:NO_QUALIFIED_RESOURCE_WINDOW");
 
