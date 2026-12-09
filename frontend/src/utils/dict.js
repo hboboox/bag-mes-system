@@ -64,6 +64,17 @@ export const SETTLEMENT_STATUS = {
   PAID: { label: '已发放', type: 'success' }
 }
 
+/** 工艺路线中工序的当前状态：未排产 / 已排产未发布 / 派工单状态 */
+export const OPERATION_STATUS = {
+  NOT_SCHEDULED: { label: '待排产', type: 'info' },
+  SCHEDULED: { label: '已排产', type: 'primary' },
+  PENDING: { label: '待下发', type: 'info' },
+  DISPATCHED: { label: '已派工', type: 'primary' },
+  IN_PROGRESS: { label: '生产中', type: 'warning' },
+  COMPLETED: { label: '已完工', type: 'success' },
+  CANCELLED: { label: '已取消', type: 'danger' }
+}
+
 export const OPERATION_CODES = ['CUT', 'SEW', 'GLUE', 'ASSEMBLE', 'QC', 'PACK']
 
 export const tagOf = (dict, key) => dict[key] || { label: key ?? '-', type: 'info' }

@@ -32,7 +32,8 @@ bag-mes-system/
 │       └── test/                # H2 集成测试 + 单元测试；closedloop/FullClosedLoopE2ETest 为端到端全链路；MySql*Test 仅 MES_TEST_MYSQL=true 时执行（CI db-scripts）
 ├── frontend/                    # Vue 3 + Vite + Element Plus
 │   └── src/
-│       ├── api/                 # request.js（Result<T> 拦截器）、masterData.js、monitor.js
+│       ├── api/                 # request.js（两种响应拦截）、masterData.js、scheduling.js、closedLoop.js、monitor.js
+│       ├── components/          # EChart.vue（ECharts 按需封装）、GanttChart.vue（设备甘特图）
 │       ├── layout/AppLayout.vue # 侧边栏 + 顶栏
 │       ├── router/              # index.js（路由）、menu.js（五大菜单）
 │       └── views/               # Dashboard、master-data/*、monitor/*、Placeholder
@@ -52,6 +53,8 @@ bag-mes-system/
 | GET | /api/v1/boms?parentCode= | 单层 BOM |
 | GET | /api/v1/boms/{code}/tree | 多级展开 |
 | GET | /api/v1/boms/{code}/requirements?quantity= | 物料需求（含各级损耗） |
+| GET | /api/v1/materials/stocks?codes= | 物料当前库存（库存台账 mes_material_stock） |
+| PATCH | /api/v1/materials/{code}/stock | 入库（mode=IN 累加）/ 盘点调整（mode=SET 覆盖） |
 | POST | /api/v1/imports/bom-material | 上传 Excel 模板导入 |
 | GET | /api/v1/monitor/operation-logs | 操作日志分页 |
 
@@ -82,7 +85,9 @@ bag-mes-system/
 | PATCH | /api/dispatches/{id}/status | 派工状态流转 |
 | GET | /api/resources | 资源看板：设备+工序能力、操作工+技能、班次（只读） |
 | GET | /api/work-orders/{id}/bom-requirements | 工单物料需求（净用量、含损耗、来源） |
-| POST | /api/work-orders/{id}/kitting-check | 齐套校验，回写 material_ready |
+| POST | /api/work-orders/{id}/kitting-check | 齐套校验，回写 material_ready；不传 availableStocks 时读库存台账 |
+| POST | /api/work-orders/with-routing | 新建工单（RELEASED、缺料）并自动生成 6 道串行工序 |
+| GET | /api/work-orders/{id}/routing | 工艺路线：工序、单件/整批工时、前驱、当前状态 |
 | POST/GET | /api/production-reports、/{id}、/{id}/audit | 报工提交、查询、班组长审核 |
 | GET/POST | /api/salary-rules、/{id}/enable、/{id}/disable | 薪资规则版本管理 |
 | POST/GET | /api/salary-settlements/calculate、/api/salary-settlements?includeTotals=true | 月度核算、明细与按人汇总 |

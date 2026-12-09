@@ -1,4 +1,4 @@
-﻿# 本机 MySQL 初始化：建库 bag_mes，按 01 → 02 → 03 → 04 执行脚本并核对 22 张表与种子数据。
+﻿# 本机 MySQL 初始化：建库 bag_mes，按 01 → 02 → 03 → 04 执行脚本并核对 23 张表与种子数据。
 # 密码只从环境变量 MES_DB_PASSWORD 读取（进程级或用户级），脚本不打印、不落盘。
 # 用法：powershell -ExecutionPolicy Bypass -File scripts\local\init-db.ps1 [-User root] [-Port 3306] [-Database bag_mes]
 param(
@@ -50,7 +50,7 @@ foreach ($f in '01_schema_scheduling', '02_schema_material_bom', '03_schema_clos
 }
 
 $checks = [ordered]@{
-  '表数量'   = @("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='$Database'", 22)
+  '表数量'   = @("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='$Database'", 23)
   '物料'     = @('SELECT COUNT(*) FROM mes_material', 67)
   'BOM'      = @('SELECT COUNT(*) FROM mes_bom', 41)
   '工单'     = @('SELECT COUNT(*) FROM work_order', 4)

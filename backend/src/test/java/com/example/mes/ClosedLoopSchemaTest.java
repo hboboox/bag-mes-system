@@ -16,7 +16,7 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * 校验 01~04 脚本：22 张表齐全、实验三种子数据完整，以及 03 闭环四表的外键/CHECK 在数据库层生效。
+ * 校验 01~04 脚本：23 张表齐全、实验三种子数据完整，以及 03 闭环四表的外键/CHECK 在数据库层生效。
  * 每个用例在事务内执行并回滚，不污染其他测试。
  */
 @SpringBootTest
@@ -29,8 +29,8 @@ class ClosedLoopSchemaTest {
             "work_order", "operation", "equipment", "shift", "scheduling_task", "scheduling_strategy_param",
             "task_work_order", "work_order_reservation", "equipment_operation_capability", "equipment_shift",
             "worker", "worker_skill", "worker_shift", "scheduling_result", "scheduling_result_detail",
-            // 02 物料/BOM 2 张 + 系统审计 1 张
-            "mes_material", "mes_bom", "mes_operation_log",
+            // 02 物料/BOM/库存台账 3 张 + 系统审计 1 张
+            "mes_material", "mes_bom", "mes_material_stock", "mes_operation_log",
             // 03 闭环 4 张
             "work_dispatch", "production_report", "salary_rule", "salary_settlement");
 
@@ -66,13 +66,13 @@ class ClosedLoopSchemaTest {
     }
 
     @Test
-    void all22TablesExist() {
+    void all23TablesExist() {
         for (String t : TABLES) {
             Integer n = jdbc.queryForObject(
                     "SELECT COUNT(*) FROM information_schema.tables WHERE LOWER(table_name) = ?", Integer.class, t);
             assertTrue(n != null && n >= 1, "缺少表: " + t);
         }
-        assertEquals(22, TABLES.size());
+        assertEquals(23, TABLES.size());
     }
 
     @Test
