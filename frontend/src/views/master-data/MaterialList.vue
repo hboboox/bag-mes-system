@@ -24,9 +24,18 @@
       <el-table-column label="默认损耗率" width="100">
         <template #default="{ row }">{{ (Number(row.lossRate) * 100).toFixed(1) }}%</template>
       </el-table-column>
-      <el-table-column prop="remark" label="备注" min-width="140" show-overflow-tooltip />
-      <el-table-column label="操作" width="140" fixed="right">
+      <el-table-column label="当前库存" width="120" align="right">
         <template #default="{ row }">
+          <span v-if="row.procurementType === '外购'" :class="{ zero: !Number(stocks[row.materialCode]?.stockQty) }">
+            {{ Number(stocks[row.materialCode]?.stockQty ?? 0) }} {{ row.baseUom }}
+          </span>
+          <span v-else class="muted">自制件</span>
+        </template>
+      </el-table-column>
+      <el-table-column prop="remark" label="备注" min-width="140" show-overflow-tooltip />
+      <el-table-column label="操作" width="210" fixed="right">
+        <template #default="{ row }">
+          <el-button link type="success" @click="openStock(row)">入库/调整</el-button>
           <el-button link type="primary" @click="openEdit(row)">编辑</el-button>
           <el-popconfirm title="确认删除该物料？" @confirm="remove(row)">
             <template #reference>
@@ -75,19 +84,46 @@
         <el-button type="primary" :loading="dialog.saving" @click="save">保存</el-button>
       </template>
     </el-dialog>
+    <el-dialog v-model="stockDlg.visible" :title="`库存变动 · ${stockDlg.row?.materialCode || ''} ${stockDlg.row?.materialName || ''}`" width="480px">
+      <el-form label-width="96px">
+        <el-form-item label="当前库存">
+          <b>{{ Number(stocks[stockDlg.row?.materialCode]?.stockQty ?? 0) }}</b>&nbsp;{{ stockDlg.row?.baseUom }}
+          <span v-if="stocks[stockDlg.row?.materialCode]?.lastRemark" class="muted">（最近：{{ stocks[stockDlg.row?.materialCode].lastRemark }}）</span>
+        </el-form-item>
+        <el-form-item label="变动类型">
+          <el-radio-group v-model="stockDlg.mode">
+            <el-radio-button value="IN">采购入库（累加）</el-radio-button>
+            <el-radio-button value="SET">盘点调整（覆盖）</el-radio-button>
+          </el-radio-group>
+        </el-form-item>
+        <el-form-item :label="stockDlg.mode === 'IN' ? '入库数量' : '调整后库存'">
+          <el-input-number v-model="stockDlg.qty" :min="stockDlg.mode === 'IN' ? 0.001 : 0" :precision="3" :step="1" />
+          <span style="margin-left: 8px">{{ stockDlg.row?.baseUom }}</span>
+        </el-form-item>
+        <el-form-item label="说明">
+          <el-input v-model="stockDlg.remark" maxlength="255" :placeholder="stockDlg.mode === 'IN' ? '如：采购入库单 PO-20261209-01' : '如：月末盘点'" />
+        </el-form-item>
+      </el-form>
+      <template #footer>
+        <el-button @click="stockDlg.visible = false">取消</el-button>
+        <el-button type="primary" :loading="stockDlg.saving" @click="saveStock">确认</el-button>
+      </template>
+    </el-dialog>
   </el-card>
 </template>
 
 <script setup>
 import { onMounted, reactive, ref } from 'vue'
 import { ElMessage } from 'element-plus'
-import { pageMaterials, createMaterial, updateMaterial, deleteMaterial } from '@/api/masterData'
+import { pageMaterials, createMaterial, updateMaterial, deleteMaterial, listStocks, adjustStock } from '@/api/masterData'
 
 const groups = ['M01', 'M02', 'M03', 'M04', 'M05', 'M06', 'M07', 'M08', 'M09', 'M10', 'M11', 'G', 'F']
 const query = reactive({ keyword: '', materialGroup: '', procurementType: '', page: 1, size: 20 })
 const rows = ref([])
 const total = ref(0)
 const loading = ref(false)
+const stocks = ref({})
+const stockDlg = reactive({ visible: false, saving: false, row: null, mode: 'IN', qty: 1, remark: '' })
 
 const emptyForm = () => ({
   materialCode: '', materialGroup: '', groupName: '', materialName: '', specification: '',
@@ -113,6 +149,9 @@ async function load() {
     const page = await pageMaterials(query)
     rows.value = page.records
     total.value = page.total
+    const codes = page.records.map((r) => r.materialCode)
+    const list = codes.length ? await listStocks(codes) : []
+    stocks.value = Object.fromEntries(list.map((x) => [x.materialCode, x]))
   } finally {
     loading.value = false
   }
@@ -158,5 +197,26 @@ async function remove(row) {
   load()
 }
 
+function openStock(row) {
+  Object.assign(stockDlg, { visible: true, saving: false, row, mode: 'IN', qty: 1, remark: '' })
+}
+
+async function saveStock() {
+  stockDlg.saving = true
+  try {
+    const res = await adjustStock(stockDlg.row.materialCode, { mode: stockDlg.mode, qty: stockDlg.qty, remark: stockDlg.remark || null })
+    stocks.value = { ...stocks.value, [res.materialCode]: res }
+    ElMessage.success(`${res.materialCode} 当前库存 ${Number(res.stockQty)} ${stockDlg.row.baseUom}`)
+    stockDlg.visible = false
+  } finally {
+    stockDlg.saving = false
+  }
+}
+
 onMounted(load)
 </script>
+
+<style scoped>
+.zero { color: #f56c6c; }
+.muted { color: #909399; font-size: 12px; }
+</style>

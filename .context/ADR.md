@@ -149,3 +149,17 @@
 5. 发布幂等：结果行 `FOR UPDATE` 加锁，再用条件更新 `FEASIBLE→PUBLISHED`，第二次发布返回 409 `ALREADY_PUBLISHED`；`work_dispatch.scheduling_result_detail_id` 由普通索引改为唯一索引 `uk_dispatch_detail`，数据库层保证一条明细最多一张派工单。代价是派工单取消后不能针对同一明细重新派工，需要重新排产。
 
 **已有数据库升级**：`db/migration/V20261208__work_order_product_code_result_published.sql`（只执行一次；新库直接跑 01~04）。
+
+---
+
+## ADR-013 新建工单带标准工艺路线；物料库存台账独立建表（2026-12-09）
+
+**背景**：导师反馈需要现场演示「新建工单 → 齐套缺料 → 采购入库 → 重新齐套 → 排产」的物资闭环，并显式展示 6 道串行工序。
+
+**决策**：
+1. 新增 `POST /api/work-orders/with-routing`（closedloop 包，`ApiResponse`）：入参 orderNo / productName（可空，默认取成品物料名）/ productCode / quantity / priority / dueDate；工单固定 `RELEASED`、`material_ready=false`，同一事务内按 裁剪→缝纫→粘合→装配→质检→包装 写入 6 道工序，`predecessor_operation_id` 指向上一道。整批工时 = 单件标准工时 × 数量，单件工时与 DEMO 种子一致（0.75/1.5/0.5/0.625/0.375/0.25 分）。产品编码必须存在且已维护 BOM。**实验三原 `POST /api/work-orders` 不改**：它要求显式 materialReady/status 且不建工序，改它会破坏实验三契约与既有测试。
+2. 新增 `GET /api/work-orders/{id}/routing`：工序 + 单件/整批工时 + 前驱名称 + 当前状态（派工单最新状态；无派工但在 FEASIBLE/PUBLISHED 结果中为 SCHEDULED；否则 NOT_SCHEDULED）。
+3. 库存：新表 `mes_material_stock`（02 脚本，第 23 张表），而不是给 `mes_material` 加列，保持 `mes_material` 与模板字段对照一致。`PATCH /api/v1/materials/{code}/stock`（`Result<T>`，mode=IN 累加 / SET 覆盖）、`GET /api/v1/materials/stocks?codes=`。
+4. 齐套校验 `availableStocks` 改为可选：省略时读库存台账；传数组时行为与原约定完全一致（实验/测试兼容）。校验只读库存、不预留不扣减，领料出库不在本期范围。
+
+**升级**：`db/migration/V20261209__material_stock.sql`（可重复执行）。

@@ -26,7 +26,7 @@ public class WorkOrderMaterialsController {
 
   @PostMapping("/kitting-check")
   public ApiResponse<KittingResult> check(
-      @PathVariable @Positive long id, @Valid @RequestBody KittingRequest request) {
+      @PathVariable @Positive long id, @Valid @RequestBody(required = false) KittingRequest request) {
     return ApiResponse.ok(service.check(id, request));
   }
 }

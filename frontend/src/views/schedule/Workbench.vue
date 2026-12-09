@@ -143,7 +143,8 @@
             </el-radio-group>
           </div>
         </template>
-        <GanttChart v-if="view === 'gantt'" :rows="ganttRows" />
+        <div v-if="view === 'gantt'" class="muted gantt-hint">纵轴为全部设备，色块按工单区分；悬停查看操作工、起止时间与分配理由；红色虚线为工单交期；滚轮/底部滑块可缩放时间轴。</div>
+        <GanttChart v-if="view === 'gantt'" :rows="ganttRows" :lanes="ganttLanes" :due-lines="dueLines" />
         <el-table v-else :data="detailRows" border stripe size="small" max-height="460">
           <el-table-column prop="orderNo" label="工单" width="140" />
           <el-table-column prop="operationName" label="工序" width="100" />
@@ -235,14 +236,29 @@ const ganttRows = computed(() =>
       id: d.id ?? `${d.workOrderId}-${d.operationId}`,
       laneKey: d.equipmentId,
       laneName: d.equipmentName,
-      label: `${d.orderNo} ${d.operationName}`,
-      title: `${d.orderNo} · ${d.operationName} · ${d.workerName}`,
+      orderNo: d.orderNo,
+      operationName: d.operationName,
+      workerName: d.workerName,
       start: d.startTime,
       end: d.endTime,
       colorKey: d.workOrderId,
       reason: d.allocationReason
     }))
 )
+
+// 纵轴显示任务输入快照中的全部设备（未分到工序的设备也占一行，便于看负载均衡）
+const ganttLanes = computed(() =>
+  Object.values(names.equipment).map((e) => ({ key: e.id, name: e.equipmentName || e.equipmentCode }))
+)
+
+// 本次排产涉及工单的交期红线
+const dueLines = computed(() => {
+  const ids = new Set(details.value.map((d) => d.workOrderId))
+  return [...ids]
+    .map((id) => names.orders[id])
+    .filter((o) => o?.dueDate)
+    .map((o) => ({ label: `${o.orderNo} 交期`, time: o.dueDate }))
+})
 
 function metrics(run, orderList, planStart) {
   const rows = run.details || []
@@ -413,5 +429,6 @@ onMounted(() => {
 .param-form { margin-top: 16px; }
 .metric-card { border: 1px solid #ebeef5; }
 .metric-card.winner { border-color: #67c23a; box-shadow: 0 0 0 1px #67c23a inset; }
+.gantt-hint { margin: 0 0 8px; }
 .metric-title { font-weight: 600; margin-bottom: 12px; display: flex; gap: 8px; align-items: center; }
 </style>

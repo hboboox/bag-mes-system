@@ -79,7 +79,7 @@ jobs:
           wo=$(q "SELECT COUNT(*) FROM work_order"); op=$(q "SELECT COUNT(*) FROM operation")
           eq=$(q "SELECT COUNT(*) FROM equipment"); wk=$(q "SELECT COUNT(*) FROM worker")
           echo "tables=$tables materials=$mat boms=$bom bad_qty_with_loss=$bad work_orders=$wo operations=$op equipment=$eq workers=$wk"
-          test "$tables" = "22" && test "$mat" = "67" && test "$bom" = "41" && test "$bad" = "0"
+          test "$tables" = "23" && test "$mat" = "67" && test "$bom" = "41" && test "$bad" = "0"
           test "$wo" = "4" && test "$op" = "24" && test "$eq" = "7" && test "$wk" = "6"
           pc=$(q "SELECT product_code FROM work_order WHERE order_no='DEMO-BAG-001'")
           echo "DEMO-BAG-001.product_code=$pc"; test "$pc" = "F-001"

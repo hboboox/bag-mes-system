@@ -6,7 +6,13 @@ import { get, post, patch } from './request'
 
 // ---------- 工单物料需求与齐套 ----------
 export const workOrderRequirements = (id) => get(`/api/work-orders/${id}/bom-requirements`)
-export const kittingCheck = (id, availableStocks) => post(`/api/work-orders/${id}/kitting-check`, { availableStocks })
+/** availableStocks 省略时后端读取物料库存台账；传数组则按手工快照核对 */
+export const kittingCheck = (id, availableStocks) =>
+  post(`/api/work-orders/${id}/kitting-check`, availableStocks ? { availableStocks } : {})
+
+// ---------- 新建工单（自动生成 6 道标准工序）与工艺路线 ----------
+export const createWorkOrderWithRouting = (data) => post('/api/work-orders/with-routing', data)
+export const getWorkOrderRouting = (id) => get(`/api/work-orders/${id}/routing`)
 
 // ---------- 派工 ----------
 export const listDispatches = (params) => get('/api/dispatches', params)

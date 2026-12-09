@@ -9,10 +9,10 @@
 | 项目 | 箱包企业制造执行系统（MES），课程期末项目 |
 | 远程仓库 | https://github.com/hboboox/bag-mes-system |
 | 后端 | Java 21 · Spring Boot 4.0.0 · MyBatis-Plus 3.5.19 · MySQL 8 · Apache POI 5.5.1 |
-| 前端 | Vue 3 · Vite · Element Plus · Axios · Vue Router |
+| 前端 | Vue 3 · Vite · Element Plus · Axios · Vue Router · ECharts 6 |
 | 包结构 | `com.example.mes`（controller / service / mapper / entity / dto / vo / common / config / aspect）；实验三排产底座在 `com.example.mes.scheduling.*` |
 | 接口规范 | 排产（实验三）与业务闭环（派工/报工/薪资）：`/api/...` + `ApiResponse{code, message, data, traceId, timestamp}`（ADR-012，新增接口一律用这套）；物料/BOM/导入/监控：`/api/v1/` + `Result<T>{code, status, message, data}`（**结构冻结**） |
-| CI | GitHub Actions：后端 `mvnw verify`（H2）+ MySQL 8.4 执行 01~04 两遍并校验 22 表/数据量 + 实验三 `MySqlIntegrationTest` + 前端 `vite build` |
+| CI | GitHub Actions：后端 `mvnw verify`（H2）+ MySQL 8.4 执行 01~04 两遍并校验 23 表/数据量 + 实验三 `MySqlIntegrationTest` + 前端 `vite build` |
 
 ## 2. 当前进度（Current Progress）
 
@@ -52,6 +52,12 @@
 - [x] 本机 Node 22 + H2 后端逐页点验：看板齐套校验（缺料/齐套回写）、排产工作台、派工报工（含次品）、班组长审核、薪资规则启用与月度核算（防重算）、审计日志
 - [x] QA 合入（2026-12-08）：Codex 分支 9221563 红线审查通过（未改 scheduling 包与 db/01~04）；前端改用 `includeTotals` 汇总、接入齐套校验、删除“接口尚未上线”占位
 - [x] 端到端全链路 `FullClosedLoopE2ETest`（H2）+ `MySqlFullClosedLoopE2ETest`（CI 真实 MySQL）：工单 F-001 → 物料需求 → 齐套 → HYBRID_EDD_SPT 排产 → 发布 → 报工（合格+次品）→ 审核自动完工 → 薪资规则 → 核算扣款与防重算
+
+**阶段 3：导师反馈改进（2026-12-09）**
+- [x] 新建工单自动生成 6 道串行工序（`POST /api/work-orders/with-routing`），看板「新建工单」弹窗与「工艺路线」步骤条（ADR-013）
+- [x] 物料库存台账 `mes_material_stock`（第 23 张表）+ 物料页「入库/调整」；齐套校验默认读台账
+- [x] 引入 ECharts 6（Apache-2.0）：设备甘特图（全部设备纵轴、工单配色、Tooltip 含分配理由、交期红色虚线）、看板设备负载柱状图与工单齐套/状态环形图
+- [x] 测试 76 个（原 72 + 新增 4），H2 全过；本机 bag_mes 已执行 V20261209 迁移
 
 ### 接口契约变更（Contract Changes）
 
