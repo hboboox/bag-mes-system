@@ -1,5 +1,6 @@
 package com.example.mes.closedloop.vo;
 
+import com.example.mes.closedloop.vo.WorkOrderMaterials.KittingResult;
 import com.example.mes.scheduling.entity.WorkOrder;
 import java.math.BigDecimal;
 import java.util.List;
@@ -7,8 +8,12 @@ import java.util.List;
 public final class WorkOrderRouting {
   private WorkOrderRouting() {}
 
-  /** 工单 + 工艺路线（工序按 sequenceNo 升序，串行：每道工序的前驱是上一道）。 */
-  public record Routing(WorkOrder workOrder, List<Step> steps) {}
+  /**
+   * 工单 + 工艺路线（工序按 sequenceNo 升序，串行：每道工序的前驱是上一道）。
+   *
+   * @param kitting 仅新建工单时返回：建单后按库存台账自动齐套校验的结果（含缺料项）；查询工艺路线时为 null
+   */
+  public record Routing(WorkOrder workOrder, List<Step> steps, KittingResult kitting) {}
 
   /**
    * @param batchMinutes 整批标准工时（operation.standard_processing_time，分钟）

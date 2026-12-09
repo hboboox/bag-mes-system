@@ -39,7 +39,7 @@ bag-mes-system/
 │       └── views/               # Dashboard、master-data/*、monitor/*、Placeholder
 ├── docs/                        # 四份交付文档 + 接口文档.md（实验二）
 │   └── assets/experiment-01/, experiment-03/  # 实验一截图；实验三架构图、证据、截图、原始 SQL
-├── scripts/gen_sql_from_excel.py# Excel → 04_data_seed.sql 物料/BOM 生成段
+├── scripts/gen_sql_from_excel.py# Excel → 04_data_seed.sql 物料/BOM 生成段（F-001）；F-002/F-003 与期初库存在第四、五段手工维护
 └── 箱包BOM与物料主数据模板.xlsx   # 业务数据模板（数据源）
 ```
 

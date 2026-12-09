@@ -6,12 +6,14 @@ import com.example.mes.scheduling.dto.*;
 import com.example.mes.scheduling.entity.*;
 import com.example.mes.scheduling.exception.BusinessException;
 import com.example.mes.scheduling.mapper.*;
+import com.example.mes.scheduling.service.MaterialAvailabilityGuard;
 import com.example.mes.scheduling.service.SchedulingTaskService;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.*;
 import org.slf4j.*;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -24,6 +26,8 @@ public class SchedulingTaskServiceImpl implements SchedulingTaskService {
   private final ResourceMapper resources;
   private final WorkOrderGuard guard;
   private final ObjectMapper json;
+  /** 物料实时复核（业务闭环模块提供，ADR-014）；实验三单独运行时为空。 */
+  private final ObjectProvider<MaterialAvailabilityGuard> materialGuard;
 
   public SchedulingTaskServiceImpl(
       SchedulingTaskMapper tasks,
@@ -31,13 +35,15 @@ public class SchedulingTaskServiceImpl implements SchedulingTaskService {
       OperationMapper operations,
       ResourceMapper resources,
       WorkOrderGuard guard,
-      ObjectMapper json) {
+      ObjectMapper json,
+      ObjectProvider<MaterialAvailabilityGuard> materialGuard) {
     this.tasks = tasks;
     this.orders = orders;
     this.operations = operations;
     this.resources = resources;
     this.guard = guard;
     this.json = json;
+    this.materialGuard = materialGuard;
   }
 
   private String encode(Object value) {
@@ -137,6 +143,8 @@ public class SchedulingTaskServiceImpl implements SchedulingTaskService {
       }
       if (tasks.reservationCount(id) > 0) throw BusinessException.conflict("工单" + id + "已被待执行任务占用");
     }
+    // 齐套标记只是上次校验的结果；提交时按当前库存台账再复核一次（ADR-014）
+    materialGuard.ifAvailable(g -> g.assertKitted(ids));
     Map<String, Object> selection = new LinkedHashMap<>();
     selection.put("workOrderIds", ids);
     selection.put("priorityMin", r.priorityMin());

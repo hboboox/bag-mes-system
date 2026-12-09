@@ -48,12 +48,55 @@
         border
         stripe
         size="small"
-        max-height="300"
+        max-height="420"
+        row-key="id"
         @selection-change="(rows) => (selected = rows)"
+        @expand-change="(row) => loadRoute(row.id)"
       >
         <el-table-column type="selection" width="45" :selectable="(r) => r.status === 'RELEASED' && r.materialReady" />
+        <el-table-column type="expand" width="36">
+          <template #default="{ row }">
+            <div class="route-box" v-loading="!routes[row.id]">
+              <template v-if="routes[row.id]">
+                <el-empty v-if="!routes[row.id].steps.length" description="该工单尚未维护工序" :image-size="60" />
+                <template v-else>
+                  <el-steps :active="routes[row.id].steps.filter((s) => s.status === 'COMPLETED').length" finish-status="success" simple class="route-steps">
+                    <el-step v-for="st in routes[row.id].steps" :key="st.id" :title="`${st.sequenceNo}. ${st.operationName}`" />
+                  </el-steps>
+                  <el-table :data="routes[row.id].steps" size="small" border class="route-table">
+                    <el-table-column prop="sequenceNo" label="序号" width="60" align="center" />
+                    <el-table-column label="工序" width="170">
+                      <template #default="{ row: st }">{{ st.operationName }}（{{ st.operationCode }}）</template>
+                    </el-table-column>
+                    <el-table-column label="单件工时(分)" width="110" align="right">
+                      <template #default="{ row: st }">{{ Number(st.unitMinutes) }}</template>
+                    </el-table-column>
+                    <el-table-column label="整批工时(分)" width="110" align="right">
+                      <template #default="{ row: st }">{{ Number(st.batchMinutes) }}</template>
+                    </el-table-column>
+                    <el-table-column label="前驱工序" width="120">
+                      <template #default="{ row: st }">{{ st.predecessorName || '—（首道）' }}</template>
+                    </el-table-column>
+                    <el-table-column label="排产/派工状态" min-width="150">
+                      <template #default="{ row: st }">
+                        <el-tag :type="tagOf(OPERATION_STATUS, st.status).type" size="small">{{ tagOf(OPERATION_STATUS, st.status).label }}</el-tag>
+                        <span v-if="st.dispatchNo" class="muted-inline">{{ st.dispatchNo }}</span>
+                      </template>
+                    </el-table-column>
+                  </el-table>
+                </template>
+              </template>
+            </div>
+          </template>
+        </el-table-column>
         <el-table-column prop="orderNo" label="工单号" width="150" />
         <el-table-column prop="productName" label="产品" min-width="120" />
+        <el-table-column label="工艺路线摘要" width="170">
+          <template #default="{ row }">
+            <span v-if="routes[row.id]">{{ routeSummary(routes[row.id]) }}</span>
+            <span v-else class="muted-inline">加载中…</span>
+          </template>
+        </el-table-column>
         <el-table-column prop="quantity" label="数量" width="70" align="right" />
         <el-table-column prop="priority" label="优先级" width="70" align="center" />
         <el-table-column label="交期" width="150">
@@ -185,7 +228,8 @@ import GanttChart from '@/components/GanttChart.vue'
 import {
   listWorkOrders, listTasks, createTask, getTaskInputs, compareStrategies, executeTask, listResults, publishTask
 } from '@/api/scheduling'
-import { DETAIL_STATUS, TASK_STATUS, fmtTime, tagOf, toLocalIso } from '@/utils/dict'
+import { getWorkOrderRouting } from '@/api/closedLoop'
+import { DETAIL_STATUS, OPERATION_STATUS, TASK_STATUS, fmtTime, tagOf, toLocalIso } from '@/utils/dict'
 
 const router = useRouter()
 const orders = ref([])
@@ -298,8 +342,22 @@ function metrics(run, orderList, planStart) {
   }
 }
 
+// 工艺路线：工单表格的「工艺路线摘要」列与行展开明细（展开时刷新排产/派工状态）
+const routes = reactive({})
+async function loadRoute(id) {
+  try {
+    routes[id] = await getWorkOrderRouting(id)
+  } catch {
+    routes[id] = { steps: [] }
+  }
+}
+const routeSummary = (r) => r.steps.length
+  ? `${r.steps.length}道工序 · 共${Number(r.steps.reduce((sum, s) => sum + Number(s.batchMinutes), 0).toFixed(1))}分钟`
+  : '未维护工序'
+
 async function loadOrders() {
   orders.value = await listWorkOrders()
+  await Promise.all(orders.value.map((o) => loadRoute(o.id)))
 }
 
 async function loadTasks() {
@@ -430,5 +488,9 @@ onMounted(() => {
 .metric-card { border: 1px solid #ebeef5; }
 .metric-card.winner { border-color: #67c23a; box-shadow: 0 0 0 1px #67c23a inset; }
 .gantt-hint { margin: 0 0 8px; }
+.route-box { padding: 8px 16px 12px 56px; min-height: 60px; }
+.route-steps { margin-bottom: 10px; }
+.route-table { max-width: 900px; }
+.muted-inline { color: #909399; font-size: 12px; margin-left: 6px; }
 .metric-title { font-weight: 600; margin-bottom: 12px; display: flex; gap: 8px; align-items: center; }
 </style>

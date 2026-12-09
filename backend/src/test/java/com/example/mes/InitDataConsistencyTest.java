@@ -31,10 +31,11 @@ class InitDataConsistencyTest {
     @Autowired
     private BomMapper bomMapper;
 
+    /** Excel 模板（F-001）67 条物料 / 41 条 BOM + 第四段 F-002/F-003 多产品 10 条物料 / 51 条 BOM。 */
     @Test
     void recordCountsMatchTemplate() {
-        assertEquals(67L, materialMapper.selectCount(null));
-        assertEquals(41L, bomMapper.selectCount(null));
+        assertEquals(77L, materialMapper.selectCount(null));
+        assertEquals(92L, bomMapper.selectCount(null));
     }
 
     @Test
@@ -60,10 +61,9 @@ class InitDataConsistencyTest {
     }
 
     @Test
-    void levelZeroIsTheOnlyRoot() {
+    void threeFinishedProductsAreTheOnlyRoots() {
         List<Bom> roots = bomMapper.selectList(null).stream().filter(b -> b.getParentCode() == null).toList();
-        assertEquals(1, roots.size());
-        assertEquals("F-001", roots.get(0).getComponentCode());
-        assertEquals(0, roots.get(0).getBomLevel());
+        assertEquals(List.of("F-001", "F-002", "F-003"), roots.stream().map(Bom::getComponentCode).sorted().toList());
+        roots.forEach(r -> assertEquals(0, r.getBomLevel()));
     }
 }

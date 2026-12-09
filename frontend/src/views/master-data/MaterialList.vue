@@ -207,6 +207,12 @@ async function saveStock() {
     const res = await adjustStock(stockDlg.row.materialCode, { mode: stockDlg.mode, qty: stockDlg.qty, remark: stockDlg.remark || null })
     stocks.value = { ...stocks.value, [res.materialCode]: res }
     ElMessage.success(`${res.materialCode} 当前库存 ${Number(res.stockQty)} ${stockDlg.row.baseUom}`)
+    if (res.downgradedOrders?.length) {
+      ElMessage.warning({
+        message: `库存不足，以下已齐套工单已自动降级为缺料，需重新入库并齐套校验后才能排产：${res.downgradedOrders.join('、')}`,
+        duration: 6000
+      })
+    }
     stockDlg.visible = false
   } finally {
     stockDlg.saving = false

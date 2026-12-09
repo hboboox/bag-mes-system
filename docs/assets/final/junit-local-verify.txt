@@ -1,19 +1,657 @@
-# Êú¨Êú∫ ./mvnw -B -ntp verifyÔºàWindows 11ÔºåJDK 21.0.6ÔºåH2 MySQL Ê®°ÂºèÔºõMySQL ‰∏ìÁî®ÊµãËØïÈúÄ MES_TEST_MYSQLÔºåÊú¨Êú∫Ë∑≥ËøáÔºâ2026-12-09
-[INFO] Tests run: 22, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 13.20 s -- in com.example.mes.closedloop.BusinessFlowApiTest
-[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.464 s -- in com.example.mes.closedloop.DispatchApiTest
-[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.421 s -- in com.example.mes.closedloop.FullClosedLoopE2ETest
-[WARNING] Tests run: 1, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0 s -- in com.example.mes.closedloop.MySqlDispatchIntegrationTest
-[WARNING] Tests run: 1, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0 s -- in com.example.mes.closedloop.MySqlFullClosedLoopE2ETest
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.314 s -- in com.example.mes.closedloop.WorkOrderRoutingStockApiTest
-[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.161 s -- in com.example.mes.ClosedLoopSchemaTest
-[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in com.example.mes.common.QtyCalculatorTest
-[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.488 s -- in com.example.mes.controller.ApiIntegrationTest
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.030 s -- in com.example.mes.InitDataConsistencyTest
-[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in com.example.mes.MesApplicationTests
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------< com.example:bag-mes-backend >---------------------
+[INFO] Building bag-mes-backend 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ bag-mes-backend ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 14 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ bag-mes-backend ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ bag-mes-backend ---
+[INFO] Copying 1 resource from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ bag-mes-backend ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 15 source files with javac [debug parameters release 21] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.5.4:test (default-test) @ bag-mes-backend ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.example.mes.closedloop.BusinessFlowApiTest
+05:23:00.796 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.example.mes.closedloop.BusinessFlowApiTest]: BusinessFlowApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+05:23:00.987 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.example.mes.MesApplication for test class com.example.mes.closedloop.BusinessFlowApiTest
+05:23:01.240 [main] INFO org.springframework.boot.devtools.restart.RestartApplicationListener -- Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.0)
+
+2026-12-09 21:23:01.753 INFO  [] c.e.m.closedloop.BusinessFlowApiTest - Starting BusinessFlowApiTest using Java 21.0.6 with PID 44164 (started by ∫¿ in C:\Users\∫¿\Desktop\MESœµÕ≥\backend)
+2026-12-09 21:23:01.755 INFO  [] c.e.m.closedloop.BusinessFlowApiTest - The following 1 profile is active: "test"
+2026-12-09 21:23:02.104 INFO  [] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 9.0.1.Final
+2026-12-09 21:23:02.918 INFO  [] o.s.d.r.c.RepositoryConfigurationDelegate - Multiple Spring Data modules found, entering strict repository configuration mode
+2026-12-09 21:23:02.923 INFO  [] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-12-09 21:23:02.999 INFO  [] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 54 ms. Found 0 Redis repository interfaces.
+2026-12-09 21:23:04.584 INFO  [] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-12-09 21:23:04.960 INFO  [] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:bag_mes user=SA
+2026-12-09 21:23:04.963 INFO  [] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-12-09 21:23:06.793 INFO  [] c.b.m.s.MybatisPlusApplicationContextAware - Register ApplicationContext instances org.springframework.web.context.support.GenericWebApplicationContext@18d910b3
+2026-12-09 21:23:07.998 INFO  [] c.e.m.closedloop.BusinessFlowApiTest - Started BusinessFlowApiTest in 6.777 seconds (process running for 8.628)
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (C:\Users\??\.m2\repository\net\bytebuddy\byte-buddy-agent\1.17.8\byte-buddy-agent-1.17.8.ja)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+2026-12-09 21:23:08.995 INFO  [] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 21:23:08.995 INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 21:23:08.996 INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2026-12-09 21:23:09.483 INFO  [] AUDIT - POST /api/production-reports -> ProductionReportController#submit | code=200 ok=true | 97ms | args=request=ProductionReportRequest[workDispatchId=1, actualStartTime=2026-12-05T08:00, actualEndTime=2026-12-05T09:30, actualWorkHours=1.25, reportQty=1, qualifiedQty=1, defectQty=0, abnormalFlag=false, abnormalDesc=null]
+2026-12-09 21:23:09.629 INFO  [] AUDIT - PATCH /api/production-reports/1/audit -> ProductionReportController#audit | code=200 ok=true | 9ms | args=id=1, request=Audit[auditStatus=APPROVED, auditedBy=shift-lead, auditComment=checked]
+2026-12-09 21:23:09.639 WARN  [] AUDIT - POST /api/salary-settlements/calculate -> SalarySettlementController#calculate | code=400 ok=false | 1ms | args=request=SalarySettlementRequest[settlePeriod=2026-13, workerId=null]
+2026-12-09 21:23:09.720 INFO  [] AUDIT - POST /api/salary-settlements/calculate -> SalarySettlementController#calculate | code=200 ok=true | 5ms | args=request=SalarySettlementRequest[settlePeriod=2026-12, workerId=null]
+2026-12-09 21:23:09.825 INFO  [] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 21:23:09.826 INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 21:23:09.826 INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-12-09 21:23:09.835 INFO  [] AUDIT - POST /api/production-reports -> ProductionReportController#submit | code=200 ok=true | 5ms | args=request=ProductionReportRequest[workDispatchId=2, actualStartTime=2026-12-05T08:00, actualEndTime=2026-12-05T09:30, actualWorkHours=1.25, reportQty=120, qualifiedQty=119, defectQty=1, abnormalFlag=true, abnormalDesc=machine stop]
+2026-12-09 21:23:09.844 INFO  [] AUDIT - PATCH /api/production-reports/2/audit -> ProductionReportController#audit | code=200 ok=true | 4ms | args=id=2, request=Audit[auditStatus=APPROVED, auditedBy=shift-lead, auditComment=checked]
+2026-12-09 21:23:09.866 INFO  [] AUDIT - GET /api/production-reports -> ProductionReportController#list | code=200 ok=true | 4ms | args=workOrderId=1, workDispatchId=null, workerId=1, auditStatus=APPROVED, abnormalFlag=true, limit=50, offset=0
+2026-12-09 21:23:09.884 INFO  [] AUDIT - GET /api/production-reports -> ProductionReportController#list | code=200 ok=true | 1ms | args=workOrderId=null, workDispatchId=null, workerId=null, auditStatus=null, abnormalFlag=false, limit=50, offset=0
+2026-12-09 21:23:09.893 INFO  [] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 21:23:09.894 INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 21:23:09.894 INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-12-09 21:23:09.909 WARN  [] AUDIT - GET /api/work-orders/1/bom-requirements -> WorkOrderMaterialsController#requirements | code=409 ok=false | 3ms | args=id=1
+2026-12-09 21:23:09.992 INFO  [] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 21:23:09.992 INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 21:23:09.993 INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-12-09 21:23:10.020 WARN  [] AUDIT - POST /api/production-reports -> ProductionReportController#submit | code=400 ok=false | 0ms | args=request=ProductionReportRequest[workDispatchId=3, actualStartTime=2026-12-05T08:00, actualEndTime=2026-12-05T09:30, actualWorkHours=1.25, reportQty=10, qualifiedQty=9, defectQty=0, abnormalFlag=false, abnormalDesc=null]
+2026-12-09 21:23:10.029 INFO  [] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 21:23:10.030 INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 21:23:10.030 INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-12-09 21:23:10.075 INFO  [] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 21:23:10.075 INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 21:23:10.076 INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2026-12-09 21:23:10.081 WARN  [] AUDIT - POST /api/production-reports -> ProductionReportController#submit | code=400 ok=false | 0ms | args=request=ProductionReportRequest[workDispatchId=5, actualStartTime=2026-12-05T08:00, actualEndTime=2026-12-05T08:00, actualWorkHours=1.25, reportQty=10, qualifiedQty=10, defectQty=0, abnormalFlag=false, abnormalDesc=null]
+2026-12-09 21:23:10.088 INFO  [] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 21:23:10.088 INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 21:23:10.090 INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 2 ms
+2026-12-09 21:23:10.093 WARN  [] AUDIT - POST /api/production-reports -> ProductionReportController#submit | code=400 ok=false | 0ms | args=request=ProductionReportRequest[workDispatchId=6, actualStartTime=2026-12-05T08:00, actualEndTime=2026-12-05T09:30, actualWorkHours=1.25, reportQty=10, qualifiedQty=10, defectQty=0, abnormalFlag=true, abnormalDesc=null]
+2026-12-09 21:23:10.103 INFO  [] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 21:23:10.103 INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 21:23:10.104 INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2026-12-09 21:23:10.108 WARN  [] AUDIT - POST /api/production-reports -> ProductionReportController#submit | code=400 ok=false | 0ms | args=request=ProductionReportRequest[workDispatchId=7, actualStartTime=2026-12-05T08:00, actualEndTime=2026-12-05T08:00:00.000900, actualWorkHours=1.25, reportQty=10, qualifiedQty=10, defectQty=0, abnormalFlag=false, abnormalDesc=null]
+2026-12-09 21:23:10.116 INFO  [] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 21:23:10.117 INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 21:23:10.118 INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2026-12-09 21:23:10.135 INFO  [] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 21:23:10.135 INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 21:23:10.135 INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-12-09 21:23:10.163 WARN  [] AUDIT - POST /api/work-orders/1/kitting-check -> WorkOrderMaterialsController#check | code=400 ok=false | 1ms | args=id=1, request=KittingRequest[availableStocks=[Stock[materialCode=M05-002, availableQty=8], Stock[materialCode=M05-002, availableQty=25]]]
+2026-12-09 21:23:10.170 INFO  [] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 21:23:10.170 INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 21:23:10.171 INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-12-09 21:23:10.181 INFO  [] AUDIT - POST /api/production-reports -> ProductionReportController#submit | code=200 ok=true | 5ms | args=request=ProductionReportRequest[workDispatchId=9, actualStartTime=2026-12-05T08:00, actualEndTime=2026-12-05T09:30, actualWorkHours=1.25, reportQty=55, qualifiedQty=55, defectQty=0, abnormalFlag=false, abnormalDesc=null]
+2026-12-09 21:23:10.187 INFO  [] AUDIT - PATCH /api/production-reports/3/audit -> ProductionReportController#audit | code=200 ok=true | 2ms | args=id=3, request=Audit[auditStatus=APPROVED, auditedBy=shift-lead, auditComment=checked]
+2026-12-09 21:23:10.194 INFO  [] AUDIT - POST /api/production-reports -> ProductionReportController#submit | code=200 ok=true | 3ms | args=request=ProductionReportRequest[workDispatchId=9, actualStartTime=2026-12-05T08:00, actualEndTime=2026-12-05T09:30, actualWorkHours=1.25, reportQty=50, qualifiedQty=50, defectQty=0, abnormalFlag=false, abnormalDesc=null]
+2026-12-09 21:23:10.198 WARN  [] AUDIT - POST /api/production-reports -> ProductionReportController#submit | code=409 ok=false | 1ms | args=request=ProductionReportRequest[workDispatchId=9, actualStartTime=2026-12-05T08:00, actualEndTime=2026-12-05T09:30, actualWorkHours=1.25, reportQty=16, qualifiedQty=16, defectQty=0, abnormalFlag=false, abnormalDesc=null]
+2026-12-09 21:23:10.205 INFO  [] AUDIT - PATCH /api/production-reports/4/audit -> ProductionReportController#audit | code=200 ok=true | 2ms | args=id=4, request=Audit[auditStatus=REJECTED, auditedBy=shift-lead, auditComment=checked]
+2026-12-09 21:23:10.210 INFO  [] AUDIT - POST /api/production-reports -> ProductionReportController#submit | code=200 ok=true | 2ms | args=request=ProductionReportRequest[workDispatchId=9, actualStartTime=2026-12-05T08:00, actualEndTime=2026-12-05T09:30, actualWorkHours=1.25, reportQty=65, qualifiedQty=65, defectQty=0, abnormalFlag=false, abnormalDesc=null]
+2026-12-09 21:23:10.217 INFO  [] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 21:23:10.218 INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 21:23:10.218 INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-12-09 21:23:10.223 WARN  [] AUDIT - POST /api/production-reports -> ProductionReportController#submit | code=409 ok=false | 1ms | args=request=ProductionReportRequest[workDispatchId=10, actualStartTime=2026-12-05T08:00, actualEndTime=2026-12-05T09:30, actualWorkHours=1.25, reportQty=1, qualifiedQty=1, defectQty=0, abnormalFlag=false, abnormalDesc=null]
+2026-12-09 21:23:10.230 INFO  [] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 21:23:10.230 INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 21:23:10.231 INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2026-12-09 21:23:10.236 WARN  [] AUDIT - POST /api/production-reports -> ProductionReportController#submit | code=409 ok=false | 1ms | args=request=ProductionReportRequest[workDispatchId=11, actualStartTime=2026-12-05T08:00, actualEndTime=2026-12-05T09:30, actualWorkHours=1.25, reportQty=1, qualifiedQty=1, defectQty=0, abnormalFlag=false, abnormalDesc=null]
+2026-12-09 21:23:10.242 INFO  [] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 21:23:10.243 INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 21:23:10.244 INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2026-12-09 21:23:10.250 WARN  [] AUDIT - POST /api/production-reports -> ProductionReportController#submit | code=409 ok=false | 1ms | args=request=ProductionReportRequest[workDispatchId=12, actualStartTime=2026-12-05T08:00, actualEndTime=2026-12-05T09:30, actualWorkHours=1.25, reportQty=1, qualifiedQty=1, defectQty=0, abnormalFlag=false, abnormalDesc=null]
+2026-12-09 21:23:10.256 INFO  [] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 21:23:10.256 INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 21:23:10.258 INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 2 ms
+2026-12-09 21:23:10.313 INFO  [] AUDIT - GET /api/work-orders/1/bom-requirements -> WorkOrderMaterialsController#requirements | code=200 ok=true | 53ms | args=id=1
+2026-12-09 21:23:10.349 INFO  [] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 21:23:10.349 INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 21:23:10.350 INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2026-12-09 21:23:10.366 INFO  [] AUDIT - POST /api/work-orders/1/kitting-check -> WorkOrderMaterialsController#check | code=200 ok=true | 14ms | args=id=1, request=KittingRequest[availableStocks=[]]
+2026-12-09 21:23:10.381 INFO  [] AUDIT - POST /api/work-orders/1/kitting-check -> WorkOrderMaterialsController#check | code=200 ok=true | 5ms | args=id=1, request=KittingRequest[availableStocks=[Stock[materialCode=M05-002, availableQty=31.560]]]
+2026-12-09 21:23:10.389 INFO  [] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 21:23:10.389 INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 21:23:10.390 INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2026-12-09 21:23:10.397 INFO  [] AUDIT - POST /api/production-reports -> ProductionReportController#submit | code=200 ok=true | 3ms | args=request=ProductionReportRequest[workDispatchId=13, actualStartTime=2026-12-05T08:00, actualEndTime=2026-12-05T09:30, actualWorkHours=1.25, reportQty=40, qualifiedQty=40, defectQty=0, abnormalFlag=false, abnormalDesc=null]
+2026-12-09 21:23:10.404 INFO  [] AUDIT - PATCH /api/production-reports/6/audit -> ProductionReportController#audit | code=200 ok=true | 2ms | args=id=6, request=Audit[auditStatus=APPROVED, auditedBy=shift-lead, auditComment=checked]
+2026-12-09 21:23:10.409 INFO  [] AUDIT - POST /api/production-reports -> ProductionReportController#submit | code=200 ok=true | 2ms | args=request=ProductionReportRequest[workDispatchId=13, actualStartTime=2026-12-05T08:00, actualEndTime=2026-12-05T09:30, actualWorkHours=1.25, reportQty=80, qualifiedQty=80, defectQty=0, abnormalFlag=false, abnormalDesc=null]
+2026-12-09 21:23:10.416 INFO  [] AUDIT - PATCH /api/production-reports/7/audit -> ProductionReportController#audit | code=200 ok=true | 3ms | args=id=7, request=Audit[auditStatus=APPROVED, auditedBy=shift-lead, auditComment=checked]
+2026-12-09 21:23:10.421 WARN  [] AUDIT - PATCH /api/production-reports/7/audit -> ProductionReportController#audit | code=409 ok=false | 1ms | args=id=7, request=Audit[auditStatus=REJECTED, auditedBy=shift-lead, auditComment=checked]
+2026-12-09 21:23:10.428 INFO  [] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 21:23:10.428 INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 21:23:10.428 INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-12-09 21:23:10.459 INFO  [] AUDIT - POST /api/salary-rules -> SalaryRuleController#create | code=200 ok=true | 12ms | args=request=SalaryRuleRequest[ruleCode=GENERAL, ruleName=Workshop wage, payMode=PIECE, operationCode=null, piecePrice=1, hourlyRate=null, defectDeductPrice=100, effectiveFrom=2026-11-01T00:00]
+2026-12-09 21:23:10.474 INFO  [] AUDIT - PATCH /api/salary-rules/1/enable -> SalaryRuleController#enable | code=200 ok=true | 2ms | args=id=1
+2026-12-09 21:23:10.491 INFO  [] AUDIT - POST /api/production-reports -> ProductionReportController#submit | code=200 ok=true | 13ms | args=request=ProductionReportRequest[workDispatchId=14, actualStartTime=2026-12-05T08:00, actualEndTime=2026-12-05T09:30, actualWorkHours=1.25, reportQty=3, qualifiedQty=2, defectQty=1, abnormalFlag=false, abnormalDesc=null]
+2026-12-09 21:23:10.497 INFO  [] AUDIT - PATCH /api/production-reports/8/audit -> ProductionReportController#audit | code=200 ok=true | 2ms | args=id=8, request=Audit[auditStatus=APPROVED, auditedBy=shift-lead, auditComment=checked]
+2026-12-09 21:23:10.507 INFO  [] AUDIT - POST /api/salary-settlements/calculate -> SalarySettlementController#calculate | code=200 ok=true | 6ms | args=request=SalarySettlementRequest[settlePeriod=2026-12, workerId=null]
+2026-12-09 21:23:10.512 INFO  [] AUDIT - POST /api/salary-rules -> SalaryRuleController#create | code=200 ok=true | 1ms | args=request=SalaryRuleRequest[ruleCode=general, ruleName=Workshop wage, payMode=TIME, operationCode=null, piecePrice=null, hourlyRate=8, defectDeductPrice=0, effectiveFrom=2026-11-01T00:00]
+2026-12-09 21:23:10.516 INFO  [] AUDIT - PATCH /api/salary-rules/2/enable -> SalaryRuleController#enable | code=200 ok=true | 1ms | args=id=2
+2026-12-09 21:23:10.524 INFO  [] AUDIT - POST /api/production-reports -> ProductionReportController#submit | code=200 ok=true | 4ms | args=request=ProductionReportRequest[workDispatchId=14, actualStartTime=2026-12-05T08:00, actualEndTime=2026-12-05T09:30, actualWorkHours=1.25, reportQty=1, qualifiedQty=1, defectQty=0, abnormalFlag=false, abnormalDesc=null]
+2026-12-09 21:23:10.528 INFO  [] AUDIT - PATCH /api/production-reports/9/audit -> ProductionReportController#audit | code=200 ok=true | 1ms | args=id=9, request=Audit[auditStatus=APPROVED, auditedBy=shift-lead, auditComment=checked]
+2026-12-09 21:23:10.532 INFO  [] AUDIT - POST /api/salary-settlements/calculate -> SalarySettlementController#calculate | code=200 ok=true | 2ms | args=request=SalarySettlementRequest[settlePeriod=2026-12, workerId=null]
+2026-12-09 21:23:10.538 INFO  [] AUDIT - GET /api/salary-rules -> SalaryRuleController#list | code=200 ok=true | 1ms | args=ruleCode=null, operationCode=null, enabled=null, limit=50, offset=0
+2026-12-09 21:23:10.560 INFO  [] AUDIT - GET /api/salary-settlements -> SalarySettlementController#listWithTotals | code=200 ok=true | 11ms | args=workerId=null, settlePeriod=null, status=null, limit=50, offset=0
+2026-12-09 21:23:10.575 INFO  [] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 21:23:10.575 INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 21:23:10.576 INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2026-12-09 21:23:10.584 INFO  [] AUDIT - POST /api/salary-rules -> SalaryRuleController#create | code=200 ok=true | 2ms | args=request=SalaryRuleRequest[ruleCode=CONCURRENT-FLOW-TEST, ruleName=Workshop wage, payMode=PIECE, operationCode=null, piecePrice=2, hourlyRate=null, defectDeductPrice=0, effectiveFrom=2026-11-01T00:00]
+2026-12-09 21:23:10.591 INFO  [] AUDIT - PATCH /api/salary-rules/3/enable -> SalaryRuleController#enable | code=200 ok=true | 2ms | args=id=3
+2026-12-09 21:23:10.600 INFO  [] AUDIT - POST /api/production-reports -> ProductionReportController#submit | code=200 ok=true | 4ms | args=request=ProductionReportRequest[workDispatchId=15, actualStartTime=2026-12-05T08:00, actualEndTime=2026-12-05T09:30, actualWorkHours=1.25, reportQty=75, qualifiedQty=75, defectQty=0, abnormalFlag=false, abnormalDesc=null]
+2026-12-09 21:23:10.602 WARN  [] AUDIT - POST /api/production-reports -> ProductionReportController#submit | code=409 ok=false | 6ms | args=request=ProductionReportRequest[workDispatchId=15, actualStartTime=2026-12-05T08:00, actualEndTime=2026-12-05T09:30, actualWorkHours=1.25, reportQty=75, qualifiedQty=75, defectQty=0, abnormalFlag=false, abnormalDesc=null]
+2026-12-09 21:23:10.618 INFO  [] AUDIT - PATCH /api/production-reports/10/audit -> ProductionReportController#audit | code=200 ok=true | 2ms | args=id=10, request=Audit[auditStatus=APPROVED, auditedBy=shift-lead, auditComment=checked]
+2026-12-09 21:23:10.624 INFO  [] AUDIT - POST /api/salary-settlements/calculate -> SalarySettlementController#calculate | code=200 ok=true | 2ms | args=request=SalarySettlementRequest[settlePeriod=2026-12, workerId=1]
+2026-12-09 21:23:10.625 INFO  [] AUDIT - POST /api/salary-settlements/calculate -> SalarySettlementController#calculate | code=200 ok=true | 3ms | args=request=SalarySettlementRequest[settlePeriod=2026-12, workerId=1]
+2026-12-09 21:23:10.635 INFO  [] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 21:23:10.635 INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 21:23:10.636 INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2026-12-09 21:23:10.640 INFO  [] AUDIT - POST /api/salary-rules -> SalaryRuleController#create | code=200 ok=true | 1ms | args=request=SalaryRuleRequest[ruleCode=GENERAL, ruleName=Workshop wage, payMode=MIXED, operationCode=null, piecePrice=0.25, hourlyRate=12.00, defectDeductPrice=0, effectiveFrom=2026-11-01T00:00]
+2026-12-09 21:23:10.645 INFO  [] AUDIT - PATCH /api/salary-rules/4/enable -> SalaryRuleController#enable | code=200 ok=true | 2ms | args=id=4
+2026-12-09 21:23:10.651 INFO  [] AUDIT - POST /api/salary-rules -> SalaryRuleController#create | code=200 ok=true | 1ms | args=request=SalaryRuleRequest[ruleCode=CUT-PAY, ruleName=Workshop wage, payMode=MIXED, operationCode=CUT, piecePrice=1.2345, hourlyRate=10.03, defectDeductPrice=0.3333, effectiveFrom=2026-11-01T00:00]
+2026-12-09 21:23:10.656 INFO  [] AUDIT - PATCH /api/salary-rules/5/enable -> SalaryRuleController#enable | code=200 ok=true | 2ms | args=id=5
+2026-12-09 21:23:10.662 INFO  [] AUDIT - POST /api/production-reports -> ProductionReportController#submit | code=200 ok=true | 2ms | args=request=ProductionReportRequest[workDispatchId=16, actualStartTime=2026-12-05T08:00, actualEndTime=2026-12-05T09:30, actualWorkHours=1.25, reportQty=12, qualifiedQty=9, defectQty=3, abnormalFlag=false, abnormalDesc=null]
+2026-12-09 21:23:10.669 INFO  [] AUDIT - PATCH /api/production-reports/11/audit -> ProductionReportController#audit | code=200 ok=true | 3ms | args=id=11, request=Audit[auditStatus=APPROVED, auditedBy=shift-lead, auditComment=checked]
+2026-12-09 21:23:10.675 INFO  [] AUDIT - POST /api/production-reports -> ProductionReportController#submit | code=200 ok=true | 2ms | args=request=ProductionReportRequest[workDispatchId=16, actualStartTime=2026-12-05T08:00, actualEndTime=2026-12-05T09:30, actualWorkHours=1.25, reportQty=5, qualifiedQty=5, defectQty=0, abnormalFlag=false, abnormalDesc=null]
+2026-12-09 21:23:10.680 INFO  [] AUDIT - POST /api/production-reports -> ProductionReportController#submit | code=200 ok=true | 2ms | args=request=ProductionReportRequest[workDispatchId=16, actualStartTime=2026-12-05T08:00, actualEndTime=2026-12-05T09:30, actualWorkHours=1.25, reportQty=3, qualifiedQty=3, defectQty=0, abnormalFlag=false, abnormalDesc=null]
+2026-12-09 21:23:10.686 INFO  [] AUDIT - PATCH /api/production-reports/13/audit -> ProductionReportController#audit | code=200 ok=true | 2ms | args=id=13, request=Audit[auditStatus=REJECTED, auditedBy=shift-lead, auditComment=checked]
+2026-12-09 21:23:10.690 INFO  [] AUDIT - POST /api/salary-settlements/calculate -> SalarySettlementController#calculate | code=200 ok=true | 1ms | args=request=SalarySettlementRequest[settlePeriod=2026-11, workerId=null]
+2026-12-09 21:23:10.695 INFO  [] AUDIT - POST /api/salary-settlements/calculate -> SalarySettlementController#calculate | code=200 ok=true | 2ms | args=request=SalarySettlementRequest[settlePeriod=2026-12, workerId=1]
+2026-12-09 21:23:10.701 INFO  [] AUDIT - POST /api/salary-settlements/calculate -> SalarySettlementController#calculate | code=200 ok=true | 1ms | args=request=SalarySettlementRequest[settlePeriod=2026-12, workerId=null]
+2026-12-09 21:23:10.714 INFO  [] AUDIT - GET /api/salary-settlements -> SalarySettlementController#listWithTotals | code=200 ok=true | 5ms | args=workerId=1, settlePeriod=2026-12, status=DRAFT, limit=50, offset=0
+2026-12-09 21:23:10.720 INFO  [] AUDIT - GET /api/salary-settlements -> SalarySettlementController#listWithTotals | code=200 ok=true | 3ms | args=workerId=null, settlePeriod=null, status=PAID, limit=50, offset=0
+2026-12-09 21:23:10.727 INFO  [] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 21:23:10.728 INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 21:23:10.728 INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-12-09 21:23:10.732 INFO  [] AUDIT - POST /api/salary-rules -> SalaryRuleController#create | code=200 ok=true | 1ms | args=request=SalaryRuleRequest[ruleCode=CUT, ruleName=Workshop wage, payMode=PIECE, operationCode=CUT, piecePrice=2, hourlyRate=null, defectDeductPrice=null, effectiveFrom=2026-11-01T00:00]
+2026-12-09 21:23:10.737 INFO  [] AUDIT - PATCH /api/salary-rules/6/enable -> SalaryRuleController#enable | code=200 ok=true | 1ms | args=id=6
+2026-12-09 21:23:10.741 INFO  [] AUDIT - POST /api/salary-rules/6/disable -> SalaryRuleController#disable | code=200 ok=true | 1ms | args=id=6
+2026-12-09 21:23:10.744 INFO  [] AUDIT - GET /api/salary-rules -> SalaryRuleController#list | code=200 ok=true | 0ms | args=ruleCode=null, operationCode=CUT, enabled=true, limit=50, offset=0
+2026-12-09 21:23:10.748 INFO  [] AUDIT - POST /api/salary-rules/6/enable -> SalaryRuleController#enable | code=200 ok=true | 1ms | args=id=6
+2026-12-09 21:23:10.754 INFO  [] AUDIT - POST /api/production-reports -> ProductionReportController#submit | code=200 ok=true | 2ms | args=request=ProductionReportRequest[workDispatchId=17, actualStartTime=2026-12-05T08:00, actualEndTime=2026-12-05T09:30, actualWorkHours=1.25, reportQty=2, qualifiedQty=2, defectQty=0, abnormalFlag=false, abnormalDesc=null]
+2026-12-09 21:23:10.757 WARN  [] AUDIT - POST /api/production-reports/14/audit -> ProductionReportController#audit | code=400 ok=false | 0ms | args=id=14, request=Audit[auditStatus=REJECTED, auditedBy=shift-lead, auditComment= ]
+2026-12-09 21:23:10.761 INFO  [] AUDIT - POST /api/production-reports/14/audit -> ProductionReportController#audit | code=200 ok=true | 1ms | args=id=14, request=Audit[auditStatus=APPROVED, auditedBy=shift-lead, auditComment=null]
+2026-12-09 21:23:10.764 INFO  [] AUDIT - GET /api/production-reports/14 -> ProductionReportController#get | code=200 ok=true | 0ms | args=id=14
+2026-12-09 21:23:10.768 INFO  [] AUDIT - GET /api/production-reports -> ProductionReportController#list | code=200 ok=true | 1ms | args=workOrderId=null, workDispatchId=17, workerId=null, auditStatus=null, abnormalFlag=null, limit=50, offset=0
+2026-12-09 21:23:10.772 INFO  [] AUDIT - POST /api/salary-settlements/calculate -> SalarySettlementController#calculate | code=200 ok=true | 1ms | args=request=SalarySettlementRequest[settlePeriod=2026-12, workerId=null]
+2026-12-09 21:23:10.777 INFO  [] AUDIT - GET /api/salary-settlements -> SalarySettlementController#list | code=200 ok=true | 2ms | args=workerId=null, settlePeriod=2026-12, status=null, limit=50, offset=0
+2026-12-09 21:23:10.783 INFO  [] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 21:23:10.783 INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 21:23:10.783 INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-12-09 21:23:10.787 WARN  [] AUDIT - POST /api/production-reports -> ProductionReportController#submit | code=409 ok=false | 1ms | args=request=ProductionReportRequest[workDispatchId=19, actualStartTime=2026-12-05T08:00, actualEndTime=2026-12-05T09:30, actualWorkHours=1.25, reportQty=1, qualifiedQty=1, defectQty=0, abnormalFlag=false, abnormalDesc=null]
+2026-12-09 21:23:10.792 INFO  [] AUDIT - POST /api/production-reports -> ProductionReportController#submit | code=200 ok=true | 2ms | args=request=ProductionReportRequest[workDispatchId=18, actualStartTime=2026-12-05T08:00, actualEndTime=2026-12-05T09:30, actualWorkHours=1.25, reportQty=120, qualifiedQty=120, defectQty=0, abnormalFlag=false, abnormalDesc=null]
+2026-12-09 21:23:10.796 INFO  [] AUDIT - PATCH /api/production-reports/15/audit -> ProductionReportController#audit | code=200 ok=true | 1ms | args=id=15, request=Audit[auditStatus=APPROVED, auditedBy=shift-lead, auditComment=checked]
+2026-12-09 21:23:10.802 INFO  [] AUDIT - POST /api/production-reports -> ProductionReportController#submit | code=200 ok=true | 2ms | args=request=ProductionReportRequest[workDispatchId=19, actualStartTime=2026-12-05T08:00, actualEndTime=2026-12-05T09:30, actualWorkHours=1.25, reportQty=1, qualifiedQty=1, defectQty=0, abnormalFlag=false, abnormalDesc=null]
+[INFO] Tests run: 22, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 10.31 s -- in com.example.mes.closedloop.BusinessFlowApiTest
+[INFO] Running com.example.mes.closedloop.DispatchApiTest
+2026-12-09 21:23:10.833 INFO  [] o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.example.mes.closedloop.DispatchApiTest]: DispatchApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-09 21:23:10.837 INFO  [] o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.example.mes.MesApplication for test class com.example.mes.closedloop.DispatchApiTest
+2026-12-09 21:23:10.849 INFO  [] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 21:23:10.849 INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 21:23:10.850 INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2026-12-09 21:23:10.869 WARN  [] AUDIT - POST /api/scheduling-tasks/19/publish -> DispatchController#publish | code=409 ok=false | 4ms | args=taskId=19
+2026-12-09 21:23:10.884 INFO  [] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 21:23:10.884 INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 21:23:10.885 INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2026-12-09 21:23:10.904 INFO  [] c.e.m.c.service.DispatchService - Published taskId=20 resultId=20 dispatches=2
+2026-12-09 21:23:10.905 INFO  [] AUDIT - POST /api/scheduling-tasks/20/publish -> DispatchController#publish | code=200 ok=true | 16ms | args=taskId=20
+2026-12-09 21:23:10.925 INFO  [] AUDIT - GET /api/dispatches -> DispatchController#list | code=200 ok=true | 13ms | args=status=null, workerId=null, workOrderId=null, taskId=20, limit=50, offset=0
+2026-12-09 21:23:10.952 INFO  [] AUDIT - GET /api/dispatches -> DispatchController#list | code=200 ok=true | 23ms | args=status=null, workerId=2, workOrderId=null, taskId=20, limit=50, offset=0
+2026-12-09 21:23:10.992 INFO  [] AUDIT - GET /api/dispatches -> DispatchController#list | code=200 ok=true | 15ms | args=status=DISPATCHED, workerId=null, workOrderId=1, taskId=20, limit=50, offset=0
+2026-12-09 21:23:11.015 INFO  [] AUDIT - GET /api/dispatches -> DispatchController#list | code=200 ok=true | 18ms | args=status=COMPLETED, workerId=null, workOrderId=null, taskId=20, limit=50, offset=0
+2026-12-09 21:23:11.032 INFO  [] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 21:23:11.033 INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 21:23:11.035 INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 2 ms
+2026-12-09 21:23:11.037 INFO  [] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 21:23:11.037 INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 21:23:11.038 INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2026-12-09 21:23:11.047 INFO  [aafb10b6-91ae-4de0-85e9-4e4feff76eaf] AUDIT - GET /api/resources -> ResourceController#overview | code=200 ok=true | 7ms | args=
+2026-12-09 21:23:11.059 INFO  [aafb10b6-91ae-4de0-85e9-4e4feff76eaf] c.e.m.s.config.AccessLogFilter - GET /api/resources status=200 elapsedMs=20
+2026-12-09 21:23:11.068 INFO  [] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 21:23:11.068 INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 21:23:11.069 INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2026-12-09 21:23:11.074 WARN  [] AUDIT - POST /api/scheduling-tasks/21/publish -> DispatchController#publish | code=409 ok=false | 1ms | args=taskId=21
+2026-12-09 21:23:11.080 WARN  [] AUDIT - POST /api/scheduling-tasks/999999/publish -> DispatchController#publish | code=404 ok=false | 0ms | args=taskId=999999
+2026-12-09 21:23:11.089 INFO  [] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 21:23:11.089 INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 21:23:11.090 INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2026-12-09 21:23:11.104 INFO  [] AUDIT - GET /api/work-orders/1 -> WorkOrderController#get | code=200 ok=true | 1ms | args=id=1
+2026-12-09 21:23:11.127 INFO  [] AUDIT - POST /api/work-orders -> WorkOrderController#create | code=200 ok=true | 2ms | args=request=WorkOrderRequest[orderNo=WO-LEGACY-1, productName=æ…∏Ò Ωπ§µ•, quantity=10, priority=3, dueDate=2026-12-20T17:00, materialReady=true, status=DRAFT, productCode=null]
+2026-12-09 21:23:11.134 INFO  [] AUDIT - POST /api/work-orders -> WorkOrderController#create | code=200 ok=true | 1ms | args=request=WorkOrderRequest[orderNo=WO-BOM-1, productName=æ…∏Ò Ωπ§µ•, quantity=10, priority=3, dueDate=2026-12-20T17:00, materialReady=true, status=DRAFT, productCode=f-001]
+2026-12-09 21:23:11.141 INFO  [] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 21:23:11.142 INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 21:23:11.143 INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2026-12-09 21:23:11.174 INFO  [] c.e.m.c.service.DispatchService - Published taskId=22 resultId=21 dispatches=2
+2026-12-09 21:23:11.175 INFO  [] AUDIT - POST /api/scheduling-tasks/22/publish -> DispatchController#publish | code=200 ok=true | 25ms | args=taskId=22
+2026-12-09 21:23:11.179 WARN  [] AUDIT - POST /api/scheduling-tasks/22/publish -> DispatchController#publish | code=409 ok=false | 1ms | args=taskId=22
+2026-12-09 21:23:11.185 INFO  [] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 21:23:11.185 INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 21:23:11.185 INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-12-09 21:23:11.205 INFO  [] c.e.m.c.service.DispatchService - Published taskId=23 resultId=22 dispatches=2
+2026-12-09 21:23:11.205 INFO  [] AUDIT - POST /api/scheduling-tasks/23/publish -> DispatchController#publish | code=200 ok=true | 17ms | args=taskId=23
+2026-12-09 21:23:11.213 INFO  [] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 21:23:11.213 INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 21:23:11.214 INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-12-09 21:23:11.229 INFO  [] c.e.m.c.service.DispatchService - Published taskId=24 resultId=23 dispatches=2
+2026-12-09 21:23:11.230 INFO  [] AUDIT - POST /api/scheduling-tasks/24/publish -> DispatchController#publish | code=200 ok=true | 12ms | args=taskId=24
+2026-12-09 21:23:11.239 WARN  [] AUDIT - PATCH /api/dispatches/26/status -> DispatchController#changeStatus | code=409 ok=false | 2ms | args=id=26, request=DispatchStatusRequest[status=COMPLETED, remark=null]
+2026-12-09 21:23:11.259 INFO  [] AUDIT - PATCH /api/dispatches/26/status -> DispatchController#changeStatus | code=200 ok=true | 16ms | args=id=26, request=DispatchStatusRequest[status=IN_PROGRESS, remark=ø™π§]
+2026-12-09 21:23:11.263 INFO  [] AUDIT - PATCH /api/dispatches/26/status -> DispatchController#changeStatus | code=200 ok=true | 1ms | args=id=26, request=DispatchStatusRequest[status=COMPLETED, remark=null]
+2026-12-09 21:23:11.266 WARN  [] AUDIT - PATCH /api/dispatches/26/status -> DispatchController#changeStatus | code=409 ok=false | 0ms | args=id=26, request=DispatchStatusRequest[status=CANCELLED, remark=null]
+2026-12-09 21:23:11.272 WARN  [] AUDIT - PATCH /api/dispatches/999999/status -> DispatchController#changeStatus | code=404 ok=false | 0ms | args=id=999999, request=DispatchStatusRequest[status=IN_PROGRESS, remark=null]
+2026-12-09 21:23:11.276 INFO  [] AUDIT - PATCH /api/dispatches/27/status -> DispatchController#changeStatus | code=200 ok=true | 0ms | args=id=27, request=DispatchStatusRequest[status=CANCELLED, remark=…Ë±∏π ’œ]
+2026-12-09 21:23:11.279 INFO  [] AUDIT - GET /api/dispatches/27 -> DispatchController#get | code=200 ok=true | 0ms | args=id=27
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.454 s -- in com.example.mes.closedloop.DispatchApiTest
+[INFO] Running com.example.mes.closedloop.FullClosedLoopE2ETest
+2026-12-09 21:23:11.286 INFO  [] o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.example.mes.closedloop.FullClosedLoopE2ETest]: FullClosedLoopE2ETest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-09 21:23:11.289 INFO  [] o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.example.mes.MesApplication for test class com.example.mes.closedloop.FullClosedLoopE2ETest
+2026-12-09 21:23:11.294 INFO  [] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 21:23:11.294 INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 21:23:11.295 INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2026-12-09 21:23:11.303 INFO  [] AUDIT - POST /api/work-orders -> WorkOrderController#create | code=200 ok=true | 1ms | args=request=WorkOrderRequest[orderNo=E2E-37234827, productName=E2E À´ºÁ∞¸, quantity=20, priority=5, dueDate=2026-12-04T18:00, materialReady=false, status=RELEASED, productCode=f-001]
+2026-12-09 21:23:11.322 INFO  [] AUDIT - POST /api/operations -> OperationController#create | code=200 ok=true | 4ms | args=request=OperationRequest[workOrderId=7, operationCode=CUT, operationName=≤√ºÙ, sequenceNo=1, standardProcessingTime=3.000, predecessorOperationId=null, requiredSkillCode=CUT]
+2026-12-09 21:23:11.327 INFO  [] AUDIT - POST /api/operations -> OperationController#create | code=200 ok=true | 1ms | args=request=OperationRequest[workOrderId=7, operationCode=SEW, operationName=∑Ï»“, sequenceNo=2, standardProcessingTime=4.500, predecessorOperationId=25, requiredSkillCode=SEW]
+2026-12-09 21:23:11.332 INFO  [] AUDIT - GET /api/work-orders/7/bom-requirements -> WorkOrderMaterialsController#requirements | code=200 ok=true | 3ms | args=id=7
+2026-12-09 21:23:11.381 WARN  [] AUDIT - POST /api/scheduling-tasks -> SchedulingTaskController#submit | code=409 ok=false | 9ms | args=key=e2e-c26f166f-1278-4ce1-a430-2ddf5b333af4, request=SchedulingTaskRequest[workOrderIds=[7], priorityMin=null, priorityMax=null, dueDateFrom=null, dueDateTo=null, planStartTime=2026-12-01T08:00, planEndTime=2026-12-05T08:00, strategyType=HYBRID_EDD_SPT, strategyParams=StrategyParams[priorityFirst=true, dueDateToleranceMinutes=0, setupPenaltyMinutes=10, balanceLoad=true, minimizeIdle=true], remark=E2E »´¡¥¬∑]
+2026-12-09 21:23:11.392 INFO  [] AUDIT - POST /api/work-orders/7/kitting-check -> WorkOrderMaterialsController#check | code=200 ok=true | 4ms | args=id=7, request=KittingRequest[availableStocks=[Stock[materialCode=M06-001, availableQty=41.615], Stock[materialCode=M01-001, availableQty=14.321], Stock[materialCode=M10-005, availableQty=20.4], Stock[materialCode=M10-003, availableQty=20.4], Stock[materialCode=M01-004, availableQty=3.305], Stock[materialCode=M10-004, availableQty=20.4], Stock[materialCode=M10-001, availableQty=20.4], Stock[materialCode=M06-008, availableQty=83.232], Stock[materialCode=M06-006, availableQty=41.616], Stock[materialCode=M02-001, availableQty=8.813], Stock[materialCode=M06-002, availableQty=41.616], Stock[materialCode=M05-005, availableQty=41.616], Stock[materialCode=M05-007, availableQty=41.616], Stock[materialCode=M09-001, availableQty=0.42], Stock[materialCode=M05-001, availableQty=16.075], Stock[materialCode=M05-002, availableQty=5.26], Stock[materialCode=M04-006, availableQty=12.6], Stock[materialCode=M04-007, availableQty=6.426], Stock[materialCode=M04-004, availableQty=3.16], Stock[materialCode=M08-001, availableQty=8568.0], Stock[materialCode=M04-001, availableQty=34.272], Stock[materialCode=M11-004, availableQty=20.4], Stock[materialCode=M03-006, availableQty=20.808], Stock[materialCode=M11-001, availableQty=20.4], Stock[materialCode=M03-007, availableQty=5.61], Stock[materialCode=M11-003, availableQty=1.02], Stock[materialCode=M03-001, availableQty=4.488], Stock[materialCode=M03-002, availableQty=2.693], Stock[materialCode=M03-004, availableQty=7.854], Stock[materialCode=M07-001, availableQty=20.808]]]
+2026-12-09 21:23:11.398 WARN  [] AUDIT - POST /api/work-orders/7/kitting-check -> WorkOrderMaterialsController#check | code=400 ok=false | 0ms | args=id=7, request=KittingRequest[availableStocks=[Stock[materialCode=M06-001, availableQty=1], Stock[materialCode=M06-001, availableQty=2]]]
+2026-12-09 21:23:11.408 INFO  [] AUDIT - POST /api/work-orders/7/kitting-check -> WorkOrderMaterialsController#check | code=200 ok=true | 3ms | args=id=7, request=KittingRequest[availableStocks=[Stock[materialCode=M06-001, availableQty=41.616], Stock[materialCode=M01-001, availableQty=14.321], Stock[materialCode=M10-005, availableQty=20.4], Stock[materialCode=M10-003, availableQty=20.4], Stock[materialCode=M01-004, availableQty=3.305], Stock[materialCode=M10-004, availableQty=20.4], Stock[materialCode=M10-001, availableQty=20.4], Stock[materialCode=M06-008, availableQty=83.232], Stock[materialCode=M06-006, availableQty=41.616], Stock[materialCode=M02-001, availableQty=8.813], Stock[materialCode=M06-002, availableQty=41.616], Stock[materialCode=M05-005, availableQty=41.616], Stock[materialCode=M05-007, availableQty=41.616], Stock[materialCode=M09-001, availableQty=0.42], Stock[materialCode=M05-001, availableQty=16.075], Stock[materialCode=M05-002, availableQty=5.26], Stock[materialCode=M04-006, availableQty=12.6], Stock[materialCode=M04-007, availableQty=6.426], Stock[materialCode=M04-004, availableQty=3.16], Stock[materialCode=M08-001, availableQty=8568.0], Stock[materialCode=M04-001, availableQty=34.272], Stock[materialCode=M11-004, availableQty=20.4], Stock[materialCode=M03-006, availableQty=20.808], Stock[materialCode=M11-001, availableQty=20.4], Stock[materialCode=M03-007, availableQty=5.61], Stock[materialCode=M11-003, availableQty=1.02], Stock[materialCode=M03-001, availableQty=4.488], Stock[materialCode=M03-002, availableQty=2.693], Stock[materialCode=M03-004, availableQty=7.854], Stock[materialCode=M07-001, availableQty=20.808]]]
+2026-12-09 21:23:11.429 INFO  [] c.e.m.s.s.i.SchedulingTaskServiceImpl - Task persisted id=25 status=PENDING orderCount=1; algorithm not executed
+2026-12-09 21:23:11.436 INFO  [] AUDIT - POST /api/scheduling-tasks -> SchedulingTaskController#submit | code=200 ok=true | 22ms | args=key=e2e-1ab2b3bc-2e2a-443e-93ae-554e596af7c6, request=SchedulingTaskRequest[workOrderIds=[7], priorityMin=null, priorityMax=null, dueDateFrom=null, dueDateTo=null, planStartTime=2026-12-01T08:00, planEndTime=2026-12-05T08:00, strategyType=HYBRID_EDD_SPT, strategyParams=StrategyParams[priorityFirst=true, dueDateToleranceMinutes=0, setupPenaltyMinutes=10, balanceLoad=true, minimizeIdle=true], remark=E2E »´¡¥¬∑]
+2026-12-09 21:23:11.492 INFO  [] c.e.m.s.s.SchedulingExecutionService - Executed taskId=25 resultId=24 algorithm=HYBRID_EDD_SPT-1.0.0 status=FEASIBLE operations=2
+2026-12-09 21:23:11.495 INFO  [] AUDIT - POST /api/scheduling-tasks/25/execute -> SchedulingExecutionController#execute | code=200 ok=true | 50ms | args=id=25
+2026-12-09 21:23:11.532 INFO  [] c.e.m.c.service.DispatchService - Published taskId=25 resultId=24 dispatches=2
+2026-12-09 21:23:11.532 INFO  [] AUDIT - POST /api/scheduling-tasks/25/publish -> DispatchController#publish | code=200 ok=true | 31ms | args=taskId=25
+2026-12-09 21:23:11.537 WARN  [] AUDIT - POST /api/scheduling-tasks/25/publish -> DispatchController#publish | code=409 ok=false | 1ms | args=taskId=25
+2026-12-09 21:23:11.542 WARN  [] AUDIT - POST /api/production-reports -> ProductionReportController#submit | code=409 ok=false | 1ms | args=request=ProductionReportRequest[workDispatchId=29, actualStartTime=2026-12-01T13:00, actualEndTime=2026-12-01T17:00, actualWorkHours=4.00, reportQty=20, qualifiedQty=20, defectQty=0, abnormalFlag=false, abnormalDesc=null]
+2026-12-09 21:23:11.546 WARN  [] AUDIT - POST /api/production-reports -> ProductionReportController#submit | code=400 ok=false | 0ms | args=request=ProductionReportRequest[workDispatchId=28, actualStartTime=2026-12-01T08:00, actualEndTime=2026-12-01T10:30, actualWorkHours=2.50, reportQty=20, qualifiedQty=19, defectQty=0, abnormalFlag=false, abnormalDesc=null]
+2026-12-09 21:23:11.550 WARN  [] AUDIT - POST /api/production-reports -> ProductionReportController#submit | code=409 ok=false | 1ms | args=request=ProductionReportRequest[workDispatchId=28, actualStartTime=2026-12-01T08:00, actualEndTime=2026-12-01T10:30, actualWorkHours=2.50, reportQty=21, qualifiedQty=21, defectQty=0, abnormalFlag=false, abnormalDesc=null]
+2026-12-09 21:23:11.553 WARN  [] AUDIT - POST /api/production-reports -> ProductionReportController#submit | code=400 ok=false | 0ms | args=request=ProductionReportRequest[workDispatchId=28, actualStartTime=2026-12-01T10:30, actualEndTime=2026-12-01T08:00, actualWorkHours=2.50, reportQty=20, qualifiedQty=20, defectQty=0, abnormalFlag=false, abnormalDesc=null]
+2026-12-09 21:23:11.558 INFO  [] AUDIT - POST /api/production-reports -> ProductionReportController#submit | code=200 ok=true | 2ms | args=request=ProductionReportRequest[workDispatchId=28, actualStartTime=2026-12-01T08:00, actualEndTime=2026-12-01T10:30, actualWorkHours=2.50, reportQty=20, qualifiedQty=20, defectQty=0, abnormalFlag=false, abnormalDesc=null]
+2026-12-09 21:23:11.562 WARN  [] AUDIT - POST /api/production-reports/17/audit -> ProductionReportController#audit | code=400 ok=false | 0ms | args=id=17, request=Audit[auditStatus=REJECTED, auditedBy=∞‡◊È≥§, auditComment=null]
+2026-12-09 21:23:11.567 INFO  [] AUDIT - POST /api/production-reports/17/audit -> ProductionReportController#audit | code=200 ok=true | 2ms | args=id=17, request=Audit[auditStatus=APPROVED, auditedBy=∞‡◊È≥§, auditComment=E2E …Û∫À]
+2026-12-09 21:23:11.571 WARN  [] AUDIT - POST /api/production-reports/17/audit -> ProductionReportController#audit | code=409 ok=false | 0ms | args=id=17, request=Audit[auditStatus=APPROVED, auditedBy=∞‡◊È≥§, auditComment=E2E …Û∫À]
+2026-12-09 21:23:11.575 WARN  [] AUDIT - POST /api/production-reports -> ProductionReportController#submit | code=400 ok=false | 0ms | args=request=ProductionReportRequest[workDispatchId=29, actualStartTime=2026-12-01T13:00, actualEndTime=2026-12-01T17:00, actualWorkHours=4.00, reportQty=20, qualifiedQty=18, defectQty=2, abnormalFlag=true, abnormalDesc=null]
+2026-12-09 21:23:11.581 INFO  [] AUDIT - POST /api/production-reports -> ProductionReportController#submit | code=200 ok=true | 2ms | args=request=ProductionReportRequest[workDispatchId=29, actualStartTime=2026-12-01T13:00, actualEndTime=2026-12-01T17:00, actualWorkHours=4.00, reportQty=20, qualifiedQty=18, defectQty=2, abnormalFlag=true, abnormalDesc=¿¥¡œ…´≤Ó 2 º˛]
+2026-12-09 21:23:11.585 INFO  [] AUDIT - POST /api/production-reports/18/audit -> ProductionReportController#audit | code=200 ok=true | 1ms | args=id=18, request=Audit[auditStatus=APPROVED, auditedBy=∞‡◊È≥§, auditComment=E2E …Û∫À]
+2026-12-09 21:23:11.589 WARN  [] AUDIT - POST /api/production-reports -> ProductionReportController#submit | code=409 ok=false | 1ms | args=request=ProductionReportRequest[workDispatchId=29, actualStartTime=2026-12-01T17:00, actualEndTime=2026-12-01T17:30, actualWorkHours=0.50, reportQty=2, qualifiedQty=2, defectQty=0, abnormalFlag=false, abnormalDesc=null]
+2026-12-09 21:23:11.603 INFO  [] AUDIT - PATCH /api/dispatches/29/status -> DispatchController#changeStatus | code=200 ok=true | 10ms | args=id=29, request=DispatchStatusRequest[status=COMPLETED, remark=2 º˛¥Œ∆∑◊™∑µ–ﬁ£¨»Àπ§ÕÍπ§]
+2026-12-09 21:23:11.606 WARN  [] AUDIT - POST /api/salary-rules -> SalaryRuleController#create | code=400 ok=false | 0ms | args=request=SalaryRuleRequest[ruleCode=E2E-SEW, ruleName=»±µ•º€, payMode=PIECE, operationCode=SEW, piecePrice=null, hourlyRate=null, defectDeductPrice=0.8, effectiveFrom=2026-12-01T00:00]
+2026-12-09 21:23:11.609 WARN  [] AUDIT - POST /api/salary-rules -> SalaryRuleController#create | code=400 ok=false | 0ms | args=request=SalaryRuleRequest[ruleCode=E2E-X, ruleName=Œ¥÷™π§–Ú, payMode=TIME, operationCode=NOPE, piecePrice=null, hourlyRate=30, defectDeductPrice=null, effectiveFrom=2026-12-01T00:00]
+2026-12-09 21:23:11.613 INFO  [] AUDIT - POST /api/salary-rules -> SalaryRuleController#create | code=200 ok=true | 2ms | args=request=SalaryRuleRequest[ruleCode=e2e-sew, ruleName=∑Ï»“º∆º˛, payMode=PIECE, operationCode=SEW, piecePrice=1.5, hourlyRate=null, defectDeductPrice=0.8, effectiveFrom=2026-12-01T00:00]
+2026-12-09 21:23:11.617 INFO  [] AUDIT - POST /api/salary-rules -> SalaryRuleController#create | code=200 ok=true | 1ms | args=request=SalaryRuleRequest[ruleCode=E2E-CUT, ruleName=≤√ºÙº∆ ±, payMode=TIME, operationCode=CUT, piecePrice=null, hourlyRate=30, defectDeductPrice=null, effectiveFrom=2026-12-01T00:00]
+2026-12-09 21:23:11.622 INFO  [] AUDIT - POST /api/salary-settlements/calculate -> SalarySettlementController#calculate | code=200 ok=true | 1ms | args=request=SalarySettlementRequest[settlePeriod=2026-12, workerId=null]
+2026-12-09 21:23:11.627 INFO  [] AUDIT - POST /api/salary-rules/7/enable -> SalaryRuleController#enable | code=200 ok=true | 1ms | args=id=7
+2026-12-09 21:23:11.630 INFO  [] AUDIT - POST /api/salary-rules/8/enable -> SalaryRuleController#enable | code=200 ok=true | 0ms | args=id=8
+2026-12-09 21:23:11.632 WARN  [] AUDIT - POST /api/salary-settlements/calculate -> SalarySettlementController#calculate | code=400 ok=false | 0ms | args=request=SalarySettlementRequest[settlePeriod=2026-13, workerId=null]
+2026-12-09 21:23:11.636 INFO  [] AUDIT - POST /api/salary-settlements/calculate -> SalarySettlementController#calculate | code=200 ok=true | 2ms | args=request=SalarySettlementRequest[settlePeriod=2026-12, workerId=null]
+2026-12-09 21:23:11.641 INFO  [] AUDIT - GET /api/salary-settlements -> SalarySettlementController#list | code=200 ok=true | 2ms | args=workerId=2, settlePeriod=2026-12, status=null, limit=50, offset=0
+2026-12-09 21:23:11.646 INFO  [] AUDIT - GET /api/salary-settlements -> SalarySettlementController#listWithTotals | code=200 ok=true | 1ms | args=workerId=1, settlePeriod=2026-12, status=null, limit=50, offset=0
+2026-12-09 21:23:11.649 INFO  [] AUDIT - POST /api/salary-settlements/calculate -> SalarySettlementController#calculate | code=200 ok=true | 0ms | args=request=SalarySettlementRequest[settlePeriod=2026-12, workerId=null]
+2026-12-09 21:23:11.653 INFO  [] AUDIT - POST /api/salary-rules -> SalaryRuleController#create | code=200 ok=true | 1ms | args=request=SalaryRuleRequest[ruleCode=E2E-SEW, ruleName=∑Ï»“º∆º˛ v2, payMode=PIECE, operationCode=SEW, piecePrice=2.0, hourlyRate=null, defectDeductPrice=0.8, effectiveFrom=2026-12-15T00:00]
+2026-12-09 21:23:11.657 INFO  [] AUDIT - POST /api/salary-rules/9/enable -> SalaryRuleController#enable | code=200 ok=true | 2ms | args=id=9
+2026-12-09 21:23:11.661 INFO  [] AUDIT - POST /api/salary-settlements/calculate -> SalarySettlementController#calculate | code=200 ok=true | 1ms | args=request=SalarySettlementRequest[settlePeriod=2026-12, workerId=null]
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.381 s -- in com.example.mes.closedloop.FullClosedLoopE2ETest
+[INFO] Running com.example.mes.closedloop.MultiProductSeedApiTest
+2026-12-09 21:23:11.668 INFO  [] o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.example.mes.closedloop.MultiProductSeedApiTest]: MultiProductSeedApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-09 21:23:11.670 INFO  [] o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.example.mes.MesApplication for test class com.example.mes.closedloop.MultiProductSeedApiTest
+2026-12-09 21:23:11.675 INFO  [] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 21:23:11.675 INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 21:23:11.676 INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2026-12-09 21:23:11.888 INFO  [] AUDIT - GET /api/v1/materials -> MaterialController#page | code=200 ok=true | 198ms | args=query=MaterialQueryDTO(keyword=null, materialGroup=F, procurementType=null, page=1, size=10)
+2026-12-09 21:23:11.897 INFO  [] AUDIT - GET /api/v1/boms/F-002/tree -> BomController#tree | code=200 ok=true | 2ms | args=productCode=F-002
+2026-12-09 21:23:11.903 INFO  [] AUDIT - GET /api/v1/boms/F-003/tree -> BomController#tree | code=200 ok=true | 2ms | args=productCode=F-003
+2026-12-09 21:23:11.909 INFO  [] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 21:23:11.909 INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 21:23:11.910 INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2026-12-09 21:23:11.928 INFO  [] AUDIT - POST /api/work-orders/with-routing -> WorkOrderRoutingController#create | code=200 ok=true | 12ms | args=request=StandardWorkOrderRequest[orderNo=WO-MP-002, productName=null, productCode=F-002, quantity=120, priority=3, dueDate=2026-12-08T17:00]
+2026-12-09 21:23:11.939 INFO  [] AUDIT - POST /api/work-orders/with-routing -> WorkOrderRoutingController#create | code=200 ok=true | 5ms | args=request=StandardWorkOrderRequest[orderNo=WO-MP-003, productName=null, productCode=F-003, quantity=100, priority=3, dueDate=2026-12-08T17:00]
+2026-12-09 21:23:11.949 INFO  [] AUDIT - POST /api/work-orders/with-routing -> WorkOrderRoutingController#create | code=200 ok=true | 7ms | args=request=StandardWorkOrderRequest[orderNo=WO-MP-BIG, productName=null, productCode=F-001, quantity=600, priority=3, dueDate=2026-12-08T17:00]
+2026-12-09 21:23:11.962 INFO  [] c.e.m.s.s.i.SchedulingTaskServiceImpl - Task persisted id=26 status=PENDING orderCount=2; algorithm not executed
+2026-12-09 21:23:11.963 INFO  [] AUDIT - POST /api/scheduling-tasks -> SchedulingTaskController#submit | code=200 ok=true | 6ms | args=key=mp-a475767c-399e-4a74-af2c-0d1857244a23, request=SchedulingTaskRequest[workOrderIds=[8, 9], priorityMin=null, priorityMax=null, dueDateFrom=null, dueDateTo=null, planStartTime=2026-12-01T08:00, planEndTime=2026-12-10T08:00, strategyType=HYBRID_EDD_SPT, strategyParams=StrategyParams[priorityFirst=true, dueDateToleranceMinutes=0, setupPenaltyMinutes=10, balanceLoad=true, minimizeIdle=true], remark=null]
+2026-12-09 21:23:11.980 INFO  [] c.e.m.s.s.SchedulingExecutionService - Executed taskId=26 resultId=25 algorithm=HYBRID_EDD_SPT-1.0.0 status=FEASIBLE operations=12
+2026-12-09 21:23:11.981 INFO  [] AUDIT - POST /api/scheduling-tasks/26/execute -> SchedulingExecutionController#execute | code=200 ok=true | 16ms | args=id=26
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.319 s -- in com.example.mes.closedloop.MultiProductSeedApiTest
+[INFO] Running com.example.mes.closedloop.MySqlDispatchIntegrationTest
+[WARNING] Tests run: 1, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0.001 s -- in com.example.mes.closedloop.MySqlDispatchIntegrationTest
+[INFO] Running com.example.mes.closedloop.MySqlFullClosedLoopE2ETest
+[WARNING] Tests run: 1, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0.001 s -- in com.example.mes.closedloop.MySqlFullClosedLoopE2ETest
+[INFO] Running com.example.mes.closedloop.WorkOrderRoutingStockApiTest
+2026-12-09 21:23:11.998 INFO  [] o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.example.mes.closedloop.WorkOrderRoutingStockApiTest]: WorkOrderRoutingStockApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-09 21:23:12.001 INFO  [] o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.example.mes.MesApplication for test class com.example.mes.closedloop.WorkOrderRoutingStockApiTest
+2026-12-09 21:23:12.006 INFO  [] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 21:23:12.006 INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 21:23:12.007 INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2026-12-09 21:23:12.018 INFO  [] AUDIT - POST /api/work-orders/with-routing -> WorkOrderRoutingController#create | code=200 ok=true | 8ms | args=request=StandardWorkOrderRequest[orderNo=WO-T-DROP, productName=null, productCode=f-001, quantity=2, priority=3, dueDate=2026-12-20T17:00]
+2026-12-09 21:23:12.025 INFO  [] AUDIT - GET /api/work-orders/11/bom-requirements -> WorkOrderMaterialsController#requirements | code=200 ok=true | 3ms | args=id=11
+2026-12-09 21:23:12.044 INFO  [] AUDIT - PATCH /api/v1/materials/M01-001/stock -> MaterialController#adjustStock | code=200 ok=true | 6ms | args=materialCode=M01-001, dto=StockAdjustDTO(mode=SET, qty=1.432, remark=≤‚ ‘)
+2026-12-09 21:23:12.050 INFO  [] AUDIT - PATCH /api/v1/materials/M01-004/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M01-004, dto=StockAdjustDTO(mode=SET, qty=0.33, remark=≤‚ ‘)
+2026-12-09 21:23:12.053 INFO  [] AUDIT - PATCH /api/v1/materials/M02-001/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M02-001, dto=StockAdjustDTO(mode=SET, qty=0.881, remark=≤‚ ‘)
+2026-12-09 21:23:12.057 INFO  [] AUDIT - PATCH /api/v1/materials/M03-001/stock -> MaterialController#adjustStock | code=200 ok=true | 2ms | args=materialCode=M03-001, dto=StockAdjustDTO(mode=SET, qty=0.449, remark=≤‚ ‘)
+2026-12-09 21:23:12.061 INFO  [] AUDIT - PATCH /api/v1/materials/M03-002/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M03-002, dto=StockAdjustDTO(mode=SET, qty=0.269, remark=≤‚ ‘)
+2026-12-09 21:23:12.064 INFO  [] AUDIT - PATCH /api/v1/materials/M03-004/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M03-004, dto=StockAdjustDTO(mode=SET, qty=0.785, remark=≤‚ ‘)
+2026-12-09 21:23:12.067 INFO  [] AUDIT - PATCH /api/v1/materials/M03-006/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M03-006, dto=StockAdjustDTO(mode=SET, qty=2.081, remark=≤‚ ‘)
+2026-12-09 21:23:12.071 INFO  [] AUDIT - PATCH /api/v1/materials/M03-007/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M03-007, dto=StockAdjustDTO(mode=SET, qty=0.561, remark=≤‚ ‘)
+2026-12-09 21:23:12.073 INFO  [] AUDIT - PATCH /api/v1/materials/M04-001/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M04-001, dto=StockAdjustDTO(mode=SET, qty=3.427, remark=≤‚ ‘)
+2026-12-09 21:23:12.077 INFO  [] AUDIT - PATCH /api/v1/materials/M04-004/stock -> MaterialController#adjustStock | code=200 ok=true | 2ms | args=materialCode=M04-004, dto=StockAdjustDTO(mode=SET, qty=0.316, remark=≤‚ ‘)
+2026-12-09 21:23:12.081 INFO  [] AUDIT - PATCH /api/v1/materials/M04-006/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M04-006, dto=StockAdjustDTO(mode=SET, qty=1.26, remark=≤‚ ‘)
+2026-12-09 21:23:12.085 INFO  [] AUDIT - PATCH /api/v1/materials/M04-007/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M04-007, dto=StockAdjustDTO(mode=SET, qty=0.643, remark=≤‚ ‘)
+2026-12-09 21:23:12.087 INFO  [] AUDIT - PATCH /api/v1/materials/M05-001/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M05-001, dto=StockAdjustDTO(mode=SET, qty=1.608, remark=≤‚ ‘)
+2026-12-09 21:23:12.090 INFO  [] AUDIT - PATCH /api/v1/materials/M05-002/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M05-002, dto=StockAdjustDTO(mode=SET, qty=0.526, remark=≤‚ ‘)
+2026-12-09 21:23:12.093 INFO  [] AUDIT - PATCH /api/v1/materials/M05-005/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M05-005, dto=StockAdjustDTO(mode=SET, qty=4.162, remark=≤‚ ‘)
+2026-12-09 21:23:12.096 INFO  [] AUDIT - PATCH /api/v1/materials/M05-007/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M05-007, dto=StockAdjustDTO(mode=SET, qty=4.162, remark=≤‚ ‘)
+2026-12-09 21:23:12.099 INFO  [] AUDIT - PATCH /api/v1/materials/M06-001/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M06-001, dto=StockAdjustDTO(mode=SET, qty=4.162, remark=≤‚ ‘)
+2026-12-09 21:23:12.104 INFO  [] AUDIT - PATCH /api/v1/materials/M06-002/stock -> MaterialController#adjustStock | code=200 ok=true | 2ms | args=materialCode=M06-002, dto=StockAdjustDTO(mode=SET, qty=4.162, remark=≤‚ ‘)
+2026-12-09 21:23:12.109 INFO  [] AUDIT - PATCH /api/v1/materials/M06-006/stock -> MaterialController#adjustStock | code=200 ok=true | 2ms | args=materialCode=M06-006, dto=StockAdjustDTO(mode=SET, qty=4.162, remark=≤‚ ‘)
+2026-12-09 21:23:12.113 INFO  [] AUDIT - PATCH /api/v1/materials/M06-008/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M06-008, dto=StockAdjustDTO(mode=SET, qty=8.323, remark=≤‚ ‘)
+2026-12-09 21:23:12.117 INFO  [] AUDIT - PATCH /api/v1/materials/M07-001/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M07-001, dto=StockAdjustDTO(mode=SET, qty=2.081, remark=≤‚ ‘)
+2026-12-09 21:23:12.120 INFO  [] AUDIT - PATCH /api/v1/materials/M08-001/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M08-001, dto=StockAdjustDTO(mode=SET, qty=856.8, remark=≤‚ ‘)
+2026-12-09 21:23:12.124 INFO  [] AUDIT - PATCH /api/v1/materials/M09-001/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M09-001, dto=StockAdjustDTO(mode=SET, qty=0.042, remark=≤‚ ‘)
+2026-12-09 21:23:12.127 INFO  [] AUDIT - PATCH /api/v1/materials/M10-001/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M10-001, dto=StockAdjustDTO(mode=SET, qty=2.04, remark=≤‚ ‘)
+2026-12-09 21:23:12.130 INFO  [] AUDIT - PATCH /api/v1/materials/M10-003/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M10-003, dto=StockAdjustDTO(mode=SET, qty=2.04, remark=≤‚ ‘)
+2026-12-09 21:23:12.136 INFO  [] AUDIT - PATCH /api/v1/materials/M10-004/stock -> MaterialController#adjustStock | code=200 ok=true | 2ms | args=materialCode=M10-004, dto=StockAdjustDTO(mode=SET, qty=2.04, remark=≤‚ ‘)
+2026-12-09 21:23:12.139 INFO  [] AUDIT - PATCH /api/v1/materials/M10-005/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M10-005, dto=StockAdjustDTO(mode=SET, qty=2.04, remark=≤‚ ‘)
+2026-12-09 21:23:12.143 INFO  [] AUDIT - PATCH /api/v1/materials/M11-001/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M11-001, dto=StockAdjustDTO(mode=SET, qty=2.04, remark=≤‚ ‘)
+2026-12-09 21:23:12.146 INFO  [] AUDIT - PATCH /api/v1/materials/M11-003/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M11-003, dto=StockAdjustDTO(mode=SET, qty=0.102, remark=≤‚ ‘)
+2026-12-09 21:23:12.150 INFO  [] AUDIT - PATCH /api/v1/materials/M11-004/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M11-004, dto=StockAdjustDTO(mode=SET, qty=2.04, remark=≤‚ ‘)
+2026-12-09 21:23:12.154 INFO  [] AUDIT - POST /api/work-orders/11/kitting-check -> WorkOrderMaterialsController#check | code=200 ok=true | 2ms | args=id=11, request=KittingRequest[availableStocks=null]
+2026-12-09 21:23:12.163 INFO  [] AUDIT - PATCH /api/v1/materials/M01-001/stock -> MaterialController#adjustStock | code=200 ok=true | 5ms | args=materialCode=M01-001, dto=StockAdjustDTO(mode=SET, qty=0, remark=≤‚ ‘)
+2026-12-09 21:23:12.171 WARN  [] AUDIT - POST /api/scheduling-tasks -> SchedulingTaskController#submit | code=409 ok=false | 5ms | args=key=stock-07393190-36f0-4e25-b4db-dbcdbaa8d1f0, request=SchedulingTaskRequest[workOrderIds=[11], priorityMin=null, priorityMax=null, dueDateFrom=null, dueDateTo=null, planStartTime=2026-12-01T08:00, planEndTime=2026-12-05T08:00, strategyType=HYBRID_EDD_SPT, strategyParams=StrategyParams[priorityFirst=true, dueDateToleranceMinutes=0, setupPenaltyMinutes=10, balanceLoad=true, minimizeIdle=true], remark=null]
+2026-12-09 21:23:12.180 INFO  [] AUDIT - PATCH /api/v1/materials/M01-001/stock -> MaterialController#adjustStock | code=200 ok=true | 4ms | args=materialCode=M01-001, dto=StockAdjustDTO(mode=IN, qty=1000, remark=≤‚ ‘)
+2026-12-09 21:23:12.187 INFO  [] AUDIT - POST /api/work-orders/11/kitting-check -> WorkOrderMaterialsController#check | code=200 ok=true | 2ms | args=id=11, request=KittingRequest[availableStocks=null]
+2026-12-09 21:23:12.194 INFO  [] c.e.m.s.s.i.SchedulingTaskServiceImpl - Task persisted id=27 status=PENDING orderCount=1; algorithm not executed
+2026-12-09 21:23:12.194 INFO  [] AUDIT - POST /api/scheduling-tasks -> SchedulingTaskController#submit | code=200 ok=true | 4ms | args=key=stock-29e5b60e-7289-4c72-8070-17981efa1128, request=SchedulingTaskRequest[workOrderIds=[11], priorityMin=null, priorityMax=null, dueDateFrom=null, dueDateTo=null, planStartTime=2026-12-01T08:00, planEndTime=2026-12-05T08:00, strategyType=HYBRID_EDD_SPT, strategyParams=StrategyParams[priorityFirst=true, dueDateToleranceMinutes=0, setupPenaltyMinutes=10, balanceLoad=true, minimizeIdle=true], remark=null]
+2026-12-09 21:23:12.200 INFO  [] AUDIT - PATCH /api/v1/materials/M01-001/stock -> MaterialController#adjustStock | code=200 ok=true | 3ms | args=materialCode=M01-001, dto=StockAdjustDTO(mode=SET, qty=0, remark=≤‚ ‘)
+2026-12-09 21:23:12.206 WARN  [] AUDIT - POST /api/scheduling-tasks/27/execute -> SchedulingExecutionController#execute | code=409 ok=false | 3ms | args=id=27
+2026-12-09 21:23:12.212 INFO  [] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 21:23:12.212 INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 21:23:12.213 INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-12-09 21:23:12.219 INFO  [] AUDIT - POST /api/work-orders/with-routing -> WorkOrderRoutingController#create | code=200 ok=true | 4ms | args=request=StandardWorkOrderRequest[orderNo=WO-T-KIT, productName=null, productCode=f-001, quantity=2, priority=3, dueDate=2026-12-20T17:00]
+2026-12-09 21:23:12.226 INFO  [] AUDIT - POST /api/work-orders/12/kitting-check -> WorkOrderMaterialsController#check | code=200 ok=true | 2ms | args=id=12, request=null
+2026-12-09 21:23:12.229 INFO  [] AUDIT - GET /api/work-orders/12/bom-requirements -> WorkOrderMaterialsController#requirements | code=200 ok=true | 1ms | args=id=12
+2026-12-09 21:23:12.237 INFO  [] AUDIT - PATCH /api/v1/materials/M01-001/stock -> MaterialController#adjustStock | code=200 ok=true | 5ms | args=materialCode=M01-001, dto=StockAdjustDTO(mode=IN, qty=1.432, remark=≤‚ ‘)
+2026-12-09 21:23:12.240 INFO  [] AUDIT - PATCH /api/v1/materials/M01-004/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M01-004, dto=StockAdjustDTO(mode=IN, qty=0.33, remark=≤‚ ‘)
+2026-12-09 21:23:12.244 INFO  [] AUDIT - PATCH /api/v1/materials/M02-001/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M02-001, dto=StockAdjustDTO(mode=IN, qty=0.881, remark=≤‚ ‘)
+2026-12-09 21:23:12.249 INFO  [] AUDIT - PATCH /api/v1/materials/M03-001/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M03-001, dto=StockAdjustDTO(mode=IN, qty=0.449, remark=≤‚ ‘)
+2026-12-09 21:23:12.252 INFO  [] AUDIT - PATCH /api/v1/materials/M03-002/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M03-002, dto=StockAdjustDTO(mode=IN, qty=0.269, remark=≤‚ ‘)
+2026-12-09 21:23:12.257 INFO  [] AUDIT - PATCH /api/v1/materials/M03-004/stock -> MaterialController#adjustStock | code=200 ok=true | 2ms | args=materialCode=M03-004, dto=StockAdjustDTO(mode=IN, qty=0.785, remark=≤‚ ‘)
+2026-12-09 21:23:12.260 INFO  [] AUDIT - PATCH /api/v1/materials/M03-006/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M03-006, dto=StockAdjustDTO(mode=IN, qty=2.081, remark=≤‚ ‘)
+2026-12-09 21:23:12.263 INFO  [] AUDIT - PATCH /api/v1/materials/M03-007/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M03-007, dto=StockAdjustDTO(mode=IN, qty=0.561, remark=≤‚ ‘)
+2026-12-09 21:23:12.268 INFO  [] AUDIT - PATCH /api/v1/materials/M04-001/stock -> MaterialController#adjustStock | code=200 ok=true | 2ms | args=materialCode=M04-001, dto=StockAdjustDTO(mode=IN, qty=3.427, remark=≤‚ ‘)
+2026-12-09 21:23:12.272 INFO  [] AUDIT - PATCH /api/v1/materials/M04-004/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M04-004, dto=StockAdjustDTO(mode=IN, qty=0.316, remark=≤‚ ‘)
+2026-12-09 21:23:12.275 INFO  [] AUDIT - PATCH /api/v1/materials/M04-006/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M04-006, dto=StockAdjustDTO(mode=IN, qty=1.26, remark=≤‚ ‘)
+2026-12-09 21:23:12.279 INFO  [] AUDIT - PATCH /api/v1/materials/M04-007/stock -> MaterialController#adjustStock | code=200 ok=true | 2ms | args=materialCode=M04-007, dto=StockAdjustDTO(mode=IN, qty=0.643, remark=≤‚ ‘)
+2026-12-09 21:23:12.283 INFO  [] AUDIT - PATCH /api/v1/materials/M05-001/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M05-001, dto=StockAdjustDTO(mode=IN, qty=1.608, remark=≤‚ ‘)
+2026-12-09 21:23:12.286 INFO  [] AUDIT - PATCH /api/v1/materials/M05-002/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M05-002, dto=StockAdjustDTO(mode=IN, qty=0.526, remark=≤‚ ‘)
+2026-12-09 21:23:12.290 INFO  [] AUDIT - PATCH /api/v1/materials/M05-005/stock -> MaterialController#adjustStock | code=200 ok=true | 2ms | args=materialCode=M05-005, dto=StockAdjustDTO(mode=IN, qty=4.162, remark=≤‚ ‘)
+2026-12-09 21:23:12.294 INFO  [] AUDIT - PATCH /api/v1/materials/M05-007/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M05-007, dto=StockAdjustDTO(mode=IN, qty=4.162, remark=≤‚ ‘)
+2026-12-09 21:23:12.298 INFO  [] AUDIT - PATCH /api/v1/materials/M06-001/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M06-001, dto=StockAdjustDTO(mode=IN, qty=4.162, remark=≤‚ ‘)
+2026-12-09 21:23:12.302 INFO  [] AUDIT - PATCH /api/v1/materials/M06-002/stock -> MaterialController#adjustStock | code=200 ok=true | 2ms | args=materialCode=M06-002, dto=StockAdjustDTO(mode=IN, qty=4.162, remark=≤‚ ‘)
+2026-12-09 21:23:12.306 INFO  [] AUDIT - PATCH /api/v1/materials/M06-006/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M06-006, dto=StockAdjustDTO(mode=IN, qty=4.162, remark=≤‚ ‘)
+2026-12-09 21:23:12.309 INFO  [] AUDIT - PATCH /api/v1/materials/M06-008/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M06-008, dto=StockAdjustDTO(mode=IN, qty=8.323, remark=≤‚ ‘)
+2026-12-09 21:23:12.313 INFO  [] AUDIT - PATCH /api/v1/materials/M07-001/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M07-001, dto=StockAdjustDTO(mode=IN, qty=2.081, remark=≤‚ ‘)
+2026-12-09 21:23:12.316 INFO  [] AUDIT - PATCH /api/v1/materials/M08-001/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M08-001, dto=StockAdjustDTO(mode=IN, qty=856.8, remark=≤‚ ‘)
+2026-12-09 21:23:12.319 INFO  [] AUDIT - PATCH /api/v1/materials/M09-001/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M09-001, dto=StockAdjustDTO(mode=IN, qty=0.042, remark=≤‚ ‘)
+2026-12-09 21:23:12.324 INFO  [] AUDIT - PATCH /api/v1/materials/M10-001/stock -> MaterialController#adjustStock | code=200 ok=true | 2ms | args=materialCode=M10-001, dto=StockAdjustDTO(mode=IN, qty=2.04, remark=≤‚ ‘)
+2026-12-09 21:23:12.328 INFO  [] AUDIT - PATCH /api/v1/materials/M10-003/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M10-003, dto=StockAdjustDTO(mode=IN, qty=2.04, remark=≤‚ ‘)
+2026-12-09 21:23:12.332 INFO  [] AUDIT - PATCH /api/v1/materials/M10-004/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M10-004, dto=StockAdjustDTO(mode=IN, qty=2.04, remark=≤‚ ‘)
+2026-12-09 21:23:12.336 INFO  [] AUDIT - PATCH /api/v1/materials/M10-005/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M10-005, dto=StockAdjustDTO(mode=IN, qty=2.04, remark=≤‚ ‘)
+2026-12-09 21:23:12.339 INFO  [] AUDIT - PATCH /api/v1/materials/M11-001/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M11-001, dto=StockAdjustDTO(mode=IN, qty=2.04, remark=≤‚ ‘)
+2026-12-09 21:23:12.343 INFO  [] AUDIT - PATCH /api/v1/materials/M11-003/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M11-003, dto=StockAdjustDTO(mode=IN, qty=0.102, remark=≤‚ ‘)
+2026-12-09 21:23:12.347 INFO  [] AUDIT - PATCH /api/v1/materials/M11-004/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M11-004, dto=StockAdjustDTO(mode=IN, qty=2.04, remark=≤‚ ‘)
+2026-12-09 21:23:12.350 INFO  [] AUDIT - POST /api/work-orders/12/kitting-check -> WorkOrderMaterialsController#check | code=200 ok=true | 2ms | args=id=12, request=KittingRequest[availableStocks=null]
+2026-12-09 21:23:12.358 INFO  [] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 21:23:12.358 INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 21:23:12.359 INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2026-12-09 21:23:12.384 INFO  [] AUDIT - PATCH /api/v1/materials/M05-002/stock -> MaterialController#adjustStock | code=200 ok=true | 3ms | args=materialCode=M05-002, dto=StockAdjustDTO(mode=IN, qty=1, remark=null)
+2026-12-09 21:23:12.386 WARN  [] AUDIT - PATCH /api/dispatches/999999/status -> DispatchController#changeStatus | code=404 ok=false | 0ms | args=id=999999, request=DispatchStatusRequest[status=IN_PROGRESS, remark=null]
+2026-12-09 21:23:12.393 INFO  [] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 21:23:12.394 INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 21:23:12.394 INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-12-09 21:23:12.401 INFO  [] AUDIT - POST /api/work-orders/with-routing -> WorkOrderRoutingController#create | code=200 ok=true | 5ms | args=request=StandardWorkOrderRequest[orderNo=WO-T-DUP, productName=null, productCode=f-001, quantity=10, priority=3, dueDate=2026-12-20T17:00]
+2026-12-09 21:23:12.405 WARN  [] AUDIT - POST /api/work-orders/with-routing -> WorkOrderRoutingController#create | code=409 ok=false | 1ms | args=request=StandardWorkOrderRequest[orderNo=wo-t-dup, productName=null, productCode=f-001, quantity=10, priority=3, dueDate=2026-12-20T17:00]
+2026-12-09 21:23:12.407 WARN  [] AUDIT - POST /api/work-orders/with-routing -> WorkOrderRoutingController#create | code=400 ok=false | 0ms | args=request=StandardWorkOrderRequest[orderNo=WO-T-X1, productName=null, productCode=F-999, quantity=10, priority=3, dueDate=2026-12-20T17:00]
+2026-12-09 21:23:12.411 WARN  [] AUDIT - POST /api/work-orders/with-routing -> WorkOrderRoutingController#create | code=409 ok=false | 1ms | args=request=StandardWorkOrderRequest[orderNo=WO-T-X2, productName=null, productCode=M05-002, quantity=10, priority=3, dueDate=2026-12-20T17:00]
+2026-12-09 21:23:12.417 INFO  [] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 21:23:12.418 INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 21:23:12.418 INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-12-09 21:23:12.425 INFO  [] AUDIT - POST /api/work-orders/with-routing -> WorkOrderRoutingController#create | code=200 ok=true | 5ms | args=request=StandardWorkOrderRequest[orderNo=WO-T-FIRST, productName=null, productCode=f-001, quantity=2, priority=3, dueDate=2026-12-20T17:00]
+2026-12-09 21:23:12.428 INFO  [] AUDIT - GET /api/work-orders/14/bom-requirements -> WorkOrderMaterialsController#requirements | code=200 ok=true | 1ms | args=id=14
+2026-12-09 21:23:12.435 INFO  [] AUDIT - PATCH /api/v1/materials/M01-001/stock -> MaterialController#adjustStock | code=200 ok=true | 3ms | args=materialCode=M01-001, dto=StockAdjustDTO(mode=SET, qty=1.432, remark=≤‚ ‘)
+2026-12-09 21:23:12.438 INFO  [] AUDIT - PATCH /api/v1/materials/M01-004/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M01-004, dto=StockAdjustDTO(mode=SET, qty=0.33, remark=≤‚ ‘)
+2026-12-09 21:23:12.441 INFO  [] AUDIT - PATCH /api/v1/materials/M02-001/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M02-001, dto=StockAdjustDTO(mode=SET, qty=0.881, remark=≤‚ ‘)
+2026-12-09 21:23:12.446 INFO  [] AUDIT - PATCH /api/v1/materials/M03-001/stock -> MaterialController#adjustStock | code=200 ok=true | 2ms | args=materialCode=M03-001, dto=StockAdjustDTO(mode=SET, qty=0.449, remark=≤‚ ‘)
+2026-12-09 21:23:12.449 INFO  [] AUDIT - PATCH /api/v1/materials/M03-002/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M03-002, dto=StockAdjustDTO(mode=SET, qty=0.269, remark=≤‚ ‘)
+2026-12-09 21:23:12.452 INFO  [] AUDIT - PATCH /api/v1/materials/M03-004/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M03-004, dto=StockAdjustDTO(mode=SET, qty=0.785, remark=≤‚ ‘)
+2026-12-09 21:23:12.456 INFO  [] AUDIT - PATCH /api/v1/materials/M03-006/stock -> MaterialController#adjustStock | code=200 ok=true | 2ms | args=materialCode=M03-006, dto=StockAdjustDTO(mode=SET, qty=2.081, remark=≤‚ ‘)
+2026-12-09 21:23:12.460 INFO  [] AUDIT - PATCH /api/v1/materials/M03-007/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M03-007, dto=StockAdjustDTO(mode=SET, qty=0.561, remark=≤‚ ‘)
+2026-12-09 21:23:12.462 INFO  [] AUDIT - PATCH /api/v1/materials/M04-001/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M04-001, dto=StockAdjustDTO(mode=SET, qty=3.427, remark=≤‚ ‘)
+2026-12-09 21:23:12.473 INFO  [] AUDIT - PATCH /api/v1/materials/M04-004/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M04-004, dto=StockAdjustDTO(mode=SET, qty=0.316, remark=≤‚ ‘)
+2026-12-09 21:23:12.476 INFO  [] AUDIT - PATCH /api/v1/materials/M04-006/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M04-006, dto=StockAdjustDTO(mode=SET, qty=1.26, remark=≤‚ ‘)
+2026-12-09 21:23:12.480 INFO  [] AUDIT - PATCH /api/v1/materials/M04-007/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M04-007, dto=StockAdjustDTO(mode=SET, qty=0.643, remark=≤‚ ‘)
+2026-12-09 21:23:12.483 INFO  [] AUDIT - PATCH /api/v1/materials/M05-001/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M05-001, dto=StockAdjustDTO(mode=SET, qty=1.608, remark=≤‚ ‘)
+2026-12-09 21:23:12.487 INFO  [] AUDIT - PATCH /api/v1/materials/M05-002/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M05-002, dto=StockAdjustDTO(mode=SET, qty=0.526, remark=≤‚ ‘)
+2026-12-09 21:23:12.493 INFO  [] AUDIT - PATCH /api/v1/materials/M05-005/stock -> MaterialController#adjustStock | code=200 ok=true | 2ms | args=materialCode=M05-005, dto=StockAdjustDTO(mode=SET, qty=4.162, remark=≤‚ ‘)
+2026-12-09 21:23:12.496 INFO  [] AUDIT - PATCH /api/v1/materials/M05-007/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M05-007, dto=StockAdjustDTO(mode=SET, qty=4.162, remark=≤‚ ‘)
+2026-12-09 21:23:12.501 INFO  [] AUDIT - PATCH /api/v1/materials/M06-001/stock -> MaterialController#adjustStock | code=200 ok=true | 2ms | args=materialCode=M06-001, dto=StockAdjustDTO(mode=SET, qty=4.162, remark=≤‚ ‘)
+2026-12-09 21:23:12.505 INFO  [] AUDIT - PATCH /api/v1/materials/M06-002/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M06-002, dto=StockAdjustDTO(mode=SET, qty=4.162, remark=≤‚ ‘)
+2026-12-09 21:23:12.508 INFO  [] AUDIT - PATCH /api/v1/materials/M06-006/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M06-006, dto=StockAdjustDTO(mode=SET, qty=4.162, remark=≤‚ ‘)
+2026-12-09 21:23:12.510 INFO  [] AUDIT - PATCH /api/v1/materials/M06-008/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M06-008, dto=StockAdjustDTO(mode=SET, qty=8.323, remark=≤‚ ‘)
+2026-12-09 21:23:12.513 INFO  [] AUDIT - PATCH /api/v1/materials/M07-001/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M07-001, dto=StockAdjustDTO(mode=SET, qty=2.081, remark=≤‚ ‘)
+2026-12-09 21:23:12.516 INFO  [] AUDIT - PATCH /api/v1/materials/M08-001/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M08-001, dto=StockAdjustDTO(mode=SET, qty=856.8, remark=≤‚ ‘)
+2026-12-09 21:23:12.520 INFO  [] AUDIT - PATCH /api/v1/materials/M09-001/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M09-001, dto=StockAdjustDTO(mode=SET, qty=0.042, remark=≤‚ ‘)
+2026-12-09 21:23:12.524 INFO  [] AUDIT - PATCH /api/v1/materials/M10-001/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M10-001, dto=StockAdjustDTO(mode=SET, qty=2.04, remark=≤‚ ‘)
+2026-12-09 21:23:12.527 INFO  [] AUDIT - PATCH /api/v1/materials/M10-003/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M10-003, dto=StockAdjustDTO(mode=SET, qty=2.04, remark=≤‚ ‘)
+2026-12-09 21:23:12.530 INFO  [] AUDIT - PATCH /api/v1/materials/M10-004/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M10-004, dto=StockAdjustDTO(mode=SET, qty=2.04, remark=≤‚ ‘)
+2026-12-09 21:23:12.533 INFO  [] AUDIT - PATCH /api/v1/materials/M10-005/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M10-005, dto=StockAdjustDTO(mode=SET, qty=2.04, remark=≤‚ ‘)
+2026-12-09 21:23:12.537 INFO  [] AUDIT - PATCH /api/v1/materials/M11-001/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M11-001, dto=StockAdjustDTO(mode=SET, qty=2.04, remark=≤‚ ‘)
+2026-12-09 21:23:12.540 INFO  [] AUDIT - PATCH /api/v1/materials/M11-003/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M11-003, dto=StockAdjustDTO(mode=SET, qty=0.102, remark=≤‚ ‘)
+2026-12-09 21:23:12.543 INFO  [] AUDIT - PATCH /api/v1/materials/M11-004/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M11-004, dto=StockAdjustDTO(mode=SET, qty=2.04, remark=≤‚ ‘)
+2026-12-09 21:23:12.548 INFO  [] AUDIT - POST /api/work-orders/14/kitting-check -> WorkOrderMaterialsController#check | code=200 ok=true | 2ms | args=id=14, request=KittingRequest[availableStocks=null]
+2026-12-09 21:23:12.553 INFO  [] AUDIT - POST /api/work-orders/with-routing -> WorkOrderRoutingController#create | code=200 ok=true | 3ms | args=request=StandardWorkOrderRequest[orderNo=WO-T-SECOND, productName=null, productCode=f-001, quantity=2, priority=3, dueDate=2026-12-20T17:00]
+2026-12-09 21:23:12.561 INFO  [] AUDIT - POST /api/work-orders/with-routing -> WorkOrderRoutingController#create | code=200 ok=true | 4ms | args=request=StandardWorkOrderRequest[orderNo=WO-T-THIRD, productName=null, productCode=f-001, quantity=3, priority=3, dueDate=2026-12-20T17:00]
+2026-12-09 21:23:12.568 INFO  [] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 21:23:12.568 INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 21:23:12.569 INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2026-12-09 21:23:12.574 INFO  [] AUDIT - PATCH /api/v1/materials/M05-002/stock -> MaterialController#adjustStock | code=200 ok=true | 3ms | args=materialCode=M05-002, dto=StockAdjustDTO(mode=IN, qty=10, remark=≤‚ ‘)
+2026-12-09 21:23:12.578 INFO  [] AUDIT - PATCH /api/v1/materials/M05-002/stock -> MaterialController#adjustStock | code=200 ok=true | 2ms | args=materialCode=M05-002, dto=StockAdjustDTO(mode=IN, qty=5.5, remark=≤‚ ‘)
+2026-12-09 21:23:12.582 INFO  [] AUDIT - PATCH /api/v1/materials/M05-002/stock -> MaterialController#adjustStock | code=200 ok=true | 1ms | args=materialCode=M05-002, dto=StockAdjustDTO(mode=SET, qty=3, remark=≤‚ ‘)
+2026-12-09 21:23:12.584 WARN  [] AUDIT - PATCH /api/v1/materials/M05-002/stock -> MaterialController#adjustStock | code=400 ok=false | 1ms | args=materialCode=M05-002, dto=StockAdjustDTO(mode=IN, qty=0, remark=≤‚ ‘)
+2026-12-09 21:23:12.585 WARN  [] c.e.m.common.GlobalExceptionHandler - “µŒÒ“Ï≥£ code=400 msg=»Îø‚ ˝¡ø±ÿ–Î¥Û”⁄ 0
+2026-12-09 21:23:12.590 WARN  [] AUDIT - PATCH /api/v1/materials/NOPE-001/stock -> MaterialController#adjustStock | code=404 ok=false | 1ms | args=materialCode=NOPE-001, dto=StockAdjustDTO(mode=IN, qty=1, remark=≤‚ ‘)
+2026-12-09 21:23:12.590 WARN  [] c.e.m.common.GlobalExceptionHandler - “µŒÒ“Ï≥£ code=404 msg=ŒÔ¡œ≤ª¥Ê‘⁄: NOPE-001
+2026-12-09 21:23:12.592 INFO  [] AUDIT - GET /api/v1/materials/stocks -> MaterialController#stocks | code=200 ok=true | 0ms | args=codes=[M05-002]
+2026-12-09 21:23:12.597 INFO  [] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 21:23:12.597 INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 21:23:12.597 INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-12-09 21:23:12.605 INFO  [] AUDIT - POST /api/work-orders/with-routing -> WorkOrderRoutingController#create | code=200 ok=true | 5ms | args=request=StandardWorkOrderRequest[orderNo=wo-t-001, productName=null, productCode=f-001, quantity=100, priority=3, dueDate=2026-12-20T17:00]
+2026-12-09 21:23:12.618 INFO  [] AUDIT - GET /api/work-orders/17/routing -> WorkOrderRoutingController#routing | code=200 ok=true | 0ms | args=id=17
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.626 s -- in com.example.mes.closedloop.WorkOrderRoutingStockApiTest
+[INFO] Running com.example.mes.ClosedLoopSchemaTest
+2026-12-09 21:23:12.625 INFO  [] o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.example.mes.ClosedLoopSchemaTest]: ClosedLoopSchemaTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-09 21:23:12.651 INFO  [] o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.example.mes.MesApplication for test class com.example.mes.ClosedLoopSchemaTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.100 s -- in com.example.mes.ClosedLoopSchemaTest
+[INFO] Running com.example.mes.common.QtyCalculatorTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in com.example.mes.common.QtyCalculatorTest
+[INFO] Running com.example.mes.controller.ApiIntegrationTest
+2026-12-09 21:23:12.730 INFO  [] o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.example.mes.controller.ApiIntegrationTest]: ApiIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-09 21:23:12.766 INFO  [] o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.example.mes.MesApplication for test class com.example.mes.controller.ApiIntegrationTest
+2026-12-09 21:23:12.770 INFO  [] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 21:23:12.770 INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 21:23:12.770 INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-12-09 21:23:12.774 WARN  [] AUDIT - DELETE /api/v1/materials/M01-001 -> MaterialController#delete | code=409 ok=false | 2ms | args=materialCode=M01-001
+2026-12-09 21:23:12.774 WARN  [] c.e.m.common.GlobalExceptionHandler - “µŒÒ“Ï≥£ code=409 msg=ŒÔ¡œ M01-001 “—±ª 2 Ãı BOM “˝”√£¨≤ªƒ‹…æ≥˝
+2026-12-09 21:23:12.780 INFO  [] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 21:23:12.780 INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 21:23:12.780 INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-12-09 21:23:12.795 INFO  [] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 21:23:12.795 INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 21:23:12.796 INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2026-12-09 21:23:12.798 WARN  [] AUDIT - GET /api/v1/materials/M99-999 -> MaterialController#get | code=404 ok=false | 0ms | args=materialCode=M99-999
+2026-12-09 21:23:12.798 WARN  [] c.e.m.common.GlobalExceptionHandler - “µŒÒ“Ï≥£ code=404 msg=ŒÔ¡œ≤ª¥Ê‘⁄: M99-999
+2026-12-09 21:23:12.802 INFO  [] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 21:23:12.803 INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 21:23:12.803 INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-12-09 21:23:12.805 INFO  [] AUDIT - GET /api/v1/materials/M01-001 -> MaterialController#get | code=200 ok=true | 0ms | args=materialCode=M01-001
+2026-12-09 21:23:12.824 INFO  [] AUDIT - GET /api/v1/monitor/operation-logs -> MonitorController#operationLogs | code=200 ok=true | 13ms | args=page=1, size=5, success=null, traceId=null, uri=null
+2026-12-09 21:23:12.828 INFO  [] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 21:23:12.828 INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 21:23:12.829 INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2026-12-09 21:23:12.831 INFO  [] AUDIT - GET /api/v1/boms/F-001/tree -> BomController#tree | code=200 ok=true | 1ms | args=productCode=F-001
+2026-12-09 21:23:12.836 INFO  [] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 21:23:12.836 INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 21:23:12.837 INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2026-12-09 21:23:12.841 INFO  [] AUDIT - GET /api/v1/materials -> MaterialController#page | code=200 ok=true | 3ms | args=query=MaterialQueryDTO(keyword=null, materialGroup=null, procurementType=null, page=1, size=10)
+2026-12-09 21:23:12.846 INFO  [] AUDIT - GET /api/v1/materials -> MaterialController#page | code=200 ok=true | 3ms | args=query=MaterialQueryDTO(keyword=null, materialGroup=M05, procurementType=null, page=1, size=20)
+2026-12-09 21:23:12.850 INFO  [] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 21:23:12.850 INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 21:23:12.850 INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-12-09 21:23:12.852 INFO  [] AUDIT - GET /api/v1/materials/F-001 -> MaterialController#get | code=200 ok=true | 0ms | args=materialCode=F-001
+2026-12-09 21:23:12.857 INFO  [] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 21:23:12.858 INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 21:23:12.858 INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-12-09 21:23:12.869 INFO  [] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 21:23:12.869 INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 21:23:12.870 INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2026-12-09 21:23:12.873 INFO  [] AUDIT - GET /api/v1/boms/F-001/requirements -> BomController#requirements | code=200 ok=true | 1ms | args=productCode=F-001, quantity=100
+2026-12-09 21:23:12.878 INFO  [] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 21:23:12.878 INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 21:23:12.879 INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2026-12-09 21:23:12.890 INFO  [] AUDIT - POST /api/v1/materials -> MaterialController#create | code=200 ok=true | 6ms | args=dto=MaterialSaveDTO(materialCode=M01-009, materialGroup=M01, groupName=√Ê¡œ, materialName=≤‚ ‘√Ê¡œ, specification=∑˘øÌ1.5m, baseUom=√◊, procurementType=Õ‚π∫, lossRate=0.08, remark=null)
+2026-12-09 21:23:12.893 WARN  [] AUDIT - POST /api/v1/materials -> MaterialController#create | code=409 ok=false | 1ms | args=dto=MaterialSaveDTO(materialCode=M01-009, materialGroup=M01, groupName=√Ê¡œ, materialName=≤‚ ‘√Ê¡œ, specification=∑˘øÌ1.5m, baseUom=√◊, procurementType=Õ‚π∫, lossRate=0.08, remark=null)
+2026-12-09 21:23:12.894 WARN  [] c.e.m.common.GlobalExceptionHandler - “µŒÒ“Ï≥£ code=409 msg=ŒÔ¡œ±‡¬Î“—¥Ê‘⁄: M01-009
+2026-12-09 21:23:12.897 INFO  [] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 21:23:12.897 INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 21:23:12.897 INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.173 s -- in com.example.mes.controller.ApiIntegrationTest
+[INFO] Running com.example.mes.InitDataConsistencyTest
+2026-12-09 21:23:12.904 INFO  [] o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.example.mes.InitDataConsistencyTest]: InitDataConsistencyTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-09 21:23:12.906 INFO  [] o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.example.mes.MesApplication for test class com.example.mes.InitDataConsistencyTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.020 s -- in com.example.mes.InitDataConsistencyTest
+[INFO] Running com.example.mes.MesApplicationTests
+2026-12-09 21:23:12.925 INFO  [] o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.example.mes.MesApplicationTests]: MesApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-09 21:23:12.927 INFO  [] o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.example.mes.MesApplication for test class com.example.mes.MesApplicationTests
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in com.example.mes.MesApplicationTests
+[INFO] Running com.example.mes.scheduling.MySqlIntegrationTest
 [WARNING] Tests run: 2, Failures: 0, Errors: 0, Skipped: 2, Time elapsed: 0 s -- in com.example.mes.scheduling.MySqlIntegrationTest
-[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.424 s -- in com.example.mes.scheduling.SchedulingConstraintApiTest
-[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.370 s -- in com.example.mes.service.ExcelImportServiceTest
-[WARNING] Tests run: 76, Failures: 0, Errors: 0, Skipped: 4
+[INFO] Running com.example.mes.scheduling.SchedulingConstraintApiTest
+2026-12-09 21:23:12.936 INFO  [] o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.example.mes.scheduling.SchedulingConstraintApiTest]: SchedulingConstraintApiTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-09 21:23:12.979 INFO  [] o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.example.mes.MesApplication for test class com.example.mes.scheduling.SchedulingConstraintApiTest
+2026-12-09 21:23:12.984 INFO  [] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 21:23:12.984 INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 21:23:12.985 INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2026-12-09 21:23:12.987 INFO  [] AUDIT - POST /api/work-orders -> WorkOrderController#create | code=200 ok=true | 0ms | args=request=WorkOrderRequest[orderNo=SC-92839503, productName=Œ¨ª§≤‚ ‘, quantity=10, priority=3, dueDate=2026-12-05T17:00, materialReady=true, status=RELEASED, productCode=null]
+2026-12-09 21:23:12.990 INFO  [] AUDIT - POST /api/operations -> OperationController#create | code=200 ok=true | 0ms | args=request=OperationRequest[workOrderId=18, operationCode=CUT, operationName=CUT, sequenceNo=1, standardProcessingTime=60.000, predecessorOperationId=null, requiredSkillCode=CUT]
+2026-12-09 21:23:12.992 INFO  [] AUDIT - POST /api/operations -> OperationController#create | code=200 ok=true | 0ms | args=request=OperationRequest[workOrderId=18, operationCode=SEW, operationName=SEW, sequenceNo=2, standardProcessingTime=60.000, predecessorOperationId=87, requiredSkillCode=SEW]
+2026-12-09 21:23:12.994 INFO  [] AUDIT - POST /api/operations -> OperationController#create | code=200 ok=true | 0ms | args=request=OperationRequest[workOrderId=18, operationCode=GLUE, operationName=GLUE, sequenceNo=3, standardProcessingTime=30.000, predecessorOperationId=88, requiredSkillCode=GLUE]
+2026-12-09 21:23:12.999 INFO  [] c.e.m.s.s.i.SchedulingTaskServiceImpl - Task persisted id=37 status=PENDING orderCount=1; algorithm not executed
+2026-12-09 21:23:12.999 INFO  [] AUDIT - POST /api/scheduling-tasks -> SchedulingTaskController#submit | code=200 ok=true | 2ms | args=key=sc-a1d65753-d90a-4aa4-9a9c-09af360d4efd, request=SchedulingTaskRequest[workOrderIds=[18], priorityMin=null, priorityMax=null, dueDateFrom=null, dueDateTo=null, planStartTime=2026-12-01T08:00, planEndTime=2026-12-05T17:00, strategyType=HYBRID_EDD_SPT, strategyParams=StrategyParams[priorityFirst=true, dueDateToleranceMinutes=0, setupPenaltyMinutes=10, balanceLoad=true, minimizeIdle=true], remark=null]
+2026-12-09 21:23:13.010 INFO  [] c.e.m.s.s.SchedulingExecutionService - Executed taskId=37 resultId=35 algorithm=HYBRID_EDD_SPT-1.0.0 status=INFEASIBLE operations=3
+2026-12-09 21:23:13.012 INFO  [] AUDIT - POST /api/scheduling-tasks/37/execute -> SchedulingExecutionController#execute | code=200 ok=true | 10ms | args=id=37
+2026-12-09 21:23:13.015 WARN  [] AUDIT - POST /api/scheduling-tasks/37/publish -> DispatchController#publish | code=409 ok=false | 0ms | args=taskId=37
+2026-12-09 21:23:13.019 INFO  [] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 21:23:13.019 INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 21:23:13.019 INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-12-09 21:23:13.021 INFO  [] AUDIT - POST /api/work-orders -> WorkOrderController#create | code=200 ok=true | 0ms | args=request=WorkOrderRequest[orderNo=SC-51efa760, productName=◊ ÷ ¡Ÿ∆⁄, quantity=10, priority=3, dueDate=2026-12-05T17:00, materialReady=true, status=RELEASED, productCode=null]
+2026-12-09 21:23:13.025 INFO  [] AUDIT - POST /api/operations -> OperationController#create | code=200 ok=true | 2ms | args=request=OperationRequest[workOrderId=19, operationCode=SEW, operationName=SEW, sequenceNo=1, standardProcessingTime=180.000, predecessorOperationId=null, requiredSkillCode=SEW]
+2026-12-09 21:23:13.028 INFO  [] AUDIT - POST /api/work-orders -> WorkOrderController#create | code=200 ok=true | 0ms | args=request=WorkOrderRequest[orderNo=SC-8a071793, productName=◊ ÷ ¡Ÿ∆⁄∂Ãµ•, quantity=10, priority=3, dueDate=2026-12-05T17:00, materialReady=true, status=RELEASED, productCode=null]
+2026-12-09 21:23:13.029 INFO  [] AUDIT - POST /api/operations -> OperationController#create | code=200 ok=true | 0ms | args=request=OperationRequest[workOrderId=20, operationCode=SEW, operationName=SEW, sequenceNo=1, standardProcessingTime=90.000, predecessorOperationId=null, requiredSkillCode=SEW]
+2026-12-09 21:23:13.033 INFO  [] c.e.m.s.s.i.SchedulingTaskServiceImpl - Task persisted id=38 status=PENDING orderCount=2; algorithm not executed
+2026-12-09 21:23:13.033 INFO  [] AUDIT - POST /api/scheduling-tasks -> SchedulingTaskController#submit | code=200 ok=true | 2ms | args=key=sc-bb237299-9a37-45c9-ab61-93a1dba29850, request=SchedulingTaskRequest[workOrderIds=[19, 20], priorityMin=null, priorityMax=null, dueDateFrom=null, dueDateTo=null, planStartTime=2026-12-01T08:00, planEndTime=2026-12-05T17:00, strategyType=HYBRID_EDD_SPT, strategyParams=StrategyParams[priorityFirst=true, dueDateToleranceMinutes=0, setupPenaltyMinutes=10, balanceLoad=true, minimizeIdle=true], remark=null]
+2026-12-09 21:23:13.040 INFO  [] c.e.m.s.s.SchedulingExecutionService - Executed taskId=38 resultId=36 algorithm=HYBRID_EDD_SPT-1.0.0 status=INFEASIBLE operations=2
+2026-12-09 21:23:13.040 INFO  [] AUDIT - POST /api/scheduling-tasks/38/execute -> SchedulingExecutionController#execute | code=200 ok=true | 5ms | args=id=38
+2026-12-09 21:23:13.045 INFO  [] AUDIT - POST /api/work-orders -> WorkOrderController#create | code=200 ok=true | 0ms | args=request=WorkOrderRequest[orderNo=SC-d087b3aa, productName=◊ ÷ π˝∆⁄, quantity=10, priority=3, dueDate=2026-12-05T17:00, materialReady=true, status=RELEASED, productCode=null]
+2026-12-09 21:23:13.048 INFO  [] AUDIT - POST /api/operations -> OperationController#create | code=200 ok=true | 1ms | args=request=OperationRequest[workOrderId=21, operationCode=SEW, operationName=SEW, sequenceNo=1, standardProcessingTime=30.000, predecessorOperationId=null, requiredSkillCode=SEW]
+2026-12-09 21:23:13.051 INFO  [] c.e.m.s.s.i.SchedulingTaskServiceImpl - Task persisted id=39 status=PENDING orderCount=1; algorithm not executed
+2026-12-09 21:23:13.051 INFO  [] AUDIT - POST /api/scheduling-tasks -> SchedulingTaskController#submit | code=200 ok=true | 1ms | args=key=sc-e6c6e8ff-5f45-4546-99c8-6b28bf358e04, request=SchedulingTaskRequest[workOrderIds=[21], priorityMin=null, priorityMax=null, dueDateFrom=null, dueDateTo=null, planStartTime=2026-12-01T08:00, planEndTime=2026-12-05T17:00, strategyType=HYBRID_EDD_SPT, strategyParams=StrategyParams[priorityFirst=true, dueDateToleranceMinutes=0, setupPenaltyMinutes=10, balanceLoad=true, minimizeIdle=true], remark=null]
+2026-12-09 21:23:13.059 INFO  [] c.e.m.s.s.SchedulingExecutionService - Executed taskId=39 resultId=37 algorithm=HYBRID_EDD_SPT-1.0.0 status=INFEASIBLE operations=1
+2026-12-09 21:23:13.060 INFO  [] AUDIT - POST /api/scheduling-tasks/39/execute -> SchedulingExecutionController#execute | code=200 ok=true | 6ms | args=id=39
+2026-12-09 21:23:13.065 INFO  [] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 21:23:13.065 INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 21:23:13.066 INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2026-12-09 21:23:13.069 INFO  [] AUDIT - POST /api/work-orders -> WorkOrderController#create | code=200 ok=true | 0ms | args=request=WorkOrderRequest[orderNo=SC-b041d2ed, productName=∞‡Õ‚, quantity=10, priority=3, dueDate=2026-12-12T17:00, materialReady=true, status=RELEASED, productCode=null]
+2026-12-09 21:23:13.072 INFO  [] AUDIT - POST /api/operations -> OperationController#create | code=200 ok=true | 1ms | args=request=OperationRequest[workOrderId=22, operationCode=CUT, operationName=CUT, sequenceNo=1, standardProcessingTime=30.000, predecessorOperationId=null, requiredSkillCode=CUT]
+2026-12-09 21:23:13.078 INFO  [] c.e.m.s.s.i.SchedulingTaskServiceImpl - Task persisted id=40 status=PENDING orderCount=1; algorithm not executed
+2026-12-09 21:23:13.079 INFO  [] AUDIT - POST /api/scheduling-tasks -> SchedulingTaskController#submit | code=200 ok=true | 3ms | args=key=sc-65cb2ec7-01b1-4aa8-ac98-b354b61be2f9, request=SchedulingTaskRequest[workOrderIds=[22], priorityMin=null, priorityMax=null, dueDateFrom=null, dueDateTo=null, planStartTime=2026-12-10T08:00, planEndTime=2026-12-12T17:00, strategyType=HYBRID_EDD_SPT, strategyParams=StrategyParams[priorityFirst=true, dueDateToleranceMinutes=0, setupPenaltyMinutes=10, balanceLoad=true, minimizeIdle=true], remark=null]
+2026-12-09 21:23:13.086 INFO  [] c.e.m.s.s.SchedulingExecutionService - Executed taskId=40 resultId=38 algorithm=HYBRID_EDD_SPT-1.0.0 status=INFEASIBLE operations=1
+2026-12-09 21:23:13.086 INFO  [] AUDIT - POST /api/scheduling-tasks/40/execute -> SchedulingExecutionController#execute | code=200 ok=true | 5ms | args=id=40
+2026-12-09 21:23:13.090 INFO  [] AUDIT - POST /api/work-orders -> WorkOrderController#create | code=200 ok=true | 0ms | args=request=WorkOrderRequest[orderNo=SC-5293b5c8, productName=≥¨∞‡¥Œ, quantity=10, priority=3, dueDate=2026-12-05T17:00, materialReady=true, status=RELEASED, productCode=null]
+2026-12-09 21:23:13.094 INFO  [] AUDIT - POST /api/operations -> OperationController#create | code=200 ok=true | 1ms | args=request=OperationRequest[workOrderId=23, operationCode=PACK, operationName=PACK, sequenceNo=1, standardProcessingTime=600.000, predecessorOperationId=null, requiredSkillCode=PACK]
+2026-12-09 21:23:13.097 INFO  [] c.e.m.s.s.i.SchedulingTaskServiceImpl - Task persisted id=41 status=PENDING orderCount=1; algorithm not executed
+2026-12-09 21:23:13.098 INFO  [] AUDIT - POST /api/scheduling-tasks -> SchedulingTaskController#submit | code=200 ok=true | 2ms | args=key=sc-13c34399-460e-47e2-98e6-28f94d8f61ed, request=SchedulingTaskRequest[workOrderIds=[23], priorityMin=null, priorityMax=null, dueDateFrom=null, dueDateTo=null, planStartTime=2026-12-01T08:00, planEndTime=2026-12-05T17:00, strategyType=HYBRID_EDD_SPT, strategyParams=StrategyParams[priorityFirst=true, dueDateToleranceMinutes=0, setupPenaltyMinutes=10, balanceLoad=true, minimizeIdle=true], remark=null]
+2026-12-09 21:23:13.116 INFO  [] c.e.m.s.s.SchedulingExecutionService - Executed taskId=41 resultId=39 algorithm=HYBRID_EDD_SPT-1.0.0 status=INFEASIBLE operations=1
+2026-12-09 21:23:13.117 INFO  [] AUDIT - POST /api/scheduling-tasks/41/execute -> SchedulingExecutionController#execute | code=200 ok=true | 16ms | args=id=41
+2026-12-09 21:23:13.121 INFO  [] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 21:23:13.122 INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 21:23:13.123 INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2026-12-09 21:23:13.125 INFO  [] AUDIT - POST /api/work-orders -> WorkOrderController#create | code=200 ok=true | 0ms | args=request=WorkOrderRequest[orderNo=SC-9bcf5efe, productName=œ»∑¢≤º, quantity=10, priority=3, dueDate=2026-12-05T17:00, materialReady=true, status=RELEASED, productCode=null]
+2026-12-09 21:23:13.128 INFO  [] AUDIT - POST /api/operations -> OperationController#create | code=200 ok=true | 0ms | args=request=OperationRequest[workOrderId=24, operationCode=QC, operationName=QC, sequenceNo=1, standardProcessingTime=120.000, predecessorOperationId=null, requiredSkillCode=QC]
+2026-12-09 21:23:13.132 INFO  [] c.e.m.s.s.i.SchedulingTaskServiceImpl - Task persisted id=42 status=PENDING orderCount=1; algorithm not executed
+2026-12-09 21:23:13.133 INFO  [] AUDIT - POST /api/scheduling-tasks -> SchedulingTaskController#submit | code=200 ok=true | 2ms | args=key=sc-a37c9877-cc38-48a4-9c14-d8bc11b84cb6, request=SchedulingTaskRequest[workOrderIds=[24], priorityMin=null, priorityMax=null, dueDateFrom=null, dueDateTo=null, planStartTime=2026-12-01T08:00, planEndTime=2026-12-05T17:00, strategyType=HYBRID_EDD_SPT, strategyParams=StrategyParams[priorityFirst=true, dueDateToleranceMinutes=0, setupPenaltyMinutes=10, balanceLoad=true, minimizeIdle=true], remark=null]
+2026-12-09 21:23:13.142 INFO  [] c.e.m.s.s.SchedulingExecutionService - Executed taskId=42 resultId=40 algorithm=HYBRID_EDD_SPT-1.0.0 status=FEASIBLE operations=1
+2026-12-09 21:23:13.142 INFO  [] AUDIT - POST /api/scheduling-tasks/42/execute -> SchedulingExecutionController#execute | code=200 ok=true | 7ms | args=id=42
+2026-12-09 21:23:13.157 INFO  [] c.e.m.c.service.DispatchService - Published taskId=42 resultId=40 dispatches=1
+2026-12-09 21:23:13.157 INFO  [] AUDIT - POST /api/scheduling-tasks/42/publish -> DispatchController#publish | code=200 ok=true | 12ms | args=taskId=42
+2026-12-09 21:23:13.159 INFO  [] AUDIT - POST /api/work-orders -> WorkOrderController#create | code=200 ok=true | 0ms | args=request=WorkOrderRequest[orderNo=SC-b02306bc, productName=∫Û≈≈»Î, quantity=10, priority=3, dueDate=2026-12-05T17:00, materialReady=true, status=RELEASED, productCode=null]
+2026-12-09 21:23:13.161 INFO  [] AUDIT - POST /api/operations -> OperationController#create | code=200 ok=true | 1ms | args=request=OperationRequest[workOrderId=25, operationCode=QC, operationName=QC, sequenceNo=1, standardProcessingTime=60.000, predecessorOperationId=null, requiredSkillCode=QC]
+2026-12-09 21:23:13.165 INFO  [] c.e.m.s.s.i.SchedulingTaskServiceImpl - Task persisted id=43 status=PENDING orderCount=1; algorithm not executed
+2026-12-09 21:23:13.166 INFO  [] AUDIT - POST /api/scheduling-tasks -> SchedulingTaskController#submit | code=200 ok=true | 2ms | args=key=sc-cc449720-593e-42e7-ad72-6eebe12809f9, request=SchedulingTaskRequest[workOrderIds=[25], priorityMin=null, priorityMax=null, dueDateFrom=null, dueDateTo=null, planStartTime=2026-12-01T08:00, planEndTime=2026-12-05T17:00, strategyType=HYBRID_EDD_SPT, strategyParams=StrategyParams[priorityFirst=true, dueDateToleranceMinutes=0, setupPenaltyMinutes=10, balanceLoad=true, minimizeIdle=true], remark=null]
+2026-12-09 21:23:13.174 INFO  [] c.e.m.s.s.SchedulingExecutionService - Executed taskId=43 resultId=41 algorithm=HYBRID_EDD_SPT-1.0.0 status=FEASIBLE operations=1
+2026-12-09 21:23:13.175 INFO  [] AUDIT - POST /api/scheduling-tasks/43/execute -> SchedulingExecutionController#execute | code=200 ok=true | 6ms | args=id=43
+2026-12-09 21:23:13.179 INFO  [] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-12-09 21:23:13.179 INFO  [] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-12-09 21:23:13.180 INFO  [] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2026-12-09 21:23:13.182 INFO  [] AUDIT - POST /api/work-orders -> WorkOrderController#create | code=200 ok=true | 0ms | args=request=WorkOrderRequest[orderNo=SC-b3c9e950, productName=≥§µ•, quantity=10, priority=1, dueDate=2026-12-01T17:00, materialReady=true, status=RELEASED, productCode=null]
+2026-12-09 21:23:13.185 INFO  [] AUDIT - POST /api/operations -> OperationController#create | code=200 ok=true | 1ms | args=request=OperationRequest[workOrderId=26, operationCode=CUT, operationName=CUT, sequenceNo=1, standardProcessingTime=300.000, predecessorOperationId=null, requiredSkillCode=CUT]
+2026-12-09 21:23:13.189 INFO  [] AUDIT - POST /api/work-orders -> WorkOrderController#create | code=200 ok=true | 0ms | args=request=WorkOrderRequest[orderNo=SC-1f5289e8, productName=º±µ•, quantity=10, priority=5, dueDate=2026-12-01T10:00, materialReady=true, status=RELEASED, productCode=null]
+2026-12-09 21:23:13.192 INFO  [] AUDIT - POST /api/operations -> OperationController#create | code=200 ok=true | 0ms | args=request=OperationRequest[workOrderId=27, operationCode=CUT, operationName=CUT, sequenceNo=1, standardProcessingTime=60.000, predecessorOperationId=null, requiredSkillCode=CUT]
+2026-12-09 21:23:13.196 INFO  [] c.e.m.s.s.i.SchedulingTaskServiceImpl - Task persisted id=44 status=PENDING orderCount=2; algorithm not executed
+2026-12-09 21:23:13.197 INFO  [] AUDIT - POST /api/scheduling-tasks -> SchedulingTaskController#submit | code=200 ok=true | 2ms | args=key=sc-6fb617f4-21db-4b2b-aaee-57ef8b36b08d, request=SchedulingTaskRequest[workOrderIds=[26, 27], priorityMin=null, priorityMax=null, dueDateFrom=null, dueDateTo=null, planStartTime=2026-12-01T08:00, planEndTime=2026-12-02T08:00, strategyType=HYBRID_EDD_SPT, strategyParams=StrategyParams[priorityFirst=true, dueDateToleranceMinutes=0, setupPenaltyMinutes=10, balanceLoad=true, minimizeIdle=true], remark=null]
+2026-12-09 21:23:13.204 INFO  [] AUDIT - POST /api/scheduling-tasks/44/compare -> SchedulingExecutionController#compare | code=200 ok=true | 4ms | args=id=44
+2026-12-09 21:23:13.212 INFO  [] c.e.m.s.s.SchedulingExecutionService - Executed taskId=44 resultId=42 algorithm=HYBRID_EDD_SPT-1.0.0 status=FEASIBLE operations=2
+2026-12-09 21:23:13.212 INFO  [] AUDIT - POST /api/scheduling-tasks/44/execute -> SchedulingExecutionController#execute | code=200 ok=true | 4ms | args=id=44
+2026-12-09 21:23:13.214 WARN  [] AUDIT - POST /api/scheduling-tasks/44/execute -> SchedulingExecutionController#execute | code=409 ok=false | 0ms | args=id=44
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.283 s -- in com.example.mes.scheduling.SchedulingConstraintApiTest
+[INFO] Running com.example.mes.service.ExcelImportServiceTest
+2026-12-09 21:23:13.220 INFO  [] o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.example.mes.service.ExcelImportServiceTest]: ExcelImportServiceTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-09 21:23:13.260 INFO  [] o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.example.mes.MesApplication for test class com.example.mes.service.ExcelImportServiceTest
+2026-12-09 21:23:14.090 INFO  [] c.e.mes.service.ExcelImportService - Excel µº»ÎÕÍ≥…: ImportResultVO(materialInserted=1, materialUpdated=1, bomInserted=1, bomUpdated=1)
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.920 s -- in com.example.mes.service.ExcelImportServiceTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[WARNING] Tests run: 81, Failures: 0, Errors: 0, Skipped: 4
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ bag-mes-backend ---
+[INFO] Building jar: C:\Users\∫¿\Desktop\MESœµÕ≥\backend\target\bag-mes-backend-0.0.1-SNAPSHOT.jar
+[INFO] 
+[INFO] --- spring-boot:4.0.0:repackage (repackage) @ bag-mes-backend ---
+[INFO] Replacing main artifact C:\Users\∫¿\Desktop\MESœµÕ≥\backend\target\bag-mes-backend-0.0.1-SNAPSHOT.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to C:\Users\∫¿\Desktop\MESœµÕ≥\backend\target\bag-mes-backend-0.0.1-SNAPSHOT.jar.original
+[INFO] ------------------------------------------------------------------------
 [INFO] BUILD SUCCESS
-[INFO] Total time:  45.229 s
-[INFO] Finished at: 2026-12-09T02:58:29-08:00
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  28.596 s
+[INFO] Finished at: 2026-12-09T05:23:17-08:00
+[INFO] ------------------------------------------------------------------------

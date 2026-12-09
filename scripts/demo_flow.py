@@ -1,7 +1,8 @@
 """答辩演示数据一键灌入（只调用公开 HTTP 接口，不直接写库）。
 
 前提：后端已在 http://localhost:8080 启动，且库中是 04_data_seed.sql 的初始数据（全新库或 H2 test profile）。
-流程：DEMO-BAG-001/002 排产(HYBRID_EDD_SPT) → 发布 12 张派工单 → 裁剪报工与审核 → 启用薪资规则
+流程：DEMO-BAG-001 按期初库存台账齐套校验（排产准入按实时库存复核，ADR-014/015）
+      → DEMO-BAG-001/002 排产(HYBRID_EDD_SPT) → 发布 12 张派工单 → 裁剪报工与审核 → 启用薪资规则
       → 核算 2026-12（合计 231.50）→ 缝纫留一条待审核报工供现场演示。
 同一个库只运行一次：工单被排产任务预约后不能再次提交。
 运行：PYTHONIOENCODING=utf-8 python scripts/demo_flow.py
@@ -16,6 +17,10 @@ def call(method, path, body=None, headers=None):
         return json.loads(r.read().decode('utf-8'))['data']
 orders = {o['orderNo']: o['id'] for o in call('GET', '/api/work-orders?limit=50')}
 ids = [orders['DEMO-BAG-001'], orders['DEMO-BAG-002']]
+# 排产准入按实时库存复核（ADR-014）：种子库带期初库存（ADR-015），DEMO-BAG-001 按台账齐套校验应直接通过
+kit = call('POST', f"/api/work-orders/{ids[0]}/kitting-check", {})
+assert kit['kittingPassed'], kit
+print('kitting DEMO-BAG-001 passed by ledger')
 task = call('POST', '/api/scheduling-tasks', {
     'workOrderIds': ids, 'planStartTime': '2026-12-01T08:00:00', 'planEndTime': '2026-12-10T08:00:00',
     'strategyType': 'HYBRID_EDD_SPT', 'remark': '答辩演示',

@@ -2,6 +2,7 @@ package com.example.mes.closedloop.service;
 
 import com.example.mes.closedloop.dto.StandardWorkOrderRequest;
 import com.example.mes.closedloop.mapper.WorkOrderRoutingMapper;
+import com.example.mes.closedloop.vo.WorkOrderMaterials.KittingResult;
 import com.example.mes.closedloop.vo.WorkOrderRouting.Routing;
 import com.example.mes.closedloop.vo.WorkOrderRouting.Step;
 import com.example.mes.entity.Material;
@@ -46,13 +47,15 @@ public class WorkOrderRoutingService {
   private final OperationMapper operations;
   private final WorkOrderRoutingMapper routing;
   private final MaterialService materials;
+  private final WorkOrderMaterialsService kitting;
 
   public WorkOrderRoutingService(WorkOrderMapper orders, OperationMapper operations,
-      WorkOrderRoutingMapper routing, MaterialService materials) {
+      WorkOrderRoutingMapper routing, MaterialService materials, WorkOrderMaterialsService kitting) {
     this.orders = orders;
     this.operations = operations;
     this.routing = routing;
     this.materials = materials;
+    this.kitting = kitting;
   }
 
   @Transactional
@@ -92,7 +95,11 @@ public class WorkOrderRoutingService {
       operations.insert(o);
       predecessor = o.getId();
     }
-    return routing(w.getId());
+    // 建单即按库存台账自动做一次齐套校验（ADR-014）：库存足够 → material_ready=true，可直接排产；
+    // 不足 → 保持 false，并在返回体 kitting.items 中带出缺料项。校验只比对不扣减库存。
+    KittingResult kit = kitting.check(w.getId(), null);
+    Routing created = routing(w.getId());
+    return new Routing(created.workOrder(), created.steps(), kit);
   }
 
   @Transactional(readOnly = true)
@@ -119,6 +126,6 @@ public class WorkOrderRoutingService {
           o.getPredecessorOperationId() == null ? null : names.get(o.getPredecessorOperationId()),
           o.getRequiredSkillCode(), status, d == null ? null : d.dispatchNo()));
     }
-    return new Routing(w, steps);
+    return new Routing(w, steps, null);
   }
 }

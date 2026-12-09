@@ -50,7 +50,7 @@ class ApiIntegrationTest {
     void pageMaterials() throws Exception {
         mvc.perform(get("/api/v1/materials").param("page", "1").param("size", "10"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.data.total").value(67))
+                .andExpect(jsonPath("$.data.total").value(77))
                 .andExpect(jsonPath("$.data.records.length()").value(10))
                 .andExpect(jsonPath("$.data.records[0].materialCode").value("F-001"));
         mvc.perform(get("/api/v1/materials").param("materialGroup", "M05"))

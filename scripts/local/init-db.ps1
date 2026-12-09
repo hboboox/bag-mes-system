@@ -51,8 +51,9 @@ foreach ($f in '01_schema_scheduling', '02_schema_material_bom', '03_schema_clos
 
 $checks = [ordered]@{
   '表数量'   = @("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='$Database'", 23)
-  '物料'     = @('SELECT COUNT(*) FROM mes_material', 67)
-  'BOM'      = @('SELECT COUNT(*) FROM mes_bom', 41)
+  '物料'     = @('SELECT COUNT(*) FROM mes_material', 77)
+  'BOM'      = @('SELECT COUNT(*) FROM mes_bom', 92)
+  '期初库存' = @('SELECT COUNT(*) FROM mes_material_stock', 64)
   '工单'     = @('SELECT COUNT(*) FROM work_order', 4)
   '工序'     = @('SELECT COUNT(*) FROM operation', 24)
   '设备'     = @('SELECT COUNT(*) FROM equipment', 7)

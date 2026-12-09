@@ -12,6 +12,7 @@ import java.time.LocalDate;
 import java.util.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
@@ -24,13 +25,16 @@ public class SchedulingExecutionService {
   private final ExecutionMapper mapper;
   private final DispatchPlanner planner;
   private final ObjectMapper json;
+  /** 物料实时复核（业务闭环模块提供，ADR-014）；实验三单独运行时为空。 */
+  private final ObjectProvider<MaterialAvailabilityGuard> materialGuard;
 
   public SchedulingExecutionService(SchedulingTaskMapper tasks, ExecutionMapper mapper,
-      DispatchPlanner planner, ObjectMapper json) {
+      DispatchPlanner planner, ObjectMapper json, ObjectProvider<MaterialAvailabilityGuard> materialGuard) {
     this.tasks = tasks;
     this.mapper = mapper;
     this.planner = planner;
     this.json = json;
+    this.materialGuard = materialGuard;
   }
 
   public record Run(String strategy, String schedulingStatus, long computeNanos,
@@ -103,6 +107,8 @@ public class SchedulingExecutionService {
       }
       validateRoute(routes.get(order.getId()));
     }
+    // 任务提交后到执行前库存可能被盘点减少：执行时再按实时库存复核（ADR-014）
+    materialGuard.ifAvailable(g -> g.assertKitted(orders.stream().map(o -> o.getId()).toList()));
     var params = tasks.findParam(id);
     if (params == null) throw BusinessException.conflict("缺少策略参数");
     return new Input(orders, operations, mapper.windows(task.getPlanStartTime(), task.getPlanEndTime()),

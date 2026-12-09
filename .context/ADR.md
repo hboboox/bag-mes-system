@@ -163,3 +163,25 @@
 4. 齐套校验 `availableStocks` 改为可选：省略时读库存台账；传数组时行为与原约定完全一致（实验/测试兼容）。校验只读库存、不预留不扣减，领料出库不在本期范围。
 
 **升级**：`db/migration/V20261209__material_stock.sql`（可重复执行）。
+
+## ADR-014 库存变动联动失效齐套标记；排产准入按实时库存复核（2026-12-09）
+
+**背景**：独立 QA 发现两项阻断：① `WebConfig` 未放行 PATCH，浏览器经 Vite 代理（保留 Origin）调用库存/派工 PATCH 得到 403；② `work_order.material_ready` 是齐套时刻的快照，库存盘点调低/归零后不会失效，已齐套未排产工单仍可排产。
+
+**决策**：
+1. CORS allowedMethods 加 PATCH；默认白名单 `http://localhost:5173,http://127.0.0.1:5173`。
+2. 库存 PATCH 成功后同一事务内 `FOR UPDATE` 锁定 RELEASED + material_ready=true + product_code 非空 + 不在 FEASIBLE/PUBLISHED 结果中的工单，按台账重算，缺料降级为 false；降级工单号放入响应 `downgradedOrders`。只降级不升级（升级须人工重新齐套）。
+3. 实验三 `scheduling` 包新增扩展点接口 `MaterialAvailabilityGuard`，`SchedulingTaskServiceImpl.submit` 与 `SchedulingExecutionService.load` 通过 `ObjectProvider` 可选调用；`closedloop.MaterialAvailabilityService` 实现，缺料抛 409。无 product_code 的实验三工单不受影响，接口契约不变。
+4. 准入复核只拒绝不回写（回写会随 409 回滚；REQUIRES_NEW 在测试事务内有锁等待风险）。
+
+**代价**：齐套仍不预留库存，多张工单可同时按同一批库存判为齐套。
+
+## ADR-015 多产品种子与期初库存；建单自动齐套（2026-12-09）
+
+**背景**：用户反馈新建工单下拉只有 F-001、且新工单总是缺料，无法演示异款换线与直接排产。
+
+**决策**：
+1. `04_data_seed.sql` 第四段（GENERATED 段之外，重新从 Excel 生成不会覆盖）新增 F-002 商务防水拉杆箱24寸（G-005~G-008）、F-003 轻便休闲斜挎包（G-009~G-010），外购料复用 M01~M11，仅新增 M06-009 铝合金拉杆、M06-010 静音万向轮。物料 67→77，BOM 41→92。
+2. 第五段为 64 种外购料写期初库存：默认 5000；单件用量大的按“三款成品最大单件需求 × 500 件”向上取整到千位（M08-001 215000、M08-002 33000）。用户示例是“一律 5000”，但车缝线按米计，5000 只够 11 件 F-001，不改无法解决“总是缺料”。
+3. `POST /api/work-orders/with-routing` 建单后调用 `WorkOrderMaterialsService.check(id, null)`（按台账），响应新增 `kitting` 字段（GET routing 时为 null）。
+4. 测试库同样带期初库存，不再需要测试专用库存种子；需要空台账的用例自行 `DELETE FROM mes_material_stock`（事务回滚）。

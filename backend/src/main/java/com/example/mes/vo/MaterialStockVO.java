@@ -2,6 +2,7 @@ package com.example.mes.vo;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.List;
 
 import lombok.Data;
 
@@ -16,4 +17,6 @@ public class MaterialStockVO {
     private BigDecimal lastChange;
     private String lastRemark;
     private LocalDateTime updateTime;
+    /** 仅库存变动接口返回：本次变动后因缺料被降级为未齐套的工单号 */
+    private List<String> downgradedOrders;
 }

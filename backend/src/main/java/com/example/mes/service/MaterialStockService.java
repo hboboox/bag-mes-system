@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
 
+import com.example.mes.closedloop.service.MaterialAvailabilityService;
 import com.example.mes.common.BusinessException;
 import com.example.mes.dto.StockAdjustDTO;
 import com.example.mes.mapper.MaterialStockMapper;
@@ -28,6 +29,7 @@ public class MaterialStockService {
 
     private final MaterialStockMapper stockMapper;
     private final MaterialService materialService;
+    private final MaterialAvailabilityService availability;
 
     public List<MaterialStockVO> list(Collection<String> codes) {
         if (codes == null || codes.isEmpty()) {
@@ -60,6 +62,9 @@ public class MaterialStockService {
             BigDecimal target = inbound ? current.add(qty) : qty;
             stockMapper.update(code, target, target.subtract(current), remark);
         }
-        return stockMapper.findByCodes(List.of(code)).get(0);
+        MaterialStockVO vo = stockMapper.findByCodes(List.of(code)).get(0);
+        // 库存变动后复核已齐套未排产的工单，缺料的降级（ADR-014）；入库不会自动升级，需重新齐套校验
+        vo.setDowngradedOrders(availability.revalidateReadyOrders());
+        return vo;
     }
 }

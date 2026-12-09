@@ -215,7 +215,7 @@
         type="info"
         :closable="false"
         show-icon
-        title="提交后自动生成 6 道串行工序（裁剪 → 缝纫 → 粘合 → 装配 → 质检 → 包装），状态为已下达、齐套标记为缺料，需先做齐套校验才能排产。"
+        title="提交后自动生成 6 道串行工序（裁剪 → 缝纫 → 粘合 → 装配 → 质检 → 包装），并自动核验当前库存判定齐套状态。"
         style="margin-bottom: 16px"
       />
       <el-form ref="createRef" :model="create.form" :rules="createRules" label-width="96px">
@@ -255,6 +255,20 @@
           {{ route.order.productName }}（{{ route.order.productCode || '未关联产品编码' }}）· {{ route.order.quantity }} 件 ·
           串行约束：每道工序必须在前驱工序完成后才能开工，排产时同样按此顺序安排。
         </div>
+        <el-alert
+          v-if="route.kitting"
+          :type="route.kitting.kittingPassed ? 'success' : 'warning'"
+          :closable="false"
+          show-icon
+          style="margin-bottom: 12px"
+          :title="route.kitting.kittingPassed ? '建单时已按当前库存自动齐套校验：齐套，可直接进入智能排产' : `建单时已按当前库存自动齐套校验：缺料 ${routeShort.length} 项，入库后重新齐套校验才能排产`"
+        >
+          <div v-if="!route.kitting.kittingPassed">
+            <span v-for="i in routeShort" :key="i.materialCode" style="margin-right: 12px">
+              {{ i.materialCode }} {{ i.materialName }} 缺 {{ Number(i.shortageQty) }}
+            </span>
+          </div>
+        </el-alert>
         <el-empty v-if="!route.loading && !route.steps.length" description="该工单尚未维护工序" />
         <el-steps v-else :active="routeActive" finish-status="success" align-center>
           <el-step v-for="st in route.steps" :key="st.id" :status="stepStatus(st.status)">
@@ -455,7 +469,13 @@ async function submitCreate() {
   create.saving = true
   try {
     const res = await createWorkOrderWithRouting({ ...create.form, dueDate: toLocalIso(create.form.dueDate) })
-    ElMessage.success(`工单 ${res.workOrder.orderNo} 已创建，自动生成 ${res.steps.length} 道工序；当前为缺料状态，请先做齐套校验`)
+    const kit = res.kitting
+    if (kit?.kittingPassed) {
+      ElMessage.success(`工单 ${res.workOrder.orderNo} 已创建，自动生成 ${res.steps.length} 道工序；当前库存足够，已标记齐套，可直接排产`)
+    } else {
+      const short = (kit?.items || []).filter((i) => Number(i.shortageQty) > 0)
+      ElMessage.warning({ message: `工单 ${res.workOrder.orderNo} 已创建，自动生成 ${res.steps.length} 道工序；按当前库存缺料 ${short.length} 项，已标记缺料`, duration: 5000 })
+    }
     create.visible = false
     await loadOrders()
     showRouting(res)
@@ -465,16 +485,17 @@ async function submitCreate() {
 }
 
 // ---------- 工艺路线 ----------
-const route = reactive({ visible: false, loading: false, order: null, steps: [] })
+const route = reactive({ visible: false, loading: false, order: null, steps: [], kitting: null })
+const routeShort = computed(() => (route.kitting?.items || []).filter((i) => Number(i.shortageQty) > 0))
 const routeActive = computed(() => route.steps.filter((s) => s.status === 'COMPLETED').length)
 const stepStatus = (st) => (st === 'COMPLETED' ? 'success' : st === 'IN_PROGRESS' ? 'process' : st === 'CANCELLED' ? 'error' : 'wait')
 
 function showRouting(res) {
-  Object.assign(route, { visible: true, loading: false, order: res.workOrder, steps: res.steps })
+  Object.assign(route, { visible: true, loading: false, order: res.workOrder, steps: res.steps, kitting: res.kitting || null })
 }
 
 async function openRouting(order) {
-  Object.assign(route, { visible: true, loading: true, order, steps: [] })
+  Object.assign(route, { visible: true, loading: true, order, steps: [], kitting: null })
   try {
     showRouting(await getWorkOrderRouting(order.id))
   } finally {
