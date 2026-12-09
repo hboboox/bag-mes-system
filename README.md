@@ -50,7 +50,7 @@ Maven 不用单独安装，仓库自带 `mvnw`。
 
 | 操作 | 命令 |
 |---|---|
-| 初始化数据库：建库、按 01~04 执行脚本，并核对 22 张表和种子数据 | `powershell -ExecutionPolicy Bypass -File scripts\local\init-db.ps1` |
+| 初始化数据库：建库、按 01~04 执行脚本，并核对 23 张表和种子数据 | `powershell -ExecutionPolicy Bypass -File scripts\local\init-db.ps1` |
 | 后台启动后端（:8080）和前端（:5173），连接 MySQL | `powershell -ExecutionPolicy Bypass -File scripts\local\start.ps1` |
 | 不连 MySQL，改用 H2 内存库启动（重启后数据清空） | `powershell -ExecutionPolicy Bypass -File scripts\local\start.ps1 -H2` |
 | 停止前后端 | `powershell -ExecutionPolicy Bypass -File scripts\local\stop.ps1` |
@@ -61,7 +61,7 @@ Maven 不用单独安装，仓库自带 `mvnw`。
 
 ## 1. 初始化 MySQL（按 01 → 02 → 03 → 04 顺序）
 
-四个脚本都可以重复执行（`CREATE TABLE IF NOT EXISTS` + `INSERT … WHERE NOT EXISTS`），执行后应有 22 张表。
+四个脚本都可以重复执行（`CREATE TABLE IF NOT EXISTS` + `INSERT … WHERE NOT EXISTS`），执行后应有 23 张表。
 
 PowerShell：
 
@@ -141,8 +141,8 @@ PYTHONIOENCODING=utf-8 python scripts/demo_flow.py
 | 步骤 | 菜单 | 操作 | 观察点 |
 |---|---|---|---|
 | 1 | 基础数据与 BOM → BOM 清单 | 选择 F-001 | 三级 BOM 树，含损耗用量 |
-| 2 | 基础数据与 BOM → 工单与资源看板 | 选择 DEMO-BAG-001 → 齐套校验，先不填库存提交，再点“按需求量填充”后提交 | 缺料 30 项 → 齐套通过，工单变为“已齐套” |
-| 3 | 智能排产 → 智能排产工作台 | 勾选已齐套工单 → 设置计划窗口 2026-12-01 至 12-10、换型惩罚 10 分钟 → 策略对照 → 正式排产 → 发布 | HYBRID 与 FIFO 指标对比；甘特图和分配理由；发布后显示生成的派工单数 |
+| 2 | 基础数据与 BOM → 工单与资源看板 | 右上角「新建工单」选 F-001 → 查看弹出的 6 道工艺路线 → 「BOM / 齐套」按库存台账校验 → 到「物料主数据」对缺料行「入库/调整」→ 回看板再次校验 | 新工单为已下达·缺料，环形图同步变化；缺料 30 项 → 入库后齐套通过 |
+| 3 | 智能排产 → 智能排产工作台 | 勾选已齐套工单 → 设置计划窗口 2026-12-01 至 12-10、换型惩罚 10 分钟 → 策略对照 → 正式排产 → 发布 | HYBRID 与 FIFO 指标对比；ECharts 设备甘特图（交期红线、悬停看分配理由）；发布后显示生成的派工单数 |
 | 4 | 车间执行 → 派工与报工台 | 选择裁剪派工单报工，再以班组长身份审核 | 合格 + 次品必须等于报工数；合格数达标后自动完工，后道工序解锁 |
 | 5 | 薪资核算 → 薪资规则与核算中心 | 新建计件规则并启用 → 核算 2026-12 → 再次核算 | 明细和员工汇总；再次核算新增 0 条 |
 | 6 | 系统监控 → 接口耗时与审计日志 | 按 traceId 或路径筛选 | 每个请求的耗时、结果码、traceId |
@@ -156,7 +156,7 @@ cd backend
 ./mvnw verify
 ```
 
-使用 H2 内存库，不需要本地 MySQL。共 72 个测试：本机执行 68 个，另外 4 个 MySQL 专用测试会被跳过。
+使用 H2 内存库，不需要本地 MySQL。共 76 个测试：本机执行 72 个，另外 4 个 MySQL 专用测试会被跳过（CI 在 MySQL 8.4 上执行）。
 
 在真实 MySQL 上运行那 4 个测试（需要先完成第 1 步，库名为 `bag_mes`）：
 

@@ -99,7 +99,7 @@ const option = computed(() => {
             symbol: 'none',
             silent: false,
             lineStyle: { color: '#f56c6c', type: 'dashed', width: 1.5 },
-            label: { formatter: '{b}', color: '#f56c6c', fontSize: 11, position: 'end' },
+            label: { formatter: '{b}', color: '#f56c6c', fontSize: 11, position: 'insideEndTop' },
             tooltip: { formatter: (p) => `${p.name}<br/>${fmt(p.value)}` },
             data: props.dueLines.map((d) => ({ name: d.label, xAxis: ts(d.time) }))
           }

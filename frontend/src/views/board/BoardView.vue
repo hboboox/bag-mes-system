@@ -356,7 +356,7 @@ const loadOption = computed(() => {
       itemStyle: { color: '#409eff', borderRadius: [4, 4, 0, 0] },
       label: { show: true, position: 'top', fontSize: 11 },
       markLine: names.length
-        ? { symbol: 'none', lineStyle: { color: '#e6a23c', type: 'dashed' }, label: { formatter: `平均 ${avg.toFixed(1)} h` }, data: [{ yAxis: Number(avg.toFixed(2)) }] }
+        ? { symbol: 'none', lineStyle: { color: '#e6a23c', type: 'dashed' }, label: { formatter: `平均 ${avg.toFixed(1)} h`, position: 'insideEndTop', color: '#e6a23c' }, data: [{ yAxis: Number(avg.toFixed(2)) }] }
         : undefined
     }]
   }
