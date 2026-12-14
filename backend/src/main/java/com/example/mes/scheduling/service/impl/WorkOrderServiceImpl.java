@@ -54,12 +54,12 @@ public class WorkOrderServiceImpl implements WorkOrderService {
   public WorkOrder get(Long id) {
     WorkOrder w = mapper.findById(id);
     if (w == null) throw BusinessException.notFound("工单");
-    return w;
+    return w.evaluateSchedulability();
   }
 
   @Override
   public List<WorkOrder> list(int limit, int offset) {
-    return mapper.findAll(limit, offset);
+    return mapper.findAll(limit, offset).stream().map(WorkOrder::evaluateSchedulability).toList();
   }
 
   @Override
