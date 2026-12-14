@@ -53,7 +53,7 @@
         @selection-change="(rows) => (selected = rows)"
         @expand-change="(row) => loadRoute(row.id)"
       >
-        <el-table-column type="selection" width="45" :selectable="(r) => r.status === 'RELEASED' && r.materialReady" />
+        <el-table-column type="selection" width="45" :selectable="(r) => r.schedulable === true" />
         <el-table-column type="expand" width="36">
           <template #default="{ row }">
             <div class="route-box" v-loading="!routes[row.id]">
@@ -104,8 +104,12 @@
         </el-table-column>
         <el-table-column label="可排产" width="140">
           <template #default="{ row }">
-            <el-tag v-if="row.status === 'RELEASED' && row.materialReady" type="success" size="small">可选</el-tag>
-            <el-tag v-else type="info" size="small">{{ row.status !== 'RELEASED' ? '未下达' : '缺料' }}</el-tag>
+            <el-tag v-if="row.schedulable" type="success" size="small">可选</el-tag>
+            <el-tooltip v-else :disabled="!row.reservedTaskNo" :content="`占用任务：${row.reservedTaskNo}`" placement="top">
+              <el-tag :type="tagOf(UNSCHEDULABLE_REASON, row.unschedulableReason).type" size="small">
+                {{ tagOf(UNSCHEDULABLE_REASON, row.unschedulableReason).label }}
+              </el-tag>
+            </el-tooltip>
           </template>
         </el-table-column>
       </el-table>
@@ -229,7 +233,7 @@ import {
   listWorkOrders, listTasks, createTask, getTaskInputs, compareStrategies, executeTask, listResults, publishTask
 } from '@/api/scheduling'
 import { getWorkOrderRouting } from '@/api/closedLoop'
-import { DETAIL_STATUS, OPERATION_STATUS, TASK_STATUS, fmtTime, tagOf, toLocalIso } from '@/utils/dict'
+import { DETAIL_STATUS, OPERATION_STATUS, TASK_STATUS, UNSCHEDULABLE_REASON, fmtTime, tagOf, toLocalIso } from '@/utils/dict'
 
 const router = useRouter()
 const orders = ref([])

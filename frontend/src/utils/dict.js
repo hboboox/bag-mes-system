@@ -75,6 +75,15 @@ export const OPERATION_STATUS = {
   CANCELLED: { label: '已取消', type: 'danger' }
 }
 
+/** 工单不可排产原因（后端 WorkOrder.unschedulableReason，与创建排产任务准入校验同口径） */
+export const UNSCHEDULABLE_REASON = {
+  SCHEDULED: { label: '已排产', type: 'primary' },
+  IN_TASK: { label: '排产中', type: 'warning' },
+  MATERIAL_SHORT: { label: '缺料', type: 'info' },
+  NOT_RELEASED: { label: '未下达', type: 'info' },
+  CANCELLED: { label: '已取消', type: 'danger' }
+}
+
 export const OPERATION_CODES = ['CUT', 'SEW', 'GLUE', 'ASSEMBLE', 'QC', 'PACK']
 
 export const tagOf = (dict, key) => dict[key] || { label: key ?? '-', type: 'info' }
