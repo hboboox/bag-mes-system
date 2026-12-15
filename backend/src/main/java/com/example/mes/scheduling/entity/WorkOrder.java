@@ -1,5 +1,6 @@
 package com.example.mes.scheduling.entity;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import java.time.LocalDateTime;
 
 public class WorkOrder {
@@ -15,6 +16,61 @@ public class WorkOrder {
   private String status;
   private LocalDateTime createdAt;
   private LocalDateTime updatedAt;
+
+  /** 只读：占用该工单的排产任务（work_order_reservation），未被占用为 null；仅 findById/findAll 填充。 */
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private String reservedTaskNo;
+
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private String reservedTaskStatus;
+
+  /** 派生：是否可选入排产任务；仅工单查询接口经 {@link #evaluateSchedulability()} 填充，其他场景（如排产输入快照）不输出。 */
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private Boolean schedulable;
+
+  @JsonInclude(JsonInclude.Include.NON_NULL)
+  private String unschedulableReason;
+
+  /**
+   * 按创建排产任务的准入校验同口径计算不可排产原因（可排产时为 null）：
+   * CANCELLED 已取消 / NOT_RELEASED 未下达 / SCHEDULED 已排产（占用任务已执行）/
+   * IN_TASK 已被待执行任务占用 / MATERIAL_SHORT 物料未齐套。
+   */
+  public WorkOrder evaluateSchedulability() {
+    String reason;
+    if ("CANCELLED".equals(status)) reason = "CANCELLED";
+    else if (!"RELEASED".equals(status)) reason = "NOT_RELEASED";
+    else if (reservedTaskNo != null) reason = "PENDING".equals(reservedTaskStatus) ? "IN_TASK" : "SCHEDULED";
+    else if (!Boolean.TRUE.equals(materialReady)) reason = "MATERIAL_SHORT";
+    else reason = null;
+    this.unschedulableReason = reason;
+    this.schedulable = reason == null;
+    return this;
+  }
+
+  public String getReservedTaskNo() {
+    return reservedTaskNo;
+  }
+
+  public void setReservedTaskNo(String reservedTaskNo) {
+    this.reservedTaskNo = reservedTaskNo;
+  }
+
+  public String getReservedTaskStatus() {
+    return reservedTaskStatus;
+  }
+
+  public void setReservedTaskStatus(String reservedTaskStatus) {
+    this.reservedTaskStatus = reservedTaskStatus;
+  }
+
+  public Boolean getSchedulable() {
+    return schedulable;
+  }
+
+  public String getUnschedulableReason() {
+    return unschedulableReason;
+  }
 
   public Long getId() {
     return id;

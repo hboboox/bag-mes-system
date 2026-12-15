@@ -2,9 +2,11 @@
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.example.mes.scheduling.mapper.WorkOrderMapper">
   <sql id="columns">`id`,`order_no`,`product_name`,`product_code`,`quantity`,`priority`,`due_date`,`material_ready`,`status`,`created_at`,`updated_at`</sql>
-  <select id="findById" resultType="com.example.mes.scheduling.entity.WorkOrder">SELECT <include refid="columns"/> FROM `work_order` WHERE id=#{id}</select>
+  <!-- 列表按创建时间倒序（新工单在前）；列表/详情附带占用该工单的排产任务（work_order_reservation 仅在任务取消时释放），供"可排产"判定 -->
+  <sql id="withReservation">SELECT w.`id`,w.`order_no`,w.`product_name`,w.`product_code`,w.`quantity`,w.`priority`,w.`due_date`,w.`material_ready`,w.`status`,w.`created_at`,w.`updated_at`,t.`task_no` AS reserved_task_no,t.`status` AS reserved_task_status FROM `work_order` w LEFT JOIN `work_order_reservation` r ON r.work_order_id=w.id LEFT JOIN `scheduling_task` t ON t.id=r.task_id</sql>
+  <select id="findById" resultType="com.example.mes.scheduling.entity.WorkOrder"><include refid="withReservation"/> WHERE w.id=#{id}</select>
   <select id="lockById" resultType="com.example.mes.scheduling.entity.WorkOrder">SELECT <include refid="columns"/> FROM `work_order` WHERE id=#{id} FOR UPDATE</select>
-  <select id="findAll" resultType="com.example.mes.scheduling.entity.WorkOrder">SELECT <include refid="columns"/> FROM `work_order` ORDER BY id LIMIT #{limit} OFFSET #{offset}</select>
+  <select id="findAll" resultType="com.example.mes.scheduling.entity.WorkOrder"><include refid="withReservation"/> ORDER BY w.created_at DESC, w.id DESC LIMIT #{limit} OFFSET #{offset}</select>
   <insert id="insert" useGeneratedKeys="true" keyProperty="id">INSERT INTO `work_order` (`order_no`,`product_name`,`product_code`,`quantity`,`priority`,`due_date`,`material_ready`,`status`) VALUES (#{orderNo},#{productName},#{productCode},#{quantity},#{priority},#{dueDate},#{materialReady},#{status})</insert>
   <update id="update">UPDATE `work_order` SET `order_no`=#{orderNo},`product_name`=#{productName},`product_code`=#{productCode},`quantity`=#{quantity},`priority`=#{priority},`due_date`=#{dueDate},`material_ready`=#{materialReady},`status`=#{status} WHERE id=#{id}</update>
   <delete id="delete">DELETE FROM `work_order` WHERE id=#{id}</delete>
