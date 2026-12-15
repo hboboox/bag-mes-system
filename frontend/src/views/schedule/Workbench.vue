@@ -17,7 +17,7 @@
           <span>排产任务</span>
           <div>
             <el-button size="small" icon="Refresh" @click="loadTasks">刷新</el-button>
-            <el-button size="small" type="primary" icon="Plus" @click="resetFlow">新建任务</el-button>
+            <el-button v-perm="'schedule:run'" size="small" type="primary" icon="Plus" @click="resetFlow">新建任务</el-button>
           </div>
         </div>
       </template>
@@ -131,7 +131,7 @@
           <el-input v-model="form.remark" maxlength="500" style="width: 420px" placeholder="例如：答辩演示 12 月第一周排产" />
         </el-form-item>
         <el-form-item>
-          <el-button type="primary" :loading="busy" :disabled="!selected.length" @click="submitTask">创建排产任务（{{ selected.length }} 张工单）</el-button>
+          <el-button v-perm="'schedule:run'" type="primary" :loading="busy" :disabled="!selected.length" @click="submitTask">创建排产任务（{{ selected.length }} 张工单）</el-button>
         </el-form-item>
       </el-form>
     </el-card>
@@ -143,9 +143,9 @@
           <div class="card-head">
             <span>当前任务 {{ task.taskNo }} <el-tag size="small" :type="tagOf(TASK_STATUS, task.status).type">{{ tagOf(TASK_STATUS, task.status).label }}</el-tag></span>
             <div>
-              <el-button :disabled="task.status !== 'PENDING'" :loading="busy" @click="runCompare">③ 策略对照</el-button>
-              <el-button type="primary" :disabled="task.status !== 'PENDING'" :loading="busy" @click="runExecute">④ 正式排产</el-button>
-              <el-button type="success" :disabled="task.status !== 'COMPLETED' || published" :loading="busy" @click="runPublish">⑤ 发布派工</el-button>
+              <el-button v-perm="'schedule:run'" :disabled="task.status !== 'PENDING'" :loading="busy" @click="runCompare">③ 策略对照</el-button>
+              <el-button v-perm="'schedule:run'" type="primary" :disabled="task.status !== 'PENDING'" :loading="busy" @click="runExecute">④ 正式排产</el-button>
+              <el-button v-perm="'schedule:run'" type="success" :disabled="task.status !== 'COMPLETED' || published" :loading="busy" @click="runPublish">⑤ 发布派工</el-button>
             </div>
           </div>
         </template>

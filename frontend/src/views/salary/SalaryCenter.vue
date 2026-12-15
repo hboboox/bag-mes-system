@@ -2,7 +2,7 @@
   <el-card>
     <el-tabs v-model="tab" @tab-change="onTab">
       <!-- 规则 -->
-      <el-tab-pane label="薪资规则" name="rules">
+      <el-tab-pane v-if="can('salary:rule')" label="薪资规则" name="rules">
         <div class="toolbar">
           <el-select v-model="ruleQuery.enabled" placeholder="启用状态" clearable style="width: 120px" @change="loadRules">
             <el-option label="启用" :value="true" />
@@ -56,8 +56,8 @@
       <el-tab-pane label="薪资核算与明细" name="settle">
         <div class="toolbar">
           <el-date-picker v-model="period" type="month" value-format="YYYY-MM" placeholder="核算周期" style="width: 140px" />
-          <el-button type="primary" icon="Money" :loading="saving" :disabled="!period" @click="calculate">一键核算</el-button>
-          <el-select v-model="settleQuery.workerId" placeholder="员工" clearable filterable style="width: 160px" @change="loadSettlements">
+          <el-button v-perm="'salary:calc'" type="primary" icon="Money" :loading="saving" :disabled="!period" @click="calculate">一键核算</el-button>
+          <el-select v-model="settleQuery.workerId" :disabled="!!ownWorkerId()" placeholder="员工" clearable filterable style="width: 160px" @change="loadSettlements">
             <el-option v-for="w in workers" :key="w.id" :label="`${w.workerName}（${w.workerCode}）`" :value="w.id" />
           </el-select>
           <el-button icon="Search" @click="loadSettlements">查询</el-button>
@@ -160,6 +160,7 @@
 
 <script setup>
 import { computed, onMounted, reactive, ref } from 'vue'
+import { can, ownWorkerId } from '@/role'
 import { ElMessage } from 'element-plus'
 import {
   listSalaryRules, createSalaryRule, enableSalaryRule, disableSalaryRule, calculateSalary, listSettlements
@@ -167,7 +168,7 @@ import {
 import { getResources } from '@/api/scheduling'
 import { OPERATION_CODES, PAY_MODE, SETTLEMENT_STATUS, fmtMoney, fmtTime, tagOf, toLocalIso } from '@/utils/dict'
 
-const tab = ref('rules')
+const tab = ref(can('salary:rule') ? 'rules' : 'settle')
 const loading = ref(false)
 const saving = ref(false)
 const rules = ref([])
@@ -177,7 +178,7 @@ const workers = ref([])
 const lastRun = ref(null)
 const period = ref(localMonth())
 const ruleQuery = reactive({ enabled: null, operationCode: '' })
-const settleQuery = reactive({ workerId: null })
+const settleQuery = reactive({ workerId: ownWorkerId() })
 const ruleForm = ref()
 const ruleDlg = reactive({ visible: false, base: null, enableAfter: true, form: {} })
 
@@ -301,7 +302,8 @@ async function calculate() {
 }
 
 onMounted(async () => {
-  loadRules()
+  if (tab.value === 'rules') loadRules()
+  else loadSettlements()
   workers.value = (await getResources()).workers
 })
 </script>

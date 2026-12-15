@@ -14,7 +14,7 @@
           <el-icon><HomeFilled /></el-icon>
           <template #title>首页</template>
         </el-menu-item>
-        <el-sub-menu v-for="group in menuRoutes" :key="group.path" :index="group.path">
+        <el-sub-menu v-for="group in visibleMenus" :key="group.path" :index="group.path">
           <template #title>
             <el-icon><component :is="group.meta.icon" /></el-icon>
             <span>{{ group.meta.title }}</span>
@@ -35,21 +35,30 @@
           <el-breadcrumb-item v-if="route.meta.group">{{ route.meta.group }}</el-breadcrumb-item>
           <el-breadcrumb-item>{{ route.meta.title }}</el-breadcrumb-item>
         </el-breadcrumb>
+        <RoleSwitcher v-if="ROLE_DEMO" class="role-switcher" />
       </el-header>
       <el-main class="main">
-        <router-view />
+        <router-view :key="ROLE_DEMO ? `${roleState.role}-${roleState.workerId}` : undefined" />
       </el-main>
     </el-container>
   </el-container>
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { menuRoutes } from '@/router/menu'
+import { ROLE_DEMO, roleState, canMenu } from '@/role'
+import RoleSwitcher from '@/role/RoleSwitcher.vue'
 
 const route = useRoute()
 const collapsed = ref(false)
+const visibleMenus = computed(() => {
+  void roleState.role
+  return menuRoutes
+    .map((g) => ({ ...g, children: g.children.filter((c) => canMenu(c.name)) }))
+    .filter((g) => g.children.length)
+})
 </script>
 
 <style scoped>
@@ -83,6 +92,9 @@ const collapsed = ref(false)
 .toggle {
   cursor: pointer;
   font-size: 20px;
+}
+.role-switcher {
+  margin-left: auto;
 }
 .main {
   background: #f5f7fa;

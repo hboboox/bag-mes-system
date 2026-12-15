@@ -45,7 +45,7 @@
             </el-radio-group>
             <el-button icon="Refresh" size="small" @click="refreshAll">刷新</el-button>
             <span class="spacer" />
-            <el-button type="primary" icon="Plus" @click="openCreate">新建工单</el-button>
+            <el-button v-perm="'workorder:create'" type="primary" icon="Plus" @click="openCreate">新建工单</el-button>
           </div>
           <el-table v-loading="loading.orders" :data="filteredOrders" border stripe>
             <el-table-column prop="orderNo" label="工单号" width="150" />
@@ -150,11 +150,11 @@
               <el-radio-button value="manual">手工录入快照</el-radio-button>
             </el-radio-group>
             <template v-if="bom.mode === 'manual'">
-              <el-button size="small" @click="fillStock(1)">按需求量填充</el-button>
-              <el-button size="small" @click="fillStock(0)">清零</el-button>
+              <el-button v-perm="'bom:kitting'" size="small" @click="fillStock(1)">按需求量填充</el-button>
+              <el-button v-perm="'bom:kitting'" size="small" @click="fillStock(0)">清零</el-button>
             </template>
-            <el-button v-else size="small" icon="Box" @click="goStock">去物料库入库</el-button>
-            <el-button size="small" type="primary" icon="Finished" :loading="bom.checking" @click="runKitting">执行齐套校验</el-button>
+            <el-button v-else v-perm="'material:edit'" size="small" icon="Box" @click="goStock">去物料库入库</el-button>
+            <el-button v-perm="'bom:kitting'" size="small" type="primary" icon="Finished" :loading="bom.checking" @click="runKitting">执行齐套校验</el-button>
           </div>
           <div class="muted" style="margin-bottom: 8px">
             {{ bom.mode === 'ledger'

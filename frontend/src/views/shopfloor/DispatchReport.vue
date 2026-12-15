@@ -7,7 +7,7 @@
           <el-select v-model="query.status" placeholder="派工状态" clearable style="width: 130px" @change="loadDispatches">
             <el-option v-for="(v, k) in DISPATCH_STATUS" :key="k" :label="v.label" :value="k" />
           </el-select>
-          <el-select v-model="query.workerId" placeholder="操作工" clearable filterable style="width: 160px" @change="loadDispatches">
+          <el-select v-model="query.workerId" :disabled="!!ownWorkerId()" placeholder="操作工" clearable filterable style="width: 160px" @change="loadDispatches">
             <el-option v-for="w in workers" :key="w.id" :label="`${w.workerName}（${w.workerCode}）`" :value="w.id" />
           </el-select>
           <el-input v-model.number="query.taskId" placeholder="排产任务 ID" clearable style="width: 140px" @change="loadDispatches" />
@@ -35,13 +35,13 @@
           <el-table-column label="操作" width="230" fixed="right">
             <template #default="{ row }">
               <el-button
-                v-for="next in DISPATCH_NEXT[row.status]"
+                v-for="next in (DISPATCH_NEXT[row.status] || []).filter(canMoveDispatch)"
                 :key="next"
                 link
                 :type="next === 'CANCELLED' ? 'danger' : 'primary'"
                 @click="move(row, next)"
               >{{ ACTION_LABEL[next] }}</el-button>
-              <el-button link type="success" :disabled="!['DISPATCHED', 'IN_PROGRESS'].includes(row.status)" @click="openReport(row)">报工</el-button>
+              <el-button v-perm="'report:submit'" link type="success" :disabled="!['DISPATCHED', 'IN_PROGRESS'].includes(row.status)" @click="openReport(row)">报工</el-button>
             </template>
           </el-table-column>
         </el-table>
@@ -85,7 +85,7 @@
           </el-table-column>
           <el-table-column label="操作" width="90" fixed="right">
             <template #default="{ row }">
-              <el-button link type="primary" :disabled="row.auditStatus !== 'PENDING'" @click="openAudit(row)">审核</el-button>
+              <el-button v-perm="'report:audit'" link type="primary" :disabled="row.auditStatus !== 'PENDING'" @click="openAudit(row)">审核</el-button>
             </template>
           </el-table-column>
         </el-table>
@@ -155,6 +155,7 @@
 
 <script setup>
 import { onMounted, reactive, ref } from 'vue'
+import { canMoveDispatch, ownWorkerId } from '@/role'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { listDispatches, changeDispatchStatus, listReports, submitReport, auditReport } from '@/api/closedLoop'
 import { getResources } from '@/api/scheduling'
@@ -168,8 +169,8 @@ const saving = ref(false)
 const workers = ref([])
 const dispatches = ref([])
 const reports = ref([])
-const query = reactive({ status: '', workerId: null, taskId: null })
-const reportQuery = reactive({ auditStatus: 'PENDING' })
+const query = reactive({ status: '', workerId: ownWorkerId(), taskId: null })
+const reportQuery = reactive({ auditStatus: 'PENDING', workerId: ownWorkerId() })
 const reportForm = ref()
 
 const reportDlg = reactive({ visible: false, dispatch: null, form: {} })

@@ -10,7 +10,7 @@
         <el-option label="自制" value="自制" />
       </el-select>
       <el-button type="primary" icon="Search" @click="search">查询</el-button>
-      <el-button icon="Plus" @click="openCreate">新增物料</el-button>
+      <el-button v-perm="'material:edit'" icon="Plus" @click="openCreate">新增物料</el-button>
     </div>
 
     <el-table v-loading="loading" :data="rows" border stripe>
@@ -35,11 +35,11 @@
       <el-table-column prop="remark" label="备注" min-width="140" show-overflow-tooltip />
       <el-table-column label="操作" width="210" fixed="right">
         <template #default="{ row }">
-          <el-button link type="success" @click="openStock(row)">入库/调整</el-button>
-          <el-button link type="primary" @click="openEdit(row)">编辑</el-button>
+          <el-button v-perm="'material:edit'" link type="success" @click="openStock(row)">入库/调整</el-button>
+          <el-button v-perm="'material:edit'" link type="primary" @click="openEdit(row)">编辑</el-button>
           <el-popconfirm title="确认删除该物料？" @confirm="remove(row)">
             <template #reference>
-              <el-button link type="danger">删除</el-button>
+              <el-button v-perm="'material:edit'" link type="danger">删除</el-button>
             </template>
           </el-popconfirm>
         </template>

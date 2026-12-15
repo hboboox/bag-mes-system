@@ -1,6 +1,7 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
 import AppLayout from '@/layout/AppLayout.vue'
 import { menuRoutes } from './menu'
+import { canMenu } from '@/role'
 
 const routes = [
   {
@@ -21,6 +22,9 @@ const router = createRouter({
   history: createWebHashHistory(),
   routes
 })
+
+// 演示版角色：无权限的页面跳回首页
+router.beforeEach((to) => (canMenu(to.name) ? true : '/dashboard'))
 
 router.afterEach((to) => {
   document.title = to.meta?.title ? `${to.meta.title} - 箱包 MES` : '箱包 MES'
