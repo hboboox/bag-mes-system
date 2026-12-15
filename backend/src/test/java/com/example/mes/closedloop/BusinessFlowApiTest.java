@@ -131,6 +131,30 @@ class BusinessFlowApiTest {
   }
 
   @Test
+  void manualCompletionRequiresApprovedReportsCoveringDispatchQuantity() throws Exception {
+    dispatch("IN_PROGRESS", "CUT");
+    complete().andExpect(status().isConflict()).andExpect(jsonPath("$.code").value("REPORT_NOT_ENOUGH"));
+
+    submit(dispatchId, 100, 100, 0).andExpect(status().isCreated());
+    complete().andExpect(status().isConflict()).andExpect(jsonPath("$.code").value("REPORT_PENDING_AUDIT"));
+    audit(lastReportId(dispatchId), "APPROVED").andExpect(status().isOk());
+    complete().andExpect(status().isConflict()).andExpect(jsonPath("$.code").value("REPORT_NOT_ENOUGH"));
+    assertThat(dispatchState()).isEqualTo("IN_PROGRESS");
+
+    // 报满 120 件但含 20 件次品：审核不会自动完工，由班组长手动完工收口
+    submit(dispatchId, 20, 0, 20).andExpect(status().isCreated());
+    audit(lastReportId(dispatchId), "APPROVED").andExpect(status().isOk());
+    assertThat(dispatchState()).isEqualTo("IN_PROGRESS");
+    complete().andExpect(status().isOk()).andExpect(jsonPath("$.data.status").value("COMPLETED"));
+  }
+
+  private ResultActions complete() throws Exception {
+    return json(patch("/api/dispatches/{id}/status", dispatchId), """
+        {"status":"COMPLETED","remark":"人工完工"}
+        """);
+  }
+
+  @Test
   void approvalCompletesDispatchOnlyAtTheCumulativeQualifiedTarget() throws Exception {
     dispatch("DISPATCHED", "CUT");
     submit(dispatchId, 40, 40, 0).andExpect(status().isCreated());

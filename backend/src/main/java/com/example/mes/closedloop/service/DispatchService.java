@@ -81,11 +81,31 @@ public class DispatchService {
       throw new BusinessException(409, "ILLEGAL_TRANSITION",
           "非法状态转换：" + from + " 不能变为 " + to + "，允许：" + from.next());
     }
+    if (to == DispatchStatus.COMPLETED) {
+      ensureFullyReported(id);
+    }
     String remark = request.remark() == null || request.remark().isBlank() ? null : request.remark().trim();
     if (mapper.changeStatus(id, from.name(), to.name(), remark) != 1) {
       throw new BusinessException(409, "RETRY_CONFLICT", "派工单状态已变化，请刷新后重试");
     }
     return get(id);
+  }
+
+  /**
+   * 手动完工不能跳过报工与审核：已审核通过的累计报工数（合格+次品）须达到派工数量，且没有待审核的报工单。
+   * 合格数达标时审核会自动完工；手动完工用于"报满但含次品"等需要班组长收口的情况。
+   */
+  private void ensureFullyReported(long id) {
+    Map<String, Object> progress = mapper.reportProgress(id);
+    long dispatchQty = number(progress, "dispatchQty");
+    long approvedQty = number(progress, "approvedQty");
+    if (number(progress, "pendingCount") > 0) {
+      throw new BusinessException(409, "REPORT_PENDING_AUDIT", "还有待审核的报工单，请先审核后再完工");
+    }
+    if (approvedQty < dispatchQty) {
+      throw new BusinessException(409, "REPORT_NOT_ENOUGH",
+          "已审核通过的报工数 " + approvedQty + " 件，未达到派工数量 " + dispatchQty + " 件，请先报工并审核后再完工");
+    }
   }
 
   /** H2 与 MySQL 返回的列名大小写不同，按忽略大小写取值。 */

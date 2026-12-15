@@ -139,10 +139,11 @@ class DispatchApiTest {
         change(first, "IN_PROGRESS", "开工").andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.status").value("IN_PROGRESS"))
                 .andExpect(jsonPath("$.data.remark").value("开工"));
-        change(first, "COMPLETED", null).andExpect(status().isOk())
-                .andExpect(jsonPath("$.data.status").value("COMPLETED"))
-                .andExpect(jsonPath("$.data.remark").value("开工"));
-        change(first, "CANCELLED", null).andExpect(status().isConflict());
+        // 没有报工就手动完工：拦截
+        change(first, "COMPLETED", null).andExpect(status().isConflict())
+                .andExpect(jsonPath("$.code").value("REPORT_NOT_ENOUGH"));
+        change(first, "CANCELLED", null).andExpect(status().isOk());
+        change(first, "IN_PROGRESS", null).andExpect(status().isConflict());
         change(first, "DONE", null).andExpect(status().isBadRequest());
         change(999999, "IN_PROGRESS", null).andExpect(status().isNotFound());
 

@@ -73,6 +73,19 @@ public interface DispatchMapper {
   @Select("SELECT status FROM work_dispatch WHERE id=#{id} FOR UPDATE")
   String lockStatus(long id);
 
+  /**
+   * 手动完工前的报工核对：派工数量、已审核通过的累计报工数（合格+次品）、待审核报工单数。
+   * 调用方须已通过 {@link #lockStatus} 锁住派工行，与报工提交/审核串行。
+   */
+  @Select("""
+      SELECT d.dispatch_qty AS dispatchQty,
+             COALESCE(SUM(CASE WHEN r.audit_status='APPROVED' THEN r.report_qty END), 0) AS approvedQty,
+             COUNT(CASE WHEN r.audit_status='PENDING' THEN 1 END) AS pendingCount
+      FROM work_dispatch d LEFT JOIN production_report r ON r.work_dispatch_id=d.id
+      WHERE d.id=#{id} GROUP BY d.dispatch_qty
+      """)
+  Map<String, Object> reportProgress(long id);
+
   @Update("""
       UPDATE work_dispatch SET status=#{to}, remark=COALESCE(#{remark}, remark)
       WHERE id=#{id} AND status=#{from}
