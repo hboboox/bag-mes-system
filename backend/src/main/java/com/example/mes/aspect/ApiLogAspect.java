@@ -155,6 +155,7 @@ public class ApiLogAspect {
         if (s == null) {
             return null;
         }
-        return s.length() <= max ? s : s.substring(0, max) + "...(truncated)";
+        String suffix = "...(truncated)";
+        return s.length() <= max ? s : s.substring(0, max - suffix.length()) + suffix;
     }
 }

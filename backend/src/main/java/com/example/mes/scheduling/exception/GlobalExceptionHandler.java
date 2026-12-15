@@ -52,7 +52,8 @@ public class GlobalExceptionHandler {
 
   @ExceptionHandler(DataIntegrityViolationException.class)
   ResponseEntity<ApiResponse<Object>> integrity(DataIntegrityViolationException e) {
-    log.warn("Database integrity conflict: {}", e.getClass().getSimpleName());
+    log.warn("Database integrity conflict: {} - {}", e.getClass().getSimpleName(),
+        e.getMostSpecificCause().getMessage());
     return ResponseEntity.status(409)
         .body(ApiResponse.error("DATA_CONFLICT", "编号/请求重复，存在引用或违反数据约束", null));
   }
